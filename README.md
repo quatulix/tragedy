@@ -2,31 +2,31 @@
 
 TRAGEDY is an AI player for Warzone 2100, developed entirely with AI. The experiment asks how well today's AI tools can design and build a strategy game opponent from scratch.
 
-## TRAGEDY im Spiel verwenden
+## Playing against TRAGEDY
 
-Das spielbare Paket ist [TRAGEDY.wz](dist/TRAGEDY.wz). In Warzone 2100 **4.7.0** unter **Options → Open Configuration Directory** das Spielprofil öffnen, das Paket nach `mods/4.7.0/autoload/` kopieren und das Spiel neu starten. Im Skirmish einen KI-Platz mit **TRAGEDY** besetzen. **Medium** gibt der KI die normale menschliche Einkommensrate. Die Mod verwendet keine externe KI-Verbindung.
+Download [TRAGEDY.wz](dist/TRAGEDY.wz). In Warzone 2100 **4.7.0**, choose **Options → Open Configuration Directory**, copy the package into `mods/4.7.0/autoload/`, and restart the game. In a skirmish, select **TRAGEDY** for an AI slot. Choose **Medium** to give it the same power income rate as a human player. The mod runs locally without an external AI service.
 
-Der Code liegt unter [multiplay/skirmish](multiplay/skirmish/). `python tools/package_ai.py` baut das Paket neu. Der optionale [feste Vergleichsgegner](dist/TRAGEDY-Fixed.wz) verwendet dieselben Sicht- und Bedienregeln. Seine strategischen Anforderungen bleiben fest. Er lässt sich mit `python tools/package_ai.py --baseline` bauen.
+To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), run `python tools/package_ai.py`. The optional [fixed-strategy baseline](dist/TRAGEDY-Fixed.wz) follows the same visibility rules and input limits as TRAGEDY but keeps its strategic priorities fixed. Build it with `python tools/package_ai.py --baseline`.
 
-## Konzept für Version 1
+## Version 1 design
 
-Das [Entwicklungskonzept für TRAGEDY](konzept/README.md) legt Gegnerprofile, Gegenstrategien, faire Sicht und Bedienung, Wirtschaftsplanung und Truppenführung fest. Die [Implementierungsfolge mit Abnahmetests](konzept/Implementierung-und-Abnahme.md) beginnt beim Laden des Bots und endet mit vergleichbaren Duellen, FFA- und Teamspielen.
+The [design document](konzept/README.md) describes how TRAGEDY identifies opponents, chooses counterstrategies, manages its economy, and commands its units within the visibility and input limits. The [implementation plan and acceptance tests](konzept/Implementierung-und-Abnahme.md) cover everything from loading the bot to evaluating it in duels, free-for-all matches, and team games.
 
-## Recherche
+## Research
 
-Die [Materialsammlung für Warzone 2100 4.7.0](research/README.md) bündelt die Skript-API, Multiplayer-Spieldaten, Gegnerprofile, Karten und einen erprobten Testaufbau für KI-Duelle.
+The [Warzone 2100 4.7.0 research collection](research/README.md) includes the scripting API, multiplayer game data, opponent profiles, maps, and a tested setup for AI duels.
 
-## KI-Duelle starten
+## Running AI duels
 
-Mit `python research/04-testing/run_matches.py` spielt die lokale Originalengine vier Duelle gleichzeitig ohne Grafik. Beim Standardpaar Cobra gegen NullBot wechseln die Startseiten. [Testserien, eigene Bot-Pakete und Ergebnisformat](research/04-testing/README.md)
+Run `python research/04-testing/run_matches.py` to play four duels in parallel using the original game engine in headless mode. By default, Cobra and NullBot swap starting positions between games. The [match runner guide](research/04-testing/README.md) explains how to run a series, load custom bot packages, and read the results.
 
-Ein Vergleich von TRAGEDY mit SemperFi auf gleichem Einkommen:
+The first command below runs TRAGEDY against SemperFi with equal power income. The second runs the JavaScript tests.
 
 ```powershell
 python research/04-testing/run_matches.py --bot-a tragedy.js --bot-b semperfi.js --mod dist/TRAGEDY.wz --difficulty Medium --games 4 --jobs 4
 node --test tests/*.test.js
 ```
 
-Zu den Engine-Prüfungen gehören [Sicht und Radar](tests/visibility/README.md), [Rückzug, Gruppenbefehle und Luftabwehr](tests/field/README.md) und die [Fortsetzung einer Produktion nach dem Laden](tests/savegame/README.md).
+The in-engine tests cover [visibility and radar](tests/visibility/README.md), [retreats, group orders, and air defense](tests/field/README.md), and [resuming production after loading a saved game](tests/savegame/README.md).
 
-Der [Abnahmebericht](validation/README.md) ordnet die Funktionsprüfungen, die Ergebnisse gegen andere KIs und die Grenzen der gemessenen Spielstärke ein.
+The [validation report](validation/README.md) summarizes the functional tests and match results against other AIs and explains what those results tell us about TRAGEDY’s playing strength.
