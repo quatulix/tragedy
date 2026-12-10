@@ -1,0 +1,29 @@
+{
+  "scenario": "recovery",
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+  "evidence": {
+    "openingPower": 1300,
+    "tech": 3,
+    "initialBuildings": 1,
+    "initialVehicleFactories": 0,
+    "zeroConstructorsVerifiedFromMs": 602,
+    "design": "Cyb-ComEng",
+    "productionGestureMs": 14502,
+    "constructed": "A0LightFactory",
+    "buildKey": "economy/build/A0LightFactory/10/16",
+    "engineerCompletedMs": 24202,
+    "buildGestureMs": 24602,
+    "nativeBuildObservedMs": 25102,
+    "firstCompletionByEngineer": {
+      "t": 76702,
+      "id": 160743,
+      "builder": 160741,
+      "type": 1,
+      "x": 10,
+      "y": 16
+    }
+  },
+  "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+}

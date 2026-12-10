@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/tests/field/.work/
+/tests/field/.final-runs/

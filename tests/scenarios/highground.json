@@ -1,0 +1,26 @@
+{
+  "localHostBot": "tragedy.js",
+  "challenge": {
+    "name": "highground",
+    "map": "Sk-HighGround",
+    "maxPlayers": 2,
+    "alliances": 2,
+    "techLevel": 1,
+    "bases": 1,
+    "powerLevel": 1,
+    "scavengers": 0
+  },
+  "scripts": {
+    "extra": "host-ai.js"
+  },
+  "player_0": {
+    "position": 0,
+    "team": 0
+  },
+  "player_1": {
+    "position": 1,
+    "team": 1,
+    "ai": "multiplay/skirmish/semperfi.js",
+    "difficulty": "Medium"
+  }
+}

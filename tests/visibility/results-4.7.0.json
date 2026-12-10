@@ -1,0 +1,233 @@
+{
+  "reference": "Warzone 2100 4.7.0",
+  "date": "2026-12-10",
+  "package_sha256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3",
+  "observe_sha256": "444e7f58fb76d56cca6a36e69941632f256fcda62be76662909543bf7047b5ae",
+  "cases": [
+    {
+      "case": "ground",
+      "samples": [
+        {
+          "time": 2502,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 4702,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 6902,
+          "visible_enemy": false,
+          "native_visibility": 180,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 9102,
+          "visible_enemy": false,
+          "native_visibility": 70,
+          "radar_cell": false,
+          "remembered_oil": true
+        }
+      ]
+    },
+    {
+      "case": "vtol",
+      "samples": [
+        {
+          "time": 2502,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 4702,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 6902,
+          "visible_enemy": false,
+          "native_visibility": 180,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 9102,
+          "visible_enemy": false,
+          "native_visibility": 70,
+          "radar_cell": false,
+          "remembered_oil": true
+        }
+      ]
+    },
+    {
+      "case": "satellite",
+      "samples": [
+        {
+          "time": 2502,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 4702,
+          "visible_enemy": true,
+          "native_visibility": 255,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 6902,
+          "visible_enemy": false,
+          "native_visibility": 185,
+          "radar_cell": false,
+          "remembered_oil": true
+        },
+        {
+          "time": 9102,
+          "visible_enemy": false,
+          "native_visibility": 75,
+          "radar_cell": false,
+          "remembered_oil": true
+        }
+      ]
+    },
+    {
+      "case": "blip",
+      "samples": [
+        {
+          "time": 2502,
+          "visible_enemy": false,
+          "native_visibility": 122,
+          "radar_cell": true,
+          "remembered_oil": false
+        },
+        {
+          "time": 4702,
+          "visible_enemy": false,
+          "native_visibility": 122,
+          "radar_cell": true,
+          "remembered_oil": false
+        },
+        {
+          "time": 6902,
+          "visible_enemy": false,
+          "native_visibility": 47,
+          "radar_cell": true,
+          "remembered_oil": false
+        },
+        {
+          "time": 9102,
+          "visible_enemy": false,
+          "native_visibility": 0,
+          "radar_cell": false,
+          "remembered_oil": false
+        }
+      ]
+    },
+    {
+      "case": "ecm",
+      "samples": [
+        {
+          "time": 2502,
+          "visible_enemy": false,
+          "native_visibility": 127,
+          "radar_cell": true,
+          "remembered_oil": true
+        },
+        {
+          "time": 4702,
+          "visible_enemy": false,
+          "native_visibility": 127,
+          "radar_cell": true,
+          "remembered_oil": true
+        },
+        {
+          "time": 6902,
+          "visible_enemy": false,
+          "native_visibility": 52,
+          "radar_cell": true,
+          "remembered_oil": true
+        },
+        {
+          "time": 9102,
+          "visible_enemy": false,
+          "native_visibility": 0,
+          "radar_cell": false,
+          "remembered_oil": true
+        }
+      ]
+    },
+    {
+      "case": "derrick",
+      "samples": [
+        {
+          "time": 2502,
+          "native_derrick_exists": true,
+          "native_derrick_visibility": 255,
+          "native_free_oil_exists": false,
+          "native_free_oil_visibility": null,
+          "identified_derrick": true,
+          "remembered_site": true,
+          "contested": true,
+          "blocked": true,
+          "optically_free": false
+        },
+        {
+          "time": 4702,
+          "native_derrick_exists": true,
+          "native_derrick_visibility": 255,
+          "native_free_oil_exists": false,
+          "native_free_oil_visibility": null,
+          "identified_derrick": false,
+          "remembered_site": true,
+          "contested": true,
+          "blocked": true,
+          "optically_free": false
+        },
+        {
+          "time": 6902,
+          "native_derrick_exists": false,
+          "native_derrick_visibility": null,
+          "native_free_oil_exists": true,
+          "native_free_oil_visibility": 0,
+          "identified_derrick": false,
+          "remembered_site": true,
+          "contested": true,
+          "blocked": true,
+          "optically_free": false
+        },
+        {
+          "time": 9102,
+          "native_derrick_exists": false,
+          "native_derrick_visibility": null,
+          "native_free_oil_exists": true,
+          "native_free_oil_visibility": 255,
+          "identified_derrick": false,
+          "remembered_site": true,
+          "contested": false,
+          "blocked": false,
+          "optically_free": true
+        }
+      ],
+      "lifecycle": {
+        "first_identification_ms": 1402,
+        "last_blocked_ms": 8402,
+        "first_optically_free_ms": 8502,
+        "continuous_blocked_ticks": 71
+      }
+    }
+  ],
+  "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d"
+}

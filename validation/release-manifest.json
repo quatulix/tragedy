@@ -1,0 +1,50 @@
+{
+  "engine": "Warzone 2100 4.7.0",
+  "rules": "Original Skirmish",
+  "difficulty_for_standard_income": "Medium",
+  "date": "2026-12-10",
+  "packages": {
+    "TRAGEDY-Fixed.wz": {
+      "bytes": 60877,
+      "sha256": "0c41ca61eadfef5fae7f3be5521b5fede177353a1bed8e66b7f8ac74e6176f0a",
+      "members": {
+        "multiplay/skirmish/tragedy_base.js": "482abcf766dd875e6aea5bf6aa56aa641fbdfc50865eefaef8008cb283ff04ac",
+        "multiplay/skirmish/tragedy_base.json": "ded06d055fcc3de807d5376da4cce469e3c2f5afeb702424447e61ab2460cacd",
+        "multiplay/skirmish/tragedy_base/economy.js": "0ec360215adf01b0aab27425a827e628d8abd3eba3c9c7ccdafc6f03a1e30563",
+        "multiplay/skirmish/tragedy_base/motor.js": "a0f4a85c3f077d87750f74cad105376bca0ea3aacc8f11e23c24895b232b2f0c",
+        "multiplay/skirmish/tragedy_base/observe.js": "444e7f58fb76d56cca6a36e69941632f256fcda62be76662909543bf7047b5ae",
+        "multiplay/skirmish/tragedy_base/opponents.js": "a7107d94b7b5c63e1d96aec2b5b0658ac10437e829075ee497f1ba725d3c8180",
+        "multiplay/skirmish/tragedy_base/orders.js": "3d98dbb486e7c54706ac67c7c570286bb01b86e3832054063b55c7af9cf1c54a",
+        "multiplay/skirmish/tragedy_base/planner.js": "d8a230bcb08efad5c5f3282311851a25a19a7fb23f6feb6c26baf4538a0caf23",
+        "multiplay/skirmish/tragedy_base/recon.js": "8c004779bf0a5d8e78596afee2c46a1f48dbbbd8c20d4455b87f15d541de6e09",
+        "multiplay/skirmish/tragedy_base/rules.js": "271ad3e2aa059e59f058b2b28d82f6a7c923f2d987f8954b4c418c196ba958b7",
+        "multiplay/skirmish/tragedy_base/tactics.js": "ebbc4f1568d3dffef4acee1581a1f81400a3951d52e3a3171be484656f83842c",
+        "multiplay/skirmish/tragedy_base/world.js": "60349b6976fdb6a88b796f1d2589e0e0f71272cb9504bcecaec684840b0e4b7d",
+        "tragedy-notices/COPYING": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+        "tragedy-notices/COPYING.README": "3f0ff94d5e06172b571e77fda97a263eb8ba62f186333f60d8cacd50106cb5c0",
+        "tragedy-notices/upstream-source.txt": "b10369e612f7ef5936312e9a5219b60412facd6e73376c702b0d221b357cc4fc"
+      }
+    },
+    "TRAGEDY.wz": {
+      "bytes": 60740,
+      "sha256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3",
+      "members": {
+        "multiplay/skirmish/tragedy.js": "fa4b27d5434b02faeacbb71148422937e57f5989bf37ecc4441e38f899d1c435",
+        "multiplay/skirmish/tragedy.json": "250483469e4cb0457da93d7920a56aff6c7f5ca603d131ca197a4ba5f6027ff8",
+        "multiplay/skirmish/tragedy/economy.js": "0ec360215adf01b0aab27425a827e628d8abd3eba3c9c7ccdafc6f03a1e30563",
+        "multiplay/skirmish/tragedy/motor.js": "a0f4a85c3f077d87750f74cad105376bca0ea3aacc8f11e23c24895b232b2f0c",
+        "multiplay/skirmish/tragedy/observe.js": "444e7f58fb76d56cca6a36e69941632f256fcda62be76662909543bf7047b5ae",
+        "multiplay/skirmish/tragedy/opponents.js": "a7107d94b7b5c63e1d96aec2b5b0658ac10437e829075ee497f1ba725d3c8180",
+        "multiplay/skirmish/tragedy/orders.js": "3d98dbb486e7c54706ac67c7c570286bb01b86e3832054063b55c7af9cf1c54a",
+        "multiplay/skirmish/tragedy/planner.js": "d8a230bcb08efad5c5f3282311851a25a19a7fb23f6feb6c26baf4538a0caf23",
+        "multiplay/skirmish/tragedy/recon.js": "8c004779bf0a5d8e78596afee2c46a1f48dbbbd8c20d4455b87f15d541de6e09",
+        "multiplay/skirmish/tragedy/rules.js": "271ad3e2aa059e59f058b2b28d82f6a7c923f2d987f8954b4c418c196ba958b7",
+        "multiplay/skirmish/tragedy/tactics.js": "ebbc4f1568d3dffef4acee1581a1f81400a3951d52e3a3171be484656f83842c",
+        "multiplay/skirmish/tragedy/world.js": "60349b6976fdb6a88b796f1d2589e0e0f71272cb9504bcecaec684840b0e4b7d",
+        "tragedy-notices/COPYING": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+        "tragedy-notices/COPYING.README": "3f0ff94d5e06172b571e77fda97a263eb8ba62f186333f60d8cacd50106cb5c0",
+        "tragedy-notices/upstream-source.txt": "b10369e612f7ef5936312e9a5219b60412facd6e73376c702b0d221b357cc4fc"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+  "package_sha256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3",
+  "source_save": {
+    "t": 60602,
+    "f": 165089,
+    "design": [
+      "Body1REC",
+      "wheeled01",
+      []
+    ]
+  },
+  "next_native_save": {
+    "t": 62802
+  },
+  "completed": {
+    "t": 70902,
+    "f": 165089,
+    "id": 165177,
+    "design": [
+      "Body1REC",
+      "wheeled01",
+      []
+    ]
+  },
+  "factory_before": {
+    "template": 226160,
+    "timeStarted": 60602,
+    "buildPointsRemaining": 307
+  },
+  "factory_after": {
+    "template": 226160,
+    "timeStarted": 60602,
+    "buildPointsRemaining": 241
+  },
+  "trTick": {
+    "before": {
+      "calls": 606,
+      "frame": 60702,
+      "functionRestoreInfo": {
+        "function": "trTick",
+        "stringArg": ""
+      },
+      "me": 1,
+      "ms": 100,
+      "scriptName": "tragedy",
+      "timerID": 4,
+      "timerName": "trTick",
+      "type": 0
+    },
+    "after": {
+      "calls": 628,
+      "frame": 62902,
+      "functionRestoreInfo": {
+        "function": "trTick",
+        "stringArg": ""
+      },
+      "me": 1,
+      "ms": 100,
+      "scriptName": "tragedy",
+      "timerID": 4,
+      "timerName": "trTick",
+      "type": 0
+    }
+  },
+  "before_gestures": 7,
+  "after_gestures": 14,
+  "premature_repeat_orders": 0
+}

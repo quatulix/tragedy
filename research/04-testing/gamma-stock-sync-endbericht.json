@@ -1,0 +1,563 @@
+{
+  "JSONversion": 12,
+  "gameTime": 693002,
+  "playerData": [
+    {
+      "ai": {
+        "difficulty": -2,
+        "scriptName": "nexus.js"
+      },
+      "colour": 5,
+      "droids": 2,
+      "droidsBuilt": 0,
+      "droidsLost": 0,
+      "faction": 0,
+      "hp": 100,
+      "index": 0,
+      "kills": 0,
+      "name": "Player",
+      "oilRigs": 0,
+      "position": 0,
+      "power": 1300,
+      "recentDroidPowerLost": 0,
+      "recentPowerLost": 0,
+      "recentPowerWon": 0,
+      "recentResearchPerformance": 0,
+      "recentResearchPotential": 0,
+      "recentStructurePowerLost": 0,
+      "researchComplete": 32,
+      "score": 0,
+      "structs": 0,
+      "structureKills": 0,
+      "structuresBuilt": 0,
+      "structuresLost": 0,
+      "summExp": 0,
+      "team": 1,
+      "usertype": "winner"
+    },
+    {
+      "ai": {
+        "difficulty": 3,
+        "scriptName": "Cobra.js"
+      },
+      "colour": 3,
+      "droids": 51,
+      "droidsBuilt": 53,
+      "droidsLost": 1,
+      "faction": 0,
+      "hp": 89,
+      "index": 1,
+      "kills": 22,
+      "name": "Black-Cobra",
+      "oilRigs": 23,
+      "position": 1,
+      "power": 3135,
+      "recentDroidPowerLost": 55,
+      "recentPowerLost": 55,
+      "recentPowerWon": 2668,
+      "recentResearchPerformance": 25734,
+      "recentResearchPotential": 25985,
+      "recentStructurePowerLost": 0,
+      "researchComplete": 32,
+      "score": 100098,
+      "structs": 53,
+      "structureKills": 19,
+      "structuresBuilt": 58,
+      "structuresLost": 0,
+      "summExp": 22,
+      "team": 1,
+      "usertype": "winner"
+    },
+    {
+      "ai": {
+        "difficulty": 3,
+        "scriptName": "nb_generic.js"
+      },
+      "colour": 4,
+      "droids": 0,
+      "droidsBuilt": 20,
+      "droidsLost": 22,
+      "faction": 0,
+      "hp": 0,
+      "index": 2,
+      "kills": 1,
+      "name": "Red-NullBot",
+      "oilRigs": 4,
+      "position": 2,
+      "power": 1020,
+      "recentDroidPowerLost": 1768,
+      "recentPowerLost": 2668,
+      "recentPowerWon": 55,
+      "recentResearchPerformance": 13773,
+      "recentResearchPotential": 14251,
+      "recentStructurePowerLost": 900,
+      "researchComplete": 18,
+      "score": -47229,
+      "structs": 5,
+      "structureKills": 0,
+      "structuresBuilt": 23,
+      "structuresLost": 19,
+      "summExp": 0,
+      "team": 2,
+      "usertype": "loser"
+    }
+  ],
+  "researchComplete": [
+    {
+      "name": "R-Wpn-MG1Mk1",
+      "player": 1,
+      "struct": 160743,
+      "time": 82902
+    },
+    {
+      "name": "R-Wpn-MG1Mk1",
+      "player": 0,
+      "struct": 0,
+      "time": 82902
+    },
+    {
+      "name": "R-Wpn-MG1Mk1",
+      "player": 2,
+      "struct": 160747,
+      "time": 106102
+    },
+    {
+      "name": "R-Sys-Engineering01",
+      "player": 2,
+      "struct": 160733,
+      "time": 117202
+    },
+    {
+      "name": "R-Wpn-MG-Damage01",
+      "player": 1,
+      "struct": 160743,
+      "time": 126102
+    },
+    {
+      "name": "R-Wpn-MG-Damage01",
+      "player": 0,
+      "struct": 0,
+      "time": 126102
+    },
+    {
+      "name": "R-Wpn-Flamer01Mk1",
+      "player": 2,
+      "struct": 160733,
+      "time": 162302
+    },
+    {
+      "name": "R-Sys-Sensor-Turret01",
+      "player": 2,
+      "struct": 160747,
+      "time": 174902
+    },
+    {
+      "name": "R-Sys-Engineering01",
+      "player": 1,
+      "struct": 160753,
+      "time": 187702
+    },
+    {
+      "name": "R-Sys-Engineering01",
+      "player": 0,
+      "struct": 0,
+      "time": 187702
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage01",
+      "player": 2,
+      "struct": 160733,
+      "time": 206302
+    },
+    {
+      "name": "R-Wpn-MG-Damage02",
+      "player": 1,
+      "struct": 160743,
+      "time": 212202
+    },
+    {
+      "name": "R-Wpn-MG-Damage02",
+      "player": 0,
+      "struct": 0,
+      "time": 212202
+    },
+    {
+      "name": "R-Defense-Tower01",
+      "player": 1,
+      "struct": 160809,
+      "time": 225902
+    },
+    {
+      "name": "R-Defense-Tower01",
+      "player": 0,
+      "struct": 0,
+      "time": 225902
+    },
+    {
+      "name": "R-Vehicle-Engine01",
+      "player": 2,
+      "struct": 160747,
+      "time": 262302
+    },
+    {
+      "name": "R-Vehicle-Engine01",
+      "player": 1,
+      "struct": 160753,
+      "time": 273702
+    },
+    {
+      "name": "R-Vehicle-Engine01",
+      "player": 0,
+      "struct": 0,
+      "time": 273702
+    },
+    {
+      "name": "R-Sys-Sensor-Turret01",
+      "player": 1,
+      "struct": 160743,
+      "time": 277002
+    },
+    {
+      "name": "R-Sys-Sensor-Turret01",
+      "player": 0,
+      "struct": 0,
+      "time": 277002
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage02",
+      "player": 2,
+      "struct": 160733,
+      "time": 293202
+    },
+    {
+      "name": "R-Wpn-MG2Mk1",
+      "player": 1,
+      "struct": 160809,
+      "time": 312602
+    },
+    {
+      "name": "R-Wpn-MG2Mk1",
+      "player": 0,
+      "struct": 0,
+      "time": 312602
+    },
+    {
+      "name": "R-Vehicle-Prop-Halftracks",
+      "player": 1,
+      "struct": 160837,
+      "time": 321802
+    },
+    {
+      "name": "R-Vehicle-Prop-Halftracks",
+      "player": 0,
+      "struct": 0,
+      "time": 321802
+    },
+    {
+      "name": "R-Sys-Sensor-Tower01",
+      "player": 1,
+      "struct": 160743,
+      "time": 341802
+    },
+    {
+      "name": "R-Sys-Sensor-Tower01",
+      "player": 0,
+      "struct": 0,
+      "time": 341802
+    },
+    {
+      "name": "R-Wpn-Rocket05-MiniPod",
+      "player": 2,
+      "struct": 160747,
+      "time": 350302
+    },
+    {
+      "name": "R-Wpn-Flamer-ROF01",
+      "player": 2,
+      "struct": 160733,
+      "time": 359702
+    },
+    {
+      "name": "R-Struc-PowerModuleMk1",
+      "player": 1,
+      "struct": 160753,
+      "time": 360502
+    },
+    {
+      "name": "R-Struc-PowerModuleMk1",
+      "player": 0,
+      "struct": 0,
+      "time": 360502
+    },
+    {
+      "name": "R-Wpn-Flamer01Mk1",
+      "player": 1,
+      "struct": 160837,
+      "time": 365402
+    },
+    {
+      "name": "R-Wpn-Flamer01Mk1",
+      "player": 0,
+      "struct": 0,
+      "time": 365402
+    },
+    {
+      "name": "R-Struc-Factory-Cyborg",
+      "player": 1,
+      "struct": 160843,
+      "time": 381802
+    },
+    {
+      "name": "R-Struc-Factory-Cyborg",
+      "player": 0,
+      "struct": 0,
+      "time": 381802
+    },
+    {
+      "name": "R-Sys-MobileRepairTurret01",
+      "player": 1,
+      "struct": 160753,
+      "time": 405302
+    },
+    {
+      "name": "R-Sys-MobileRepairTurret01",
+      "player": 0,
+      "struct": 0,
+      "time": 405302
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage01",
+      "player": 1,
+      "struct": 160837,
+      "time": 409402
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage01",
+      "player": 0,
+      "struct": 0,
+      "time": 409402
+    },
+    {
+      "name": "R-Struc-CommandRelay",
+      "player": 1,
+      "struct": 160743,
+      "time": 433902
+    },
+    {
+      "name": "R-Struc-CommandRelay",
+      "player": 0,
+      "struct": 0,
+      "time": 433902
+    },
+    {
+      "name": "R-Vehicle-Prop-Halftracks",
+      "player": 2,
+      "struct": 160747,
+      "time": 438302
+    },
+    {
+      "name": "R-Struc-PowerModuleMk1",
+      "player": 2,
+      "struct": 160733,
+      "time": 447202
+    },
+    {
+      "name": "R-Wpn-MG-Damage01",
+      "player": 2,
+      "struct": 160747,
+      "time": 483402
+    },
+    {
+      "name": "R-Wpn-MG-Damage03",
+      "player": 1,
+      "struct": 160809,
+      "time": 484902
+    },
+    {
+      "name": "R-Wpn-MG-Damage03",
+      "player": 0,
+      "struct": 0,
+      "time": 484902
+    },
+    {
+      "name": "R-Defense-HardcreteWall",
+      "player": 2,
+      "struct": 160733,
+      "time": 492302
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage02",
+      "player": 1,
+      "struct": 160753,
+      "time": 495502
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage02",
+      "player": 0,
+      "struct": 0,
+      "time": 495502
+    },
+    {
+      "name": "R-Struc-Research-Module",
+      "player": 1,
+      "struct": 160743,
+      "time": 520702
+    },
+    {
+      "name": "R-Struc-Research-Module",
+      "player": 0,
+      "struct": 0,
+      "time": 520702
+    },
+    {
+      "name": "R-Defense-HardcreteWall",
+      "player": 1,
+      "struct": 160809,
+      "time": 528302
+    },
+    {
+      "name": "R-Defense-HardcreteWall",
+      "player": 0,
+      "struct": 0,
+      "time": 528302
+    },
+    {
+      "name": "R-Struc-Factory-Cyborg",
+      "player": 2,
+      "struct": 160733,
+      "time": 534802
+    },
+    {
+      "name": "R-Struc-Factory-Module",
+      "player": 1,
+      "struct": 160843,
+      "time": 554202
+    },
+    {
+      "name": "R-Struc-Factory-Module",
+      "player": 0,
+      "struct": 0,
+      "time": 554202
+    },
+    {
+      "name": "R-Vehicle-Engine02",
+      "player": 1,
+      "struct": 160837,
+      "time": 583202
+    },
+    {
+      "name": "R-Vehicle-Engine02",
+      "player": 0,
+      "struct": 0,
+      "time": 583202
+    },
+    {
+      "name": "R-Wpn-Flamer-ROF01",
+      "player": 1,
+      "struct": 160809,
+      "time": 592902
+    },
+    {
+      "name": "R-Wpn-Flamer-ROF01",
+      "player": 0,
+      "struct": 0,
+      "time": 592902
+    },
+    {
+      "name": "R-Struc-Research-Upgrade01",
+      "player": 1,
+      "struct": 160743,
+      "time": 609002
+    },
+    {
+      "name": "R-Struc-Research-Upgrade01",
+      "player": 0,
+      "struct": 0,
+      "time": 609002
+    },
+    {
+      "name": "R-Wpn-Cannon1Mk1",
+      "player": 2,
+      "struct": 160747,
+      "time": 613202
+    },
+    {
+      "name": "R-Vehicle-Body05",
+      "player": 1,
+      "struct": 160837,
+      "time": 653202
+    },
+    {
+      "name": "R-Vehicle-Body05",
+      "player": 0,
+      "struct": 0,
+      "time": 653202
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage03",
+      "player": 1,
+      "struct": 160753,
+      "time": 657202
+    },
+    {
+      "name": "R-Wpn-Flamer-Damage03",
+      "player": 0,
+      "struct": 0,
+      "time": 657202
+    },
+    {
+      "name": "R-Cyborg-Metals01",
+      "player": 1,
+      "struct": 160809,
+      "time": 660702
+    },
+    {
+      "name": "R-Cyborg-Metals01",
+      "player": 0,
+      "struct": 0,
+      "time": 660702
+    },
+    {
+      "name": "R-Vehicle-Metals01",
+      "player": 1,
+      "struct": 160843,
+      "time": 663702
+    },
+    {
+      "name": "R-Vehicle-Metals01",
+      "player": 0,
+      "struct": 0,
+      "time": 663702
+    },
+    {
+      "name": "R-Defense-Pillbox05",
+      "player": 1,
+      "struct": 160837,
+      "time": 685302
+    },
+    {
+      "name": "R-Defense-Pillbox05",
+      "player": 0,
+      "struct": 0,
+      "time": 685302
+    }
+  ],
+  "game": {
+    "alliancesType": 2,
+    "baseType": 0,
+    "gameLimit": 1800000,
+    "idleTime": 300000,
+    "mapName": "Gamma",
+    "maxPlayers": 3,
+    "mods": "",
+    "multiTechLevel": 1,
+    "powerType": 1,
+    "scavengers": 0,
+    "startDate": 1796915189045,
+    "version": "4.7.0",
+    "timeGameEnd": 693002,
+    "timeout": false,
+    "cheated": false
+  },
+  "endDate": 1796915193618
+}

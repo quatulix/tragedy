@@ -1,0 +1,1469 @@
+{
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "difficulty": "Medium",
+  "halftracks": {
+    "opponent": "SemperFi",
+    "control_package_sha256": "a3d475689fbaeaf040c87fef4718bcf735c742c6d66e481dce1c644482aa0b33",
+    "by_start": {
+      "1": {
+        "control": {
+          "n": 4,
+          "wins": 0,
+          "meanKills": 7.5,
+          "meanSurvivalSeconds": 677.25,
+          "powerWon": 1710,
+          "powerLost": 9204,
+          "destroyedBuildings": 0,
+          "killsTotal": 30,
+          "ownLossesTotal": 129,
+          "meanOwnRigsAt4min": 7.75,
+          "meanOpponentRigsAt4min": 16.25,
+          "halftrackResearchCompletedAt": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "halftrack": {
+          "n": 4,
+          "wins": 0,
+          "meanKills": 26.25,
+          "meanSurvivalSeconds": 903.0,
+          "powerWon": 6715,
+          "powerLost": 12396,
+          "destroyedBuildings": 4,
+          "killsTotal": 105,
+          "ownLossesTotal": 169,
+          "meanOwnRigsAt4min": 7.25,
+          "meanOpponentRigsAt4min": 16,
+          "halftrackResearchCompletedAt": [
+            284.9,
+            284.9,
+            284.9,
+            284.9
+          ],
+          "halftrackProposals": 45,
+          "halftrackMotorAcceptances": 40,
+          "halftrackDeliveries": 40,
+          "firstDeliverySeconds": [
+            322.5,
+            321.6,
+            319.3,
+            347.3
+          ],
+          "halftrackProposalsBy8min": 27,
+          "halftrackDeliveriesBy8min": 25,
+          "deliveredWeapons": {
+            "MG1Mk1": 28,
+            "MG2Mk1": 7,
+            "Rocket-Pod": 5
+          }
+        }
+      },
+      "2": {
+        "control": {
+          "n": 4,
+          "wins": 0,
+          "meanKills": 23,
+          "meanSurvivalSeconds": 858.75,
+          "powerWon": 5806,
+          "powerLost": 11826,
+          "destroyedBuildings": 0,
+          "killsTotal": 92,
+          "ownLossesTotal": 178,
+          "meanOwnRigsAt4min": 7,
+          "meanOpponentRigsAt4min": 16.75,
+          "halftrackResearchCompletedAt": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "halftrack": {
+          "n": 4,
+          "wins": 0,
+          "meanKills": 28.5,
+          "meanSurvivalSeconds": 868.5,
+          "powerWon": 7371,
+          "powerLost": 11245,
+          "destroyedBuildings": 0,
+          "killsTotal": 114,
+          "ownLossesTotal": 164,
+          "meanOwnRigsAt4min": 7,
+          "meanOpponentRigsAt4min": 17,
+          "halftrackResearchCompletedAt": [
+            231.9,
+            231.4,
+            231.9,
+            231.9
+          ],
+          "halftrackProposals": 47,
+          "halftrackMotorAcceptances": 46,
+          "halftrackDeliveries": 45,
+          "firstDeliverySeconds": [
+            272.0,
+            267.9,
+            268.1,
+            268.7
+          ],
+          "halftrackProposalsBy8min": 46,
+          "halftrackDeliveriesBy8min": 42,
+          "deliveredWeapons": {
+            "MG1Mk1": 43,
+            "MG2Mk1": 2
+          }
+        }
+      }
+    }
+  },
+  "group_controls": {
+    "opponent": "NullBot Turtle",
+    "games": [
+      {
+        "arm": "A",
+        "start": 1,
+        "sim_seconds": 1800.002,
+        "outcome": "contender",
+        "kills": 22,
+        "replay_scout_packets": 258,
+        "distinct_destinations": 119
+      },
+      {
+        "arm": "B",
+        "start": 1,
+        "sim_seconds": 1800.002,
+        "outcome": "contender",
+        "kills": 54,
+        "replay_scout_packets": 949,
+        "distinct_destinations": 333
+      },
+      {
+        "arm": "A",
+        "start": 2,
+        "sim_seconds": 1800.002,
+        "outcome": "contender",
+        "kills": 0,
+        "replay_scout_packets": 57,
+        "distinct_destinations": 67
+      },
+      {
+        "arm": "B",
+        "start": 2,
+        "sim_seconds": 1800.002,
+        "outcome": "contender",
+        "kills": 39,
+        "replay_scout_packets": 586,
+        "distinct_destinations": 185
+      }
+    ]
+  },
+  "development_calibration": {
+    "packages": {
+      "TRAGEDY-Fixed.wz": "59a5c95838afb5ea9c186095170b95a352d26e0a3fa030756f9b4502059a5d27",
+      "TRAGEDY.wz": "a3d475689fbaeaf040c87fef4718bcf735c742c6d66e481dce1c644482aa0b33"
+    },
+    "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+    "summary": {
+      "gamma-stock-semperfi-TRAGEDY": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      },
+      "gamma-stock-Cobra-TRAGEDY": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      },
+      "gamma-stock-semperfi-TRAGEDY-Fixed": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      },
+      "gamma-stock-Cobra-TRAGEDY-Fixed": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      },
+      "gamma-stock-nb_generic-TRAGEDY-Fixed": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      },
+      "gamma-stock-nb_generic-TRAGEDY": {
+        "games": 16,
+        "wins": 0,
+        "losses": 16,
+        "draws_or_limits": 0,
+        "technical": 0
+      }
+    }
+  },
+  "early_expansion": {
+    "TRAGEDY-starting-truck.wz": {
+      "batch": "20261210-213446-mbj19fm4",
+      "sha256": "c00cd205f28f3e6cfcc1b71a3aff01c8a8d652eff9a0067e5a261f39b80752a2",
+      "games": [
+        {
+          "position": 1,
+          "result": "loser",
+          "sim_s": 876.002,
+          "droids_built": 41,
+          "enemy_built": 56,
+          "first_generator_seen_s": 174.502,
+          "first_armed_seen_s": 184.602,
+          "first_9th_oil_s": null,
+          "at": {
+            "120": {
+              "sample_s": 111.502,
+              "native_s": 120.102,
+              "known": 7,
+              "outer_known": 3,
+              "complete": 4,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 3,
+              "army": 0,
+              "native_wells": 5,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 235.502,
+              "native_s": 240.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 8,
+              "generator_capacity_backed": 8,
+              "active_generators": 2,
+              "outer_held": 4,
+              "army": 2,
+              "native_wells": 8,
+              "enemy_native_wells": 16
+            },
+            "360": {
+              "sample_s": 359.102,
+              "native_s": 360.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 7,
+              "generator_capacity_backed": 7,
+              "active_generators": 2,
+              "outer_held": 3,
+              "army": 3,
+              "native_wells": 7,
+              "enemy_native_wells": 19
+            }
+          }
+        },
+        {
+          "position": 2,
+          "result": "loser",
+          "sim_s": 696.002,
+          "droids_built": 31,
+          "enemy_built": 46,
+          "first_generator_seen_s": 163.502,
+          "first_armed_seen_s": 194.602,
+          "first_9th_oil_s": null,
+          "at": {
+            "120": {
+              "sample_s": 111.102,
+              "native_s": 120.102,
+              "known": 7,
+              "outer_known": 3,
+              "complete": 2,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 2,
+              "army": 0,
+              "native_wells": 2,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 235.802,
+              "native_s": 240.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 8,
+              "generator_capacity_backed": 8,
+              "active_generators": 2,
+              "outer_held": 4,
+              "army": 2,
+              "native_wells": 8,
+              "enemy_native_wells": 17
+            },
+            "360": {
+              "sample_s": 358.702,
+              "native_s": 360.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 6,
+              "generator_capacity_backed": 6,
+              "active_generators": 2,
+              "outer_held": 2,
+              "army": 10,
+              "native_wells": 6,
+              "enemy_native_wells": 20
+            }
+          }
+        }
+      ]
+    },
+    "TRAGEDY-first-production.wz": {
+      "batch": "20261210-213601-lojdbd8v",
+      "sha256": "0ad26273c4099f1c67aceae1957aa075bf52bb48c79bef18e31ac3cf06560afe",
+      "games": [
+        {
+          "position": 1,
+          "result": "loser",
+          "sim_s": 945.002,
+          "droids_built": 67,
+          "enemy_built": 87,
+          "first_generator_seen_s": 143.002,
+          "first_armed_seen_s": 183.802,
+          "first_9th_oil_s": 648.802,
+          "at": {
+            "120": {
+              "sample_s": 111.502,
+              "native_s": 120.102,
+              "known": 5,
+              "outer_known": 1,
+              "complete": 4,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 0,
+              "army": 0,
+              "native_wells": 5,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 235.102,
+              "native_s": 240.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 8,
+              "generator_capacity_backed": 8,
+              "active_generators": 2,
+              "outer_held": 4,
+              "army": 3,
+              "native_wells": 8,
+              "enemy_native_wells": 16
+            },
+            "360": {
+              "sample_s": 358.902,
+              "native_s": 360.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 7,
+              "generator_capacity_backed": 7,
+              "active_generators": 2,
+              "outer_held": 3,
+              "army": 11,
+              "native_wells": 7,
+              "enemy_native_wells": 19
+            }
+          }
+        },
+        {
+          "position": 2,
+          "result": "loser",
+          "sim_s": 621.002,
+          "droids_built": 25,
+          "enemy_built": 30,
+          "first_generator_seen_s": 143.702,
+          "first_armed_seen_s": 185.502,
+          "first_9th_oil_s": null,
+          "at": {
+            "120": {
+              "sample_s": 112.702,
+              "native_s": 120.102,
+              "known": 5,
+              "outer_known": 1,
+              "complete": 5,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 1,
+              "army": 0,
+              "native_wells": 5,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 236.202,
+              "native_s": 240.102,
+              "known": 7,
+              "outer_known": 3,
+              "complete": 7,
+              "generator_capacity_backed": 7,
+              "active_generators": 2,
+              "outer_held": 3,
+              "army": 3,
+              "native_wells": 7,
+              "enemy_native_wells": 16
+            },
+            "360": {
+              "sample_s": 359.702,
+              "native_s": 360.102,
+              "known": 7,
+              "outer_known": 3,
+              "complete": 5,
+              "generator_capacity_backed": 5,
+              "active_generators": 2,
+              "outer_held": 1,
+              "army": 7,
+              "native_wells": 5,
+              "enemy_native_wells": 19
+            }
+          }
+        }
+      ]
+    },
+    "TRAGEDY-dual.wz": {
+      "batch": "20261210-215001-jkte9r1k",
+      "sha256": "a7afad47e2067477fe68f90eaf4228fade49b0bf78433bc73af97cc7edc31474",
+      "games": [
+        {
+          "position": 1,
+          "result": "loser",
+          "sim_s": 639.002,
+          "droids_built": 29,
+          "enemy_built": 30,
+          "first_generator_seen_s": 139.702,
+          "first_armed_seen_s": 181.102,
+          "first_9th_oil_s": null,
+          "at": {
+            "120": {
+              "sample_s": 118.902,
+              "native_s": 120.102,
+              "known": 4,
+              "outer_known": 0,
+              "complete": 4,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 0,
+              "army": 0,
+              "native_wells": 4,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 238.502,
+              "native_s": 240.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 6,
+              "generator_capacity_backed": 6,
+              "active_generators": 2,
+              "outer_held": 2,
+              "army": 5,
+              "native_wells": 6,
+              "enemy_native_wells": 16
+            },
+            "360": {
+              "sample_s": 359.902,
+              "native_s": 360.102,
+              "known": 8,
+              "outer_known": 4,
+              "complete": 5,
+              "generator_capacity_backed": 5,
+              "active_generators": 2,
+              "outer_held": 1,
+              "army": 9,
+              "native_wells": 5,
+              "enemy_native_wells": 21
+            }
+          }
+        },
+        {
+          "position": 2,
+          "result": "loser",
+          "sim_s": 885.002,
+          "droids_built": 45,
+          "enemy_built": 60,
+          "first_generator_seen_s": 140.102,
+          "first_armed_seen_s": 166.402,
+          "first_9th_oil_s": null,
+          "at": {
+            "120": {
+              "sample_s": 119.302,
+              "native_s": 120.102,
+              "known": 4,
+              "outer_known": 0,
+              "complete": 3,
+              "generator_capacity_backed": 0,
+              "active_generators": 0,
+              "outer_held": 0,
+              "army": 0,
+              "native_wells": 3,
+              "enemy_native_wells": 6
+            },
+            "240": {
+              "sample_s": 239.402,
+              "native_s": 240.102,
+              "known": 6,
+              "outer_known": 2,
+              "complete": 6,
+              "generator_capacity_backed": 6,
+              "active_generators": 2,
+              "outer_held": 2,
+              "army": 5,
+              "native_wells": 6,
+              "enemy_native_wells": 19
+            },
+            "360": {
+              "sample_s": 359.902,
+              "native_s": 360.102,
+              "known": 7,
+              "outer_known": 3,
+              "complete": 5,
+              "generator_capacity_backed": 5,
+              "active_generators": 2,
+              "outer_held": 1,
+              "army": 9,
+              "native_wells": 5,
+              "enemy_native_wells": 20
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parallel_labs": {
+    "reference": [
+      {
+        "game": "game-001",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 735.002,
+        "kills_end": 11,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 334.4,
+          "R-Wpn-MG-Damage02": 431.8,
+          "R-Wpn-MG2Mk1": 523.7,
+          "R-Vehicle-Engine01": 614.2,
+          "R-Struc-PowerModuleMk1": 705.4
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 8,
+        "power_240": 305,
+        "kills_360": 3,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 17,
+        "power_360": 52,
+        "kills_480": 6,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 23,
+        "power_480": 43
+      },
+      {
+        "game": "game-002",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 1026.002,
+        "kills_end": 29,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ]
+        ],
+        "research_seconds_0_240": 183.598,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 276.3,
+          "R-Wpn-MG-Damage01": 320.7,
+          "R-Wpn-MG-Damage02": 407.9,
+          "R-Wpn-MG2Mk1": 511.2,
+          "R-Vehicle-Engine01": 598.5,
+          "R-Struc-PowerModuleMk1": 688.5
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 446,
+        "kills_360": 0,
+        "oilRigs_360": 5,
+        "droidsBuilt_360": 17,
+        "power_360": 158,
+        "kills_480": 11,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 25,
+        "power_480": 82
+      },
+      {
+        "game": "game-003",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 1053.002,
+        "kills_end": 42,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 330.4,
+          "R-Wpn-MG-Damage02": 422.8,
+          "R-Wpn-MG2Mk1": 511.2,
+          "R-Vehicle-Engine01": 600.5,
+          "R-Struc-PowerModuleMk1": 691.7,
+          "R-Sys-MobileRepairTurret01": 745.4,
+          "R-Sys-Sensor-Turret01": 839.3,
+          "R-Wpn-MG-Damage03": 1011.7
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 8,
+        "droidsBuilt_240": 8,
+        "power_240": 410,
+        "kills_360": 1,
+        "oilRigs_360": 7,
+        "droidsBuilt_360": 15,
+        "power_360": 136,
+        "kills_480": 10,
+        "oilRigs_480": 8,
+        "droidsBuilt_480": 22,
+        "power_480": 182
+      },
+      {
+        "game": "game-004",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 927.002,
+        "kills_end": 27,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ],
+          [
+            229.102,
+            "economy/build/A0ResearchFacility/101/19"
+          ]
+        ],
+        "research_seconds_0_240": 184.398,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 275.4,
+          "R-Wpn-MG-Damage01": 319.9,
+          "R-Vehicle-Engine01": 368.3,
+          "R-Wpn-MG-Damage02": 407.4,
+          "R-Struc-PowerModuleMk1": 478.2,
+          "R-Wpn-MG2Mk1": 494.3
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 346,
+        "kills_360": 0,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 17,
+        "power_360": 175,
+        "kills_480": 14,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 22,
+        "power_480": 86
+      },
+      {
+        "game": "game-005",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 954.002,
+        "kills_end": 32,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 330.3,
+          "R-Wpn-MG-Damage02": 425.4,
+          "R-Wpn-MG2Mk1": 516.3,
+          "R-Vehicle-Engine01": 607.7,
+          "R-Struc-PowerModuleMk1": 695.3,
+          "R-Sys-MobileRepairTurret01": 781.9,
+          "R-Wpn-Rocket05-MiniPod": 868.8
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 8,
+        "droidsBuilt_240": 8,
+        "power_240": 410,
+        "kills_360": 0,
+        "oilRigs_360": 8,
+        "droidsBuilt_360": 16,
+        "power_360": 263,
+        "kills_480": 10,
+        "oilRigs_480": 8,
+        "droidsBuilt_480": 23,
+        "power_480": 158
+      },
+      {
+        "game": "game-006",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 915.002,
+        "kills_end": 24,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ],
+          [
+            231.502,
+            "economy/build/A0ResearchFacility/95/26"
+          ]
+        ],
+        "research_seconds_0_240": 183.698,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 276.2,
+          "R-Wpn-MG-Damage01": 320.4,
+          "R-Vehicle-Engine01": 410.7,
+          "R-Wpn-MG-Damage02": 535.5,
+          "R-Wpn-MG2Mk1": 627.0,
+          "R-Struc-PowerModuleMk1": 718.8,
+          "R-Sys-MobileRepairTurret01": 873.8
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 446,
+        "kills_360": 0,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 17,
+        "power_360": 171,
+        "kills_480": 10,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 25,
+        "power_480": 77
+      },
+      {
+        "game": "game-007",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 942.002,
+        "kills_end": 30,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 328.9,
+          "R-Wpn-MG-Damage02": 425.7,
+          "R-Wpn-MG2Mk1": 516.5,
+          "R-Vehicle-Engine01": 603.9,
+          "R-Struc-PowerModuleMk1": 698.9,
+          "R-Sys-MobileRepairTurret01": 812.4
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 8,
+        "power_240": 305,
+        "kills_360": 6,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 15,
+        "power_360": 254,
+        "kills_480": 11,
+        "oilRigs_480": 6,
+        "droidsBuilt_480": 21,
+        "power_480": 48
+      },
+      {
+        "game": "game-008",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 954.002,
+        "kills_end": 30,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ],
+          [
+            227.402,
+            "economy/build/A0ResearchFacility/101/19"
+          ]
+        ],
+        "research_seconds_0_240": 184.298,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 275.6,
+          "R-Wpn-MG-Damage01": 310.1,
+          "R-Vehicle-Engine01": 362.3,
+          "R-Wpn-MG-Damage02": 406.0,
+          "R-Struc-PowerModuleMk1": 462.4,
+          "R-Wpn-MG2Mk1": 496.2,
+          "R-Sys-MobileRepairTurret01": 803.4
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 346,
+        "kills_360": 0,
+        "oilRigs_360": 5,
+        "droidsBuilt_360": 17,
+        "power_360": 169,
+        "kills_480": 13,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 21,
+        "power_480": 141
+      },
+      {
+        "game": "game-009",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 759.002,
+        "kills_end": 13,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 330.1,
+          "R-Wpn-MG-Damage02": 417.4,
+          "R-Wpn-MG2Mk1": 510.2,
+          "R-Vehicle-Engine01": 597.2,
+          "R-Struc-PowerModuleMk1": 685.0
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 8,
+        "power_240": 305,
+        "kills_360": 3,
+        "oilRigs_360": 5,
+        "droidsBuilt_360": 16,
+        "power_360": 28,
+        "kills_480": 9,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 23,
+        "power_480": 35
+      },
+      {
+        "game": "game-010",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 903.002,
+        "kills_end": 31,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ]
+        ],
+        "research_seconds_0_240": 183.598,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 276.3,
+          "R-Wpn-MG-Damage01": 321.4,
+          "R-Wpn-MG-Damage02": 408.0,
+          "R-Wpn-MG2Mk1": 555.2,
+          "R-Vehicle-Engine01": 659.0,
+          "R-Struc-PowerModuleMk1": 750.2
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 446,
+        "kills_360": 1,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 17,
+        "power_360": 163,
+        "kills_480": 8,
+        "oilRigs_480": 5,
+        "droidsBuilt_480": 25,
+        "power_480": 96
+      },
+      {
+        "game": "game-011",
+        "start": 1,
+        "outcome": "loser",
+        "seconds": 1224.002,
+        "kills_end": 51,
+        "lab_commands": [
+          [
+            10.202,
+            "economy/build/A0ResearchFacility/10/20"
+          ],
+          [
+            909.502,
+            "economy/build/A0ResearchFacility/18/15"
+          ]
+        ],
+        "research_seconds_0_240": 174.998,
+        "technology": {
+          "R-Wpn-MG1Mk1": 65.9,
+          "R-Sys-Engineering01": 153.2,
+          "R-Defense-Tower01": 197.4,
+          "R-Vehicle-Prop-Halftracks": 284.9,
+          "R-Wpn-MG-Damage01": 329.2,
+          "R-Wpn-MG-Damage02": 427.9,
+          "R-Wpn-MG2Mk1": 515.3,
+          "R-Vehicle-Engine01": 616.7,
+          "R-Struc-PowerModuleMk1": 706.2,
+          "R-Sys-MobileRepairTurret01": 835.9,
+          "R-Wpn-MG-Damage03": 1012.9,
+          "R-Sys-Sensor-Turret01": 1025.7
+        },
+        "kills_180": 0,
+        "oilRigs_180": 6,
+        "droidsBuilt_180": 4,
+        "power_180": 451,
+        "kills_240": 0,
+        "oilRigs_240": 8,
+        "droidsBuilt_240": 8,
+        "power_240": 410,
+        "kills_360": 0,
+        "oilRigs_360": 7,
+        "droidsBuilt_360": 16,
+        "power_360": 196,
+        "kills_480": 9,
+        "oilRigs_480": 8,
+        "droidsBuilt_480": 22,
+        "power_480": 32
+      },
+      {
+        "game": "game-012",
+        "start": 2,
+        "outcome": "loser",
+        "seconds": 873.002,
+        "kills_end": 28,
+        "lab_commands": [
+          [
+            0.802,
+            "economy/build/A0ResearchFacility/105/15"
+          ],
+          [
+            166.402,
+            "economy/build/A0ResearchFacility/108/20"
+          ],
+          [
+            271.502,
+            "economy/build/A0ResearchFacility/103/28"
+          ]
+        ],
+        "research_seconds_0_240": 183.698,
+        "technology": {
+          "R-Wpn-MG1Mk1": 57.1,
+          "R-Sys-Engineering01": 144.2,
+          "R-Vehicle-Prop-Halftracks": 231.9,
+          "R-Defense-Tower01": 276.2,
+          "R-Wpn-MG-Damage01": 320.9,
+          "R-Wpn-MG-Damage02": 428.0,
+          "R-Vehicle-Engine01": 435.2,
+          "R-Wpn-MG2Mk1": 520.7,
+          "R-Struc-PowerModuleMk1": 537.5
+        },
+        "kills_180": 0,
+        "oilRigs_180": 7,
+        "droidsBuilt_180": 4,
+        "power_180": 615,
+        "kills_240": 0,
+        "oilRigs_240": 7,
+        "droidsBuilt_240": 7,
+        "power_240": 446,
+        "kills_360": 0,
+        "oilRigs_360": 6,
+        "droidsBuilt_360": 17,
+        "power_360": 145,
+        "kills_480": 11,
+        "oilRigs_480": 4,
+        "droidsBuilt_480": 22,
+        "power_480": 104
+      }
+    ],
+    "treatment": [
+      [
+        "20261210-222342-igqbpnuj",
+        [
+          {
+            "game": "game-001",
+            "start": 1,
+            "outcome": "loser",
+            "seconds": 1035.002,
+            "kills_end": 21,
+            "lab_commands": [
+              [
+                10.202,
+                "economy/build/A0ResearchFacility/10/20"
+              ],
+              [
+                134.802,
+                "economy/build/A0ResearchFacility/13/18"
+              ]
+            ],
+            "research_seconds_0_240": 241.896,
+            "technology": {
+              "R-Wpn-MG1Mk1": 65.9,
+              "R-Sys-Engineering01": 153.2,
+              "R-Defense-Tower01": 197.4,
+              "R-Vehicle-Prop-Halftracks": 260.3,
+              "R-Vehicle-Engine01": 283.7,
+              "R-Wpn-MG-Damage01": 304.6,
+              "R-Wpn-Rocket05-MiniPod": 370.7,
+              "R-Wpn-MG-Damage02": 391.7,
+              "R-Struc-PowerModuleMk1": 462.7,
+              "R-Wpn-MG2Mk1": 478.7,
+              "R-Sys-Sensor-Turret01": 800.1,
+              "R-Sys-MobileRepairTurret01": 910.2,
+              "R-Sys-Sensor-Tower01": 938.6
+            },
+            "kills_180": 0,
+            "oilRigs_180": 7,
+            "droidsBuilt_180": 4,
+            "power_180": 469,
+            "army_180": {
+              "wheeled01/MG1Mk1": 1
+            },
+            "labs_180": 2,
+            "kills_240": 0,
+            "oilRigs_240": 7,
+            "droidsBuilt_240": 6,
+            "power_240": 262,
+            "army_240": {
+              "wheeled01/MG1Mk1": 3
+            },
+            "labs_240": 2,
+            "kills_360": 0,
+            "oilRigs_360": 6,
+            "droidsBuilt_360": 14,
+            "power_360": 143,
+            "army_360": {
+              "HalfTrack/MG1Mk1": 5,
+              "wheeled01/MG1Mk1": 6
+            },
+            "labs_360": 2,
+            "kills_480": 9,
+            "oilRigs_480": 5,
+            "droidsBuilt_480": 19,
+            "power_480": 108,
+            "army_480": {
+              "wheeled01/MG1Mk1": 5,
+              "HalfTrack/MG1Mk1": 3
+            },
+            "labs_480": 2,
+            "first_two_busy_s": 184.102
+          },
+          {
+            "game": "game-002",
+            "start": 2,
+            "outcome": "loser",
+            "seconds": 885.002,
+            "kills_end": 21,
+            "lab_commands": [
+              [
+                0.802,
+                "economy/build/A0ResearchFacility/105/15"
+              ],
+              [
+                132.302,
+                "economy/build/A0ResearchFacility/102/25"
+              ],
+              [
+                263.902,
+                "economy/build/A0ResearchFacility/108/20"
+              ]
+            ],
+            "research_seconds_0_240": 238.096,
+            "technology": {
+              "R-Wpn-MG1Mk1": 57.1,
+              "R-Sys-Engineering01": 144.2,
+              "R-Vehicle-Prop-Halftracks": 233.7,
+              "R-Vehicle-Engine01": 270.0,
+              "R-Wpn-MG-Damage01": 277.9,
+              "R-Wpn-Rocket05-MiniPod": 358.0,
+              "R-Wpn-MG-Damage02": 365.2,
+              "R-Defense-Tower01": 402.1,
+              "R-Wpn-MG2Mk1": 452.4,
+              "R-Struc-PowerModuleMk1": 489.3
+            },
+            "kills_180": 0,
+            "oilRigs_180": 7,
+            "droidsBuilt_180": 4,
+            "power_180": 591,
+            "army_180": {},
+            "labs_180": 1,
+            "kills_240": 0,
+            "oilRigs_240": 7,
+            "droidsBuilt_240": 6,
+            "power_240": 309,
+            "army_240": {
+              "wheeled01/MG1Mk1": 3
+            },
+            "labs_240": 2,
+            "kills_360": 1,
+            "oilRigs_360": 6,
+            "droidsBuilt_360": 14,
+            "power_360": 166,
+            "army_360": {
+              "HalfTrack/MG1Mk1": 5,
+              "wheeled01/MG1Mk1": 3
+            },
+            "labs_360": 2,
+            "kills_480": 1,
+            "oilRigs_480": 4,
+            "droidsBuilt_480": 19,
+            "power_480": 92,
+            "army_480": {
+              "wheeled01/MG1Mk1": 4,
+              "HalfTrack/MG1Mk1": 5
+            },
+            "labs_480": 2,
+            "first_two_busy_s": 185.202
+          }
+        ]
+      ]
+    ],
+    "comparison": {
+      "1": {
+        "control_n": 6,
+        "control": {
+          "kills_480": 9.5,
+          "oilRigs_360": 6.5,
+          "droidsBuilt_480": 22.5,
+          "kills_end": 31.0,
+          "seconds": 948.002,
+          "research_seconds_0_240": 174.998,
+          "R-Vehicle-Prop-Halftracks": [
+            6,
+            284.9
+          ],
+          "R-Wpn-Rocket05-MiniPod": [
+            1,
+            868.8
+          ],
+          "R-Wpn-MG-Damage01": [
+            6,
+            330.20000000000005
+          ],
+          "R-Wpn-MG2Mk1": [
+            6,
+            515.8
+          ]
+        },
+        "20261210-222342-igqbpnuj": {
+          "n": 1,
+          "result": {
+            "kills_480": 9,
+            "oilRigs_360": 6,
+            "droidsBuilt_480": 19,
+            "kills_end": 21,
+            "seconds": 1035.002,
+            "research_seconds_0_240": 241.896,
+            "R-Vehicle-Prop-Halftracks": [
+              1,
+              260.3
+            ],
+            "R-Wpn-Rocket05-MiniPod": [
+              1,
+              370.7
+            ],
+            "R-Wpn-MG-Damage01": [
+              1,
+              304.6
+            ],
+            "R-Wpn-MG2Mk1": [
+              1,
+              478.7
+            ]
+          },
+          "gate": false
+        }
+      },
+      "2": {
+        "control_n": 6,
+        "control": {
+          "kills_480": 11.0,
+          "oilRigs_360": 6.0,
+          "droidsBuilt_480": 23.5,
+          "kills_end": 28.5,
+          "seconds": 921.002,
+          "research_seconds_0_240": 183.698,
+          "R-Vehicle-Prop-Halftracks": [
+            6,
+            231.9
+          ],
+          "R-Wpn-Rocket05-MiniPod": [
+            0,
+            null
+          ],
+          "R-Wpn-MG-Damage01": [
+            6,
+            320.54999999999995
+          ],
+          "R-Wpn-MG2Mk1": [
+            6,
+            515.95
+          ]
+        },
+        "20261210-222342-igqbpnuj": {
+          "n": 1,
+          "result": {
+            "kills_480": 1,
+            "oilRigs_360": 6,
+            "droidsBuilt_480": 19,
+            "kills_end": 21,
+            "seconds": 885.002,
+            "research_seconds_0_240": 238.096,
+            "R-Vehicle-Prop-Halftracks": [
+              1,
+              233.7
+            ],
+            "R-Wpn-Rocket05-MiniPod": [
+              1,
+              358.0
+            ],
+            "R-Wpn-MG-Damage01": [
+              1,
+              277.9
+            ],
+            "R-Wpn-MG2Mk1": [
+              1,
+              452.4
+            ]
+          },
+          "gate": false
+        }
+      }
+    }
+  },
+  "saving_for_counter": {
+    "saving": [
+      {
+        "slot": 0,
+        "outcome": "loser",
+        "sim_s": 645.002,
+        "droids_built": 49,
+        "log_deliveries": 49,
+        "kills": 0,
+        "enemy_built": 25,
+        "at_deliveries": 5,
+        "at_delivered_power": 680,
+        "at_weapons": {
+          "Rocket-Pod": 5
+        },
+        "first_at_s": 231.602,
+        "plans": {
+          "begin": 2,
+          "submitted": 2
+        },
+        "total_factory_wait_s": 8.7,
+        "starts": [
+          [
+            194.6,
+            160379,
+            115,
+            57
+          ],
+          [
+            218.2,
+            160331,
+            115,
+            110
+          ]
+        ],
+        "at_deliveries_s": [
+          231.6,
+          239.8,
+          378.0,
+          383.0,
+          454.8
+        ]
+      },
+      {
+        "slot": 1,
+        "outcome": "loser",
+        "sim_s": 609.002,
+        "droids_built": 40,
+        "log_deliveries": 40,
+        "kills": 1,
+        "enemy_built": 29,
+        "at_deliveries": 3,
+        "at_delivered_power": 474,
+        "at_weapons": {
+          "Rocket-Pod": 2,
+          "Rocket-LtA-T": 1
+        },
+        "first_at_s": 190.702,
+        "plans": {},
+        "total_factory_wait_s": 0.0,
+        "starts": [],
+        "at_deliveries_s": [
+          190.7,
+          220.4,
+          397.4
+        ]
+      }
+    ],
+    "control": [
+      {
+        "slot": 0,
+        "outcome": "loser",
+        "sim_s": 675.002,
+        "droids_built": 53,
+        "log_deliveries": 53,
+        "kills": 0,
+        "enemy_built": 27,
+        "at_deliveries": 7,
+        "at_delivered_power": 955,
+        "at_weapons": {
+          "Rocket-Pod": 7
+        },
+        "first_at_s": 253.402,
+        "plans": {},
+        "total_factory_wait_s": 0.0,
+        "starts": [],
+        "at_deliveries_s": [
+          253.4,
+          273.2,
+          279.6,
+          363.9,
+          409.0,
+          447.4,
+          503.6
+        ]
+      },
+      {
+        "slot": 1,
+        "outcome": "loser",
+        "sim_s": 534.002,
+        "droids_built": 28,
+        "log_deliveries": 28,
+        "kills": 0,
+        "enemy_built": 24,
+        "at_deliveries": 5,
+        "at_delivered_power": 690,
+        "at_weapons": {
+          "Rocket-Pod": 4,
+          "Rocket-LtA-T": 1
+        },
+        "first_at_s": 190.702,
+        "plans": {},
+        "total_factory_wait_s": 0.0,
+        "starts": [],
+        "at_deliveries_s": [
+          190.7,
+          220.9,
+          336.1,
+          376.6,
+          432.0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "game": {
+    "alliancesType": 2,
+    "baseType": 0,
+    "gameLimit": 1800000,
+    "idleTime": 300000,
+    "mapName": "Gamma",
+    "maxPlayers": 3,
+    "mods": "",
+    "multiTechLevel": 1,
+    "powerType": 1,
+    "scavengers": 0,
+    "startDate": 1796915083267,
+    "version": "4.7.0",
+    "timeGameEnd": 858002,
+    "timeout": false,
+    "cheated": false
+  },
+  "JSONversion": 12,
+  "reportedFrames": 29,
+  "researchEvents": 52,
+  "frameSamples": [
+    {
+      "gameTime": 102,
+      "playerData": [
+        {
+          "index": 1,
+          "power": 1300,
+          "oilRigs": 0,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "structs": 0,
+          "researchComplete": 3
+        },
+        {
+          "index": 2,
+          "power": 1300,
+          "oilRigs": 0,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "structs": 0,
+          "researchComplete": 3
+        }
+      ]
+    },
+    {
+      "gameTime": 300102,
+      "playerData": [
+        {
+          "index": 1,
+          "power": 41,
+          "oilRigs": 15,
+          "droids": 14,
+          "droidsBuilt": 17,
+          "structs": 31,
+          "researchComplete": 10
+        },
+        {
+          "index": 2,
+          "power": 442,
+          "oilRigs": 11,
+          "droids": 13,
+          "droidsBuilt": 17,
+          "structs": 19,
+          "researchComplete": 7
+        }
+      ]
+    },
+    {
+      "gameTime": 600102,
+      "playerData": [
+        {
+          "index": 1,
+          "power": 1920,
+          "oilRigs": 18,
+          "droids": 26,
+          "droidsBuilt": 41,
+          "structs": 46,
+          "researchComplete": 25
+        },
+        {
+          "index": 2,
+          "power": 187,
+          "oilRigs": 6,
+          "droids": 14,
+          "droidsBuilt": 38,
+          "structs": 22,
+          "researchComplete": 17
+        }
+      ]
+    }
+  ],
+  "playerData": [
+    {
+      "index": 0,
+      "position": 0,
+      "team": 0,
+      "usertype": "",
+      "ai": {
+        "difficulty": -2,
+        "scriptName": "nexus.js"
+      },
+      "droidsBuilt": 0,
+      "researchComplete": 3,
+      "oilRigs": 0,
+      "structs": 0,
+      "droids": 0
+    },
+    {
+      "index": 1,
+      "position": 1,
+      "team": 1,
+      "usertype": "winner",
+      "ai": {
+        "difficulty": 3,
+        "scriptName": "Cobra.js"
+      },
+      "droidsBuilt": 80,
+      "researchComplete": 37,
+      "oilRigs": 23,
+      "structs": 56,
+      "droids": 55
+    },
+    {
+      "index": 2,
+      "position": 2,
+      "team": 2,
+      "usertype": "loser",
+      "ai": {
+        "difficulty": 3,
+        "scriptName": "nb_generic.js"
+      },
+      "droidsBuilt": 55,
+      "researchComplete": 21,
+      "oilRigs": 4,
+      "structs": 7,
+      "droids": 0
+    }
+  ],
+  "configSHA256": "a0f340623dce345a52e090358267a9ecf3148ad5d535e3744dfd6d805a63079f",
+  "observerSHA256": "867de1756575bc8007604b7bdf092a8e72ba58faad47f31f6b54503f36f2f03e",
+  "gamelogSHA256": "53c448564d585bf9db524e60feb6515e90965a557aabf74192c5adfe14d95a24",
+  "replaySHA256": "34ba42ff3c94a9af0907d6d25435ea2940fcc2903566f2a493d80de07a812797"
+}

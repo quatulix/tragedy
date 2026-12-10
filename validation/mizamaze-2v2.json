@@ -1,0 +1,231 @@
+{
+  "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+  "packages": {
+    "TRAGEDY.wz": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+  },
+  "jobs": 1,
+  "scenario": {
+    "challenge": {
+      "name": "MizaMaze two teams with scavengers",
+      "map": "Sk-MizaMaze",
+      "maxPlayers": 8,
+      "alliances": 2,
+      "techLevel": 1,
+      "bases": 1,
+      "powerLevel": 1,
+      "scavengers": 1
+    },
+    "scripts": {
+      "extra": "observer.js"
+    },
+    "player_0": {
+      "position": 0,
+      "team": 0
+    },
+    "player_1": {
+      "ai": "multiplay/skirmish/tragedy.js",
+      "difficulty": "Medium",
+      "team": 1,
+      "position": 1
+    },
+    "player_2": {
+      "ai": "multiplay/skirmish/Cobra.js",
+      "difficulty": "Medium",
+      "team": 2,
+      "position": 2
+    },
+    "player_3": {
+      "ai": "multiplay/skirmish/semperfi.js",
+      "difficulty": "Medium",
+      "team": 1,
+      "position": 5
+    },
+    "player_4": {
+      "ai": "multiplay/skirmish/nb_generic.js",
+      "difficulty": "Medium",
+      "team": 2,
+      "position": 6
+    },
+    "player_5": {
+      "closed": true,
+      "position": 3
+    },
+    "player_6": {
+      "closed": true,
+      "position": 4
+    },
+    "player_7": {
+      "closed": true,
+      "position": 7
+    }
+  },
+  "matches": [
+    {
+      "game": 1,
+      "profile": "game-001",
+      "status": "finished",
+      "sim_seconds": 1764.002,
+      "players": [
+        {
+          "slot": 1,
+          "script": "tragedy.js",
+          "position": 1,
+          "team": 1,
+          "outcome": "loser",
+          "droids_built": 80,
+          "structures_built": 19,
+          "kills": 15,
+          "research": 67,
+          "oil": 0,
+          "audit": {
+            "gestures": 4175,
+            "peak_second": 10,
+            "peak_minute": 298,
+            "accepted": {
+              "move": 130,
+              "build": 43,
+              "look": 130,
+              "produce": 82,
+              "research": 4,
+              "help": 2,
+              "scout": 379,
+              "hold": 1
+            },
+            "rejected": {
+              "build": 153,
+              "research": 5,
+              "scout": 5
+            },
+            "peak_droids": 45,
+            "known_oil": 31,
+            "peak_visible_contacts": 2
+          }
+        },
+        {
+          "slot": 2,
+          "script": "Cobra.js",
+          "position": 2,
+          "team": 2,
+          "outcome": "winner",
+          "droids_built": 145,
+          "structures_built": 84,
+          "kills": 136,
+          "research": 106,
+          "oil": 28
+        },
+        {
+          "slot": 3,
+          "script": "semperfi.js",
+          "position": 5,
+          "team": 1,
+          "outcome": "loser",
+          "droids_built": 107,
+          "structures_built": 88,
+          "kills": 34,
+          "research": 67,
+          "oil": 4
+        },
+        {
+          "slot": 4,
+          "script": "nb_generic.js",
+          "position": 6,
+          "team": 2,
+          "outcome": "winner",
+          "droids_built": 62,
+          "structures_built": 51,
+          "kills": 34,
+          "research": 106,
+          "oil": 14
+        }
+      ],
+      "mods": "TRAGEDY.wz",
+      "start_offset_s": 0.0117,
+      "wall_seconds": 131.4079
+    },
+    {
+      "game": 2,
+      "profile": "game-002",
+      "status": "game_timeout",
+      "sim_seconds": 1800.002,
+      "players": [
+        {
+          "slot": 1,
+          "script": "tragedy.js",
+          "position": 2,
+          "team": 1,
+          "outcome": "contender",
+          "droids_built": 178,
+          "structures_built": 37,
+          "kills": 17,
+          "research": 77,
+          "oil": 10,
+          "audit": {
+            "gestures": 7998,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 233,
+              "look": 86,
+              "build": 68,
+              "produce": 183,
+              "research": 10,
+              "help": 14,
+              "scout": 236,
+              "hold": 5,
+              "repair": 30
+            },
+            "rejected": {
+              "research": 14,
+              "build": 172,
+              "scout": 2
+            },
+            "peak_droids": 135,
+            "known_oil": 36,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "slot": 2,
+          "script": "Cobra.js",
+          "position": 1,
+          "team": 2,
+          "outcome": "contender",
+          "droids_built": 56,
+          "structures_built": 41,
+          "kills": 25,
+          "research": 81,
+          "oil": 1
+        },
+        {
+          "slot": 3,
+          "script": "semperfi.js",
+          "position": 5,
+          "team": 1,
+          "outcome": "contender",
+          "droids_built": 108,
+          "structures_built": 89,
+          "kills": 72,
+          "research": 77,
+          "oil": 21
+        },
+        {
+          "slot": 4,
+          "script": "nb_generic.js",
+          "position": 6,
+          "team": 2,
+          "outcome": "contender",
+          "droids_built": 100,
+          "structures_built": 70,
+          "kills": 94,
+          "research": 81,
+          "oil": 17
+        }
+      ],
+      "mods": "TRAGEDY.wz",
+      "start_offset_s": 131.9023,
+      "wall_seconds": 239.6477
+    }
+  ],
+  "sim_seconds": 3564.004,
+  "wall_seconds": 372.3211
+}

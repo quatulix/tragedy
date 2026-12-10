@@ -1,0 +1,7 @@
+{
+  "AI": {
+    "name": "TRAGEDY",
+    "js": "tragedy.js",
+    "tip": "Adaptive skirmish opponent with scouting and a shared input budget. Select Medium for standard human income."
+  }
+}

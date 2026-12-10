@@ -1,0 +1,33 @@
+{
+  "challenge": {
+    "name": "Gamma Stock 1v1",
+    "map": "Gamma",
+    "maxPlayers": 3,
+    "alliances": 2,
+    "techLevel": 1,
+    "bases": 1,
+    "powerLevel": 1,
+    "scavengers": 0
+  },
+  "scripts": {
+    "extra": "observer.js"
+  },
+  "player_0": {
+    "position": 0,
+    "team": 0
+  },
+  "player_1": {
+    "name": "Cobra",
+    "ai": "multiplay/skirmish/Cobra.js",
+    "difficulty": "Hard",
+    "position": 1,
+    "team": 1
+  },
+  "player_2": {
+    "name": "NullBot",
+    "ai": "multiplay/skirmish/nb_generic.js",
+    "difficulty": "Hard",
+    "position": 2,
+    "team": 2
+  }
+}

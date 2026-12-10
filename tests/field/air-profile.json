@@ -1,0 +1,20 @@
+{
+  "scenario": "air-profile",
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+  "evidence": {
+    "initialMeasuredMs": 102,
+    "initialAntiAirNeed": 0,
+    "opticalEvidenceMs": 13402,
+    "seen": [
+      "pad",
+      "vtol",
+      "vtol"
+    ],
+    "firstPositiveNeedSampleMs": 15102,
+    "antiAirNeed": 1,
+    "airProfileActiveMs": 30202
+  },
+  "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+}

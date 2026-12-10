@@ -1,0 +1,35 @@
+{
+  "scenario": "coordination",
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+  "evidence": {
+    "plannedDeparturesMs": [
+      4102,
+      8861.62
+    ],
+    "paidApproachMs": [
+      4902,
+      9302
+    ],
+    "sameTargetAttackMs": [
+      15702,
+      11102
+    ],
+    "allSixInNativeAttackMs": 16102,
+    "firstMajorityWithin7_5TilesMs": {
+      "far": 15102,
+      "near": 11602
+    },
+    "firstNativeShotMs": {
+      "far": 16003,
+      "near": 11403
+    },
+    "firstTargetDamageSampleMs": 12602,
+    "targetTile": [
+      11,
+      16
+    ]
+  },
+  "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+}

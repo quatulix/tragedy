@@ -1,0 +1,28 @@
+{
+  "scenario": "service",
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+  "evidence": {
+    "patient": {
+      "initialHPPercent": 29.76,
+      "gestureMs": 202,
+      "nativeOrder": 14,
+      "nativeOrderSeenMs": 602,
+      "atLeast85PercentAtFacilityMs": 5102,
+      "firstNewFieldOrderMs": 9402,
+      "newOrder": "scout"
+    },
+    "aircraft": {
+      "initialHPPercent": 40,
+      "gestureMs": 502,
+      "nativeOrder": 32,
+      "nativeOrderSeenMs": 1102,
+      "atLeast85PercentAtFacilityMs": 14102,
+      "firstNewFieldOrderMs": 14402,
+      "newOrder": "scout"
+    },
+    "groundStableFromMs": 5102
+  },
+  "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+}

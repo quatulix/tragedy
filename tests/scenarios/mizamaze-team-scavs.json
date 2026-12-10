@@ -1,0 +1,55 @@
+{
+  "challenge": {
+    "name": "MizaMaze two teams with scavengers",
+    "map": "Sk-MizaMaze",
+    "maxPlayers": 8,
+    "alliances": 2,
+    "techLevel": 1,
+    "bases": 1,
+    "powerLevel": 1,
+    "scavengers": 1
+  },
+  "scripts": {
+    "extra": "observer.js"
+  },
+  "player_0": {
+    "position": 0,
+    "team": 0
+  },
+  "player_1": {
+    "ai": "multiplay/skirmish/tragedy.js",
+    "difficulty": "Medium",
+    "team": 1,
+    "position": 1
+  },
+  "player_2": {
+    "ai": "multiplay/skirmish/Cobra.js",
+    "difficulty": "Medium",
+    "team": 2,
+    "position": 2
+  },
+  "player_3": {
+    "ai": "multiplay/skirmish/semperfi.js",
+    "difficulty": "Medium",
+    "team": 1,
+    "position": 5
+  },
+  "player_4": {
+    "ai": "multiplay/skirmish/nb_generic.js",
+    "difficulty": "Medium",
+    "team": 2,
+    "position": 6
+  },
+  "player_5": {
+    "closed": true,
+    "position": 3
+  },
+  "player_6": {
+    "closed": true,
+    "position": 4
+  },
+  "player_7": {
+    "closed": true,
+    "position": 7
+  }
+}

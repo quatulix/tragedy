@@ -1,0 +1,134 @@
+{
+  "engine": "4.7.0",
+  "engineSHA256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+  "releaseSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3",
+  "map": "Gamma",
+  "scenes": [
+    {
+      "scene": "air",
+      "emitterTile": [
+        22,
+        18
+      ],
+      "initialBlipCell": {
+        "x": 22,
+        "y": 18
+      },
+      "nativePartialMs": 202,
+      "nativePartialAtAssignment": true,
+      "firstRadarMs": 802,
+      "assignedMs": 8602,
+      "initialScout": [
+        29,
+        26,
+        100
+      ],
+      "distinctReserve": [
+        5,
+        16,
+        100
+      ],
+      "moveAcceptedMs": 8902,
+      "peakInputsPerSecond": 9,
+      "peakInputsPerMinute": 56,
+      "paidSteps": [
+        {
+          "ms": 8602,
+          "action": "camera",
+          "kind": "move"
+        },
+        {
+          "ms": 8702,
+          "action": "select",
+          "kind": "move"
+        },
+        {
+          "ms": 8802,
+          "action": "camera",
+          "kind": "move"
+        },
+        {
+          "ms": 8902,
+          "action": "command",
+          "kind": "move"
+        },
+        {
+          "ms": 13102,
+          "action": "camera",
+          "kind": "hold"
+        },
+        {
+          "ms": 13202,
+          "action": "select",
+          "kind": "hold"
+        },
+        {
+          "ms": 13302,
+          "action": "command",
+          "kind": "hold"
+        },
+        {
+          "ms": 13602,
+          "action": "camera",
+          "kind": "look"
+        }
+      ],
+      "outcome": "optical-contact",
+      "actualTravelMs": 11002,
+      "holdAcceptedMs": 13302,
+      "lookAcceptedMs": 13602,
+      "nativeFullMsNearTicket": 14402,
+      "firstOpticalTicketMs": 14502,
+      "confirmedMs": 15102
+    },
+    {
+      "scene": "blocked",
+      "emitterTile": [
+        22,
+        18
+      ],
+      "initialBlipCell": {
+        "x": 22,
+        "y": 18
+      },
+      "nativePartialMs": 202,
+      "nativePartialAtAssignment": true,
+      "firstRadarMs": 802,
+      "assignedMs": 8602,
+      "initialScout": [
+        9,
+        17,
+        100
+      ],
+      "distinctReserve": [
+        5,
+        16,
+        100
+      ],
+      "moveAcceptedMs": 8802,
+      "peakInputsPerSecond": 7,
+      "peakInputsPerMinute": 15,
+      "paidSteps": [
+        {
+          "ms": 8602,
+          "action": "select",
+          "kind": "move"
+        },
+        {
+          "ms": 8702,
+          "action": "camera",
+          "kind": "move"
+        },
+        {
+          "ms": 8802,
+          "action": "command",
+          "kind": "move"
+        }
+      ],
+      "outcome": "blocked",
+      "endedMs": 18602,
+      "displacementTiles": 0,
+      "opticalTickets": 0
+    }
+  ]
+}

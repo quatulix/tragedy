@@ -1,0 +1,1259 @@
+{
+  "description": "Native live frames from Gamma game 11, eight mirrored pairs against NullBot on Medium.",
+  "release_sha256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3",
+  "raw_gamelog_sha256": "7c79b43dbc78fdbb1bf7025c71f805b1d080f58907f335fa8dbb145aa64e6912",
+  "scenario": {
+    "challenge": {
+      "name": "Gamma Stock 1v1",
+      "map": "Gamma",
+      "maxPlayers": 3,
+      "alliances": 2,
+      "techLevel": 1,
+      "bases": 1,
+      "powerLevel": 1,
+      "scavengers": 0
+    },
+    "scripts": {
+      "extra": "observer.js"
+    },
+    "player_0": {
+      "position": 0,
+      "team": 0
+    },
+    "player_1": {
+      "name": "Cobra",
+      "ai": "multiplay/skirmish/tragedy.js",
+      "difficulty": "Medium",
+      "position": 1,
+      "team": 1
+    },
+    "player_2": {
+      "name": "NullBot",
+      "ai": "multiplay/skirmish/nb_generic.js",
+      "difficulty": "Medium",
+      "position": 2,
+      "team": 2
+    }
+  },
+  "end_time_ms": 933002,
+  "end": [
+    {
+      "index": 1,
+      "position": 1,
+      "team": 1,
+      "oilRigs": 12,
+      "power": 391,
+      "droids": 38,
+      "droidsBuilt": 46,
+      "droidsLost": 6,
+      "kills": 28,
+      "structs": 23,
+      "structuresBuilt": 24,
+      "structureKills": 19,
+      "researchComplete": 14,
+      "usertype": "winner"
+    },
+    {
+      "index": 2,
+      "position": 2,
+      "team": 2,
+      "oilRigs": 13,
+      "power": 2357,
+      "droids": 0,
+      "droidsBuilt": 26,
+      "droidsLost": 28,
+      "kills": 6,
+      "structs": 15,
+      "structuresBuilt": 33,
+      "structureKills": 0,
+      "researchComplete": 26,
+      "usertype": "loser"
+    }
+  ],
+  "frames": [
+    {
+      "time_ms": 102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 0,
+          "power": 1300,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 0,
+          "structuresBuilt": 0,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 0,
+          "power": 1300,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 0,
+          "structuresBuilt": 0,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 30102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 0,
+          "power": 1100,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 2,
+          "structuresBuilt": 0,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 0,
+          "power": 1200,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 2,
+          "structuresBuilt": 1,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 60102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 1,
+          "power": 1038,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 3,
+          "structuresBuilt": 1,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 0,
+          "power": 1001,
+          "droids": 2,
+          "droidsBuilt": 0,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 2,
+          "structuresBuilt": 2,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 90102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 4,
+          "power": 938,
+          "droids": 3,
+          "droidsBuilt": 1,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 6,
+          "structuresBuilt": 6,
+          "structureKills": 0,
+          "researchComplete": 4,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 0,
+          "power": 901,
+          "droids": 3,
+          "droidsBuilt": 1,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 3,
+          "structuresBuilt": 3,
+          "structureKills": 0,
+          "researchComplete": 3,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 120102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 4,
+          "power": 726,
+          "droids": 4,
+          "droidsBuilt": 2,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 8,
+          "structuresBuilt": 6,
+          "structureKills": 0,
+          "researchComplete": 4,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 0,
+          "power": 631,
+          "droids": 3,
+          "droidsBuilt": 1,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 4,
+          "structuresBuilt": 4,
+          "structureKills": 0,
+          "researchComplete": 4,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 150102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 5,
+          "power": 571,
+          "droids": 5,
+          "droidsBuilt": 3,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 10,
+          "structuresBuilt": 8,
+          "structureKills": 0,
+          "researchComplete": 4,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 4,
+          "power": 531,
+          "droids": 5,
+          "droidsBuilt": 3,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 9,
+          "structuresBuilt": 8,
+          "structureKills": 0,
+          "researchComplete": 4,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 180102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 6,
+          "power": 451,
+          "droids": 6,
+          "droidsBuilt": 4,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 12,
+          "structuresBuilt": 11,
+          "structureKills": 0,
+          "researchComplete": 5,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 5,
+          "power": 165,
+          "droids": 5,
+          "droidsBuilt": 3,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 12,
+          "structuresBuilt": 10,
+          "structureKills": 0,
+          "researchComplete": 7,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 210102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 400,
+          "droids": 8,
+          "droidsBuilt": 6,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 13,
+          "structuresBuilt": 13,
+          "structureKills": 0,
+          "researchComplete": 6,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 6,
+          "power": 196,
+          "droids": 5,
+          "droidsBuilt": 3,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 13,
+          "structuresBuilt": 13,
+          "structureKills": 0,
+          "researchComplete": 8,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 240102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 305,
+          "droids": 10,
+          "droidsBuilt": 8,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 14,
+          "structuresBuilt": 13,
+          "structureKills": 0,
+          "researchComplete": 6,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 9,
+          "power": 100,
+          "droids": 7,
+          "droidsBuilt": 5,
+          "droidsLost": 0,
+          "kills": 0,
+          "structs": 16,
+          "structuresBuilt": 15,
+          "structureKills": 0,
+          "researchComplete": 8,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 270102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 311,
+          "droids": 11,
+          "droidsBuilt": 10,
+          "droidsLost": 1,
+          "kills": 0,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 0,
+          "researchComplete": 6,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 12,
+          "power": 90,
+          "droids": 9,
+          "droidsBuilt": 7,
+          "droidsLost": 0,
+          "kills": 1,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 0,
+          "researchComplete": 9,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 300102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 291,
+          "droids": 13,
+          "droidsBuilt": 12,
+          "droidsLost": 1,
+          "kills": 0,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 0,
+          "researchComplete": 7,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 89,
+          "droids": 9,
+          "droidsBuilt": 7,
+          "droidsLost": 0,
+          "kills": 1,
+          "structs": 21,
+          "structuresBuilt": 21,
+          "structureKills": 0,
+          "researchComplete": 10,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 330102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 283,
+          "droids": 15,
+          "droidsBuilt": 14,
+          "droidsLost": 1,
+          "kills": 1,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 0,
+          "researchComplete": 8,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 15,
+          "power": 66,
+          "droids": 10,
+          "droidsBuilt": 9,
+          "droidsLost": 1,
+          "kills": 1,
+          "structs": 23,
+          "structuresBuilt": 22,
+          "structureKills": 0,
+          "researchComplete": 10,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 360102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 237,
+          "droids": 17,
+          "droidsBuilt": 16,
+          "droidsLost": 1,
+          "kills": 2,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 0,
+          "researchComplete": 8,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 15,
+          "power": 2,
+          "droids": 10,
+          "droidsBuilt": 10,
+          "droidsLost": 2,
+          "kills": 1,
+          "structs": 26,
+          "structuresBuilt": 23,
+          "structureKills": 0,
+          "researchComplete": 12,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 390102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 291,
+          "droids": 18,
+          "droidsBuilt": 17,
+          "droidsLost": 1,
+          "kills": 3,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 1,
+          "researchComplete": 8,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 63,
+          "droids": 10,
+          "droidsBuilt": 11,
+          "droidsLost": 3,
+          "kills": 1,
+          "structs": 25,
+          "structuresBuilt": 23,
+          "structureKills": 0,
+          "researchComplete": 12,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 420102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 7,
+          "power": 245,
+          "droids": 18,
+          "droidsBuilt": 19,
+          "droidsLost": 1,
+          "kills": 3,
+          "structs": 14,
+          "structuresBuilt": 14,
+          "structureKills": 1,
+          "researchComplete": 9,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 105,
+          "droids": 10,
+          "droidsBuilt": 11,
+          "droidsLost": 3,
+          "kills": 1,
+          "structs": 26,
+          "structuresBuilt": 26,
+          "structureKills": 0,
+          "researchComplete": 12,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 450102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 8,
+          "power": 239,
+          "droids": 19,
+          "droidsBuilt": 21,
+          "droidsLost": 1,
+          "kills": 5,
+          "structs": 15,
+          "structuresBuilt": 15,
+          "structureKills": 1,
+          "researchComplete": 9,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 5,
+          "droids": 8,
+          "droidsBuilt": 11,
+          "droidsLost": 5,
+          "kills": 1,
+          "structs": 26,
+          "structuresBuilt": 26,
+          "structureKills": 0,
+          "researchComplete": 13,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 480102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 8,
+          "power": 197,
+          "droids": 21,
+          "droidsBuilt": 23,
+          "droidsLost": 1,
+          "kills": 5,
+          "structs": 16,
+          "structuresBuilt": 15,
+          "structureKills": 2,
+          "researchComplete": 9,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 102,
+          "droids": 8,
+          "droidsBuilt": 11,
+          "droidsLost": 5,
+          "kills": 1,
+          "structs": 25,
+          "structuresBuilt": 27,
+          "structureKills": 0,
+          "researchComplete": 15,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 510102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 8,
+          "power": 190,
+          "droids": 23,
+          "droidsBuilt": 25,
+          "droidsLost": 1,
+          "kills": 6,
+          "structs": 16,
+          "structuresBuilt": 16,
+          "structureKills": 2,
+          "researchComplete": 10,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 31,
+          "droids": 9,
+          "droidsBuilt": 13,
+          "droidsLost": 6,
+          "kills": 1,
+          "structs": 26,
+          "structuresBuilt": 29,
+          "structureKills": 0,
+          "researchComplete": 17,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 540102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 9,
+          "power": 134,
+          "droids": 24,
+          "droidsBuilt": 26,
+          "droidsLost": 1,
+          "kills": 7,
+          "structs": 18,
+          "structuresBuilt": 17,
+          "structureKills": 3,
+          "researchComplete": 10,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 202,
+          "droids": 8,
+          "droidsBuilt": 13,
+          "droidsLost": 7,
+          "kills": 1,
+          "structs": 26,
+          "structuresBuilt": 31,
+          "structureKills": 0,
+          "researchComplete": 18,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 570102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 9,
+          "power": 143,
+          "droids": 26,
+          "droidsBuilt": 28,
+          "droidsLost": 1,
+          "kills": 7,
+          "structs": 18,
+          "structuresBuilt": 18,
+          "structureKills": 4,
+          "researchComplete": 10,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 347,
+          "droids": 9,
+          "droidsBuilt": 14,
+          "droidsLost": 7,
+          "kills": 1,
+          "structs": 25,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 19,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 600102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 11,
+          "power": 227,
+          "droids": 27,
+          "droidsBuilt": 29,
+          "droidsLost": 1,
+          "kills": 12,
+          "structs": 20,
+          "structuresBuilt": 19,
+          "structureKills": 5,
+          "researchComplete": 10,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 457,
+          "droids": 5,
+          "droidsBuilt": 15,
+          "droidsLost": 12,
+          "kills": 1,
+          "structs": 25,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 20,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 630102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 10,
+          "power": 220,
+          "droids": 28,
+          "droidsBuilt": 31,
+          "droidsLost": 2,
+          "kills": 13,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 6,
+          "researchComplete": 11,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 758,
+          "droids": 5,
+          "droidsBuilt": 16,
+          "droidsLost": 13,
+          "kills": 2,
+          "structs": 24,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 21,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 660102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 10,
+          "power": 231,
+          "droids": 29,
+          "droidsBuilt": 33,
+          "droidsLost": 3,
+          "kills": 14,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 7,
+          "researchComplete": 11,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 1091,
+          "droids": 5,
+          "droidsBuilt": 17,
+          "droidsLost": 14,
+          "kills": 3,
+          "structs": 23,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 21,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 690102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 10,
+          "power": 282,
+          "droids": 29,
+          "droidsBuilt": 34,
+          "droidsLost": 4,
+          "kills": 15,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 9,
+          "researchComplete": 12,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 974,
+          "droids": 6,
+          "droidsBuilt": 19,
+          "droidsLost": 15,
+          "kills": 4,
+          "structs": 23,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 22,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 720102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 10,
+          "power": 370,
+          "droids": 28,
+          "droidsBuilt": 35,
+          "droidsLost": 5,
+          "kills": 21,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 9,
+          "researchComplete": 12,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 14,
+          "power": 1305,
+          "droids": 0,
+          "droidsBuilt": 19,
+          "droidsLost": 21,
+          "kills": 5,
+          "structs": 23,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 23,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 750102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 10,
+          "power": 384,
+          "droids": 30,
+          "droidsBuilt": 37,
+          "droidsLost": 5,
+          "kills": 22,
+          "structs": 19,
+          "structuresBuilt": 19,
+          "structureKills": 12,
+          "researchComplete": 13,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 1485,
+          "droids": 1,
+          "droidsBuilt": 21,
+          "droidsLost": 22,
+          "kills": 5,
+          "structs": 21,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 24,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 780102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 11,
+          "power": 481,
+          "droids": 30,
+          "droidsBuilt": 38,
+          "droidsLost": 6,
+          "kills": 23,
+          "structs": 20,
+          "structuresBuilt": 20,
+          "structureKills": 13,
+          "researchComplete": 13,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 1729,
+          "droids": 1,
+          "droidsBuilt": 22,
+          "droidsLost": 23,
+          "kills": 6,
+          "structs": 20,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 25,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 810102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 11,
+          "power": 562,
+          "droids": 32,
+          "droidsBuilt": 40,
+          "droidsLost": 6,
+          "kills": 24,
+          "structs": 20,
+          "structuresBuilt": 21,
+          "structureKills": 14,
+          "researchComplete": 13,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 1989,
+          "droids": 1,
+          "droidsBuilt": 23,
+          "droidsLost": 24,
+          "kills": 6,
+          "structs": 19,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 25,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 840102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 11,
+          "power": 546,
+          "droids": 33,
+          "droidsBuilt": 41,
+          "droidsLost": 6,
+          "kills": 25,
+          "structs": 22,
+          "structuresBuilt": 21,
+          "structureKills": 14,
+          "researchComplete": 13,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 2153,
+          "droids": 1,
+          "droidsBuilt": 24,
+          "droidsLost": 25,
+          "kills": 6,
+          "structs": 19,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 25,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 870102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 12,
+          "power": 311,
+          "droids": 35,
+          "droidsBuilt": 43,
+          "droidsLost": 6,
+          "kills": 26,
+          "structs": 23,
+          "structuresBuilt": 23,
+          "structureKills": 15,
+          "researchComplete": 14,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 2274,
+          "droids": 0,
+          "droidsBuilt": 24,
+          "droidsLost": 26,
+          "kills": 6,
+          "structs": 18,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 26,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 900102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 12,
+          "power": 586,
+          "droids": 35,
+          "droidsBuilt": 43,
+          "droidsLost": 6,
+          "kills": 27,
+          "structs": 23,
+          "structuresBuilt": 24,
+          "structureKills": 16,
+          "researchComplete": 14,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 2399,
+          "droids": 0,
+          "droidsBuilt": 25,
+          "droidsLost": 27,
+          "kills": 6,
+          "structs": 17,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 26,
+          "usertype": "contender"
+        }
+      ]
+    },
+    {
+      "time_ms": 930102,
+      "players": [
+        {
+          "index": 1,
+          "position": 1,
+          "team": 1,
+          "oilRigs": 12,
+          "power": 624,
+          "droids": 38,
+          "droidsBuilt": 46,
+          "droidsLost": 6,
+          "kills": 28,
+          "structs": 23,
+          "structuresBuilt": 24,
+          "structureKills": 18,
+          "researchComplete": 14,
+          "usertype": "contender"
+        },
+        {
+          "index": 2,
+          "position": 2,
+          "team": 2,
+          "oilRigs": 13,
+          "power": 2288,
+          "droids": 0,
+          "droidsBuilt": 26,
+          "droidsLost": 28,
+          "kills": 6,
+          "structs": 16,
+          "structuresBuilt": 33,
+          "structureKills": 0,
+          "researchComplete": 26,
+          "usertype": "contender"
+        }
+      ]
+    }
+  ]
+}
