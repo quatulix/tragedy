@@ -31,7 +31,7 @@ node --test tests/*.test.js
 
 The in-engine tests cover [visibility and radar](tests/visibility/README.md), [retreats, group orders, and air defense](tests/field/README.md), and [resuming production after loading a saved game](tests/savegame/README.md).
 
-The [validation report](validation/README.md) summarizes the functional tests and match results against other AIs and explains what those results tell us about TRAGEDY’s playing strength.
+The [early oil report](validation/early-oil-2026-12-11.md) covers the latest headless experiments and the separate measurements for finding, building and holding wells. The [escorted expansion report](validation/escorted-oil-2026-12-11.md) and [playing-strength report](validation/iteration-2026-12-11.md) record the preceding iterations. The [v1 validation report](validation/README.md) records the original release results.
 
 ## License
 

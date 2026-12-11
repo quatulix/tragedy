@@ -1,0 +1,53 @@
+{
+  "scenario": "ground-pressure",
+  "control": {
+    "scenario": "ground-pressure",
+    "engine": "4.7.0",
+    "map": "Gamma",
+    "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+    "evidence": {
+      "firstNativeShotMs": {
+        "enemyGround1": 12503,
+        "enemyGround2": 12603
+      },
+      "firstNativeDamageSampleMs": 13102,
+      "damagedGeneratorHealth": 99,
+      "ownerIdentified": 2,
+      "firstPairAndAlarmMs": 13402,
+      "lastPairInViewMs": 17202,
+      "pairVisibilitySpanMs": 3800,
+      "immediateDefenseSampleMs": 13802,
+      "immediateDefenseNeed": 0.7,
+      "firstHighCheckMs": null,
+      "rushActiveMs": null,
+      "defenseSampleMs": 31002,
+      "defenseNeed": 0.5989165179778215
+    },
+    "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+  },
+  "candidate": {
+    "scenario": "ground-pressure",
+    "engine": "4.7.0",
+    "map": "Gamma",
+    "productionTreeSHA256": "c213a29ae54d0dbeb39bc364508996df3d11fd53e5d96f4f134dbe42c020344d",
+    "evidence": {
+      "firstNativeShotMs": {
+        "enemyGround1": 12503,
+        "enemyGround2": 12603
+      },
+      "firstNativeDamageSampleMs": 13602,
+      "damagedGeneratorHealth": 99,
+      "ownerIdentified": 2,
+      "firstPairAndAlarmMs": 13602,
+      "lastPairInViewMs": 17202,
+      "pairVisibilitySpanMs": 3800,
+      "immediateDefenseSampleMs": 13802,
+      "immediateDefenseNeed": 0.7,
+      "firstHighCheckMs": 20202,
+      "rushActiveMs": 30202,
+      "defenseSampleMs": 31002,
+      "defenseNeed": 0.8555950256826022
+    },
+    "releasePackageSHA256": "acbb67cd9ac8e5495363d9d588601f42c695b8a348c4808573bfaa363cc73a3c"
+  }
+}
