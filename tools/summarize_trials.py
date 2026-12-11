@@ -38,7 +38,7 @@ def sampled_economy(profile, slots):
 def strategic_events(profile, players):
     observations={}
     for p in players:
-        if p["script"] not in ("tragedy.js","tragedy_base.js"):
+        if "audit" not in p:
             continue
         filename="host-ai.0.log" if p["slot"]==0 else f"{p['script'][:-3]}.{p['slot']}.log"
         transitions=0

@@ -124,6 +124,38 @@ test("a confirmed approaching force affects both pressure and armor, not an anon
     assert.equal(m.profiles[1].rush.active,true);
 });
 
+test("a short sighting of two ground threats at damaged core assets can confirm a rush",()=>{
+    const s=simulation();
+    s.view.structs=[unit(90,"factory",13,13)];
+    s.view.contacts=[contact(1,"combat",18,16),contact(2,"combat",18,17)];
+    const before=s.advance(99500);
+    assert.ok(before.needs.defense<0.35);
+    assert.equal(before.profiles[1].rush.score,0);
+
+    s.view.alarms=[{id:90,x:13,y:13,time:100000}];
+    const pressure=s.advance(100000);
+    assert.equal(pressure.fronts[0].deadline,100000);
+    assert.ok(pressure.needs.defense>=0.65);
+    assert.equal(pressure.profiles[1].rush.active,false);
+    s.advance(100500);
+    assert.equal(pressure.profiles[1].rush.obs[1],100000);
+
+    s.view.contacts=[];
+    assert.ok(s.advance(101000).needs.defense<0.35);
+    assert.equal(s.advance(110000).profiles[1].rush.active,true);
+});
+
+test("coincident damage and two visible owners prompt local protection without attributing a rush",()=>{
+    const s=simulation();
+    s.view.structs=[unit(90,"factory",13,13)];
+    s.view.contacts=[contact(1,"combat",18,16),contact(2,"combat",18,17,2)];
+    s.view.alarms=[{id:90,x:13,y:13,time:100000}];
+    const model=s.advance(100000);
+    assert.ok(model.needs.defense>=0.65);
+    assert.equal(model.profiles[1].rush.score,0);
+    assert.equal(model.profiles[2].rush.score,0);
+});
+
 test("one hostile cannot allocate its full strength twice; ground on water cannot supply air cover",()=>{
     const s=simulation();s.view.structs=[unit(91,"derrick",28,10)];
     s.view.contacts=[contact(1,"heavy",19,10)];

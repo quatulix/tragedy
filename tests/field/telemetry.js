@@ -15,9 +15,15 @@ function field_eventStructureBuilt(structure, builder) {
 }
 function fieldRead() {
     const m = trTacticalMemory;
-    const model = trPlanCache.strategy, airport = model && model.profiles[2] && model.profiles[2].air;
+    const model = trPlanCache.strategy, profile = model && model.profiles[2];
+    const airport = profile && profile.air, rush = profile && profile.rush;
+    const contacts = trLens.cache ? trLens.cache.contacts : [];
     dump("FIELD_PLAN " + JSON.stringify({t:gameTime, hurt:m.hurt, parked:m.parked,
         orders:m.orders, squads:m.squads, operations:m.rendezvous,
         air:airport ? {score:airport.score,active:airport.active} : null,
-        contacts:trLens.cache ? trLens.cache.contacts.map(c=>c.role) : []}));
+        rush:rush ? {score:rush.score,active:rush.active,high:rush.high} : null,
+        defense:model ? model.needs.defense : 0,
+        alarms:Object.values(trAlarms).map(a=>({id:a.id,time:a.time})),
+        groundOwners:contacts.filter(c=>c.role==="combat" && c.kind==="droid").map(c=>c.player),
+        contacts:contacts.map(c=>c.role)}));
 }

@@ -42,6 +42,11 @@ function fieldStart() {
             readyCyborgFactories:buildings.filter(s=>s.stattype === CYBORG_FACTORY && s.status === BUILT).length,
             templates:designs.map(t=>({id:t.id, body:t.body, propulsion:t.propulsion, construct:t.construct})),
             power:playerPower(1), tech:getMultiTechLevel()}));
+    } else if (FIELD_CASE === "ground-pressure") {
+        fieldBuilding("uplink", 1, x - 2, y - 3, "A0Sat-linkCentre");
+        fieldBuilding("target", 1, x + 2, y + 2, "A0PowerGenerator");
+        fieldUnit("mechanic", 1, x - 2, y + 1, "wheeled01", "LightRepair1");
+        queue("fieldGround", 12000);
     } else {
         fieldBuilding("uplink", 1, x - 2, y - 3, "A0Sat-linkCentre");
         fieldUnit("mechanic", 1, x + 1, y + 1, "wheeled01", "LightRepair1");
@@ -55,7 +60,7 @@ function fieldStart() {
     }
     dump("FIELD_ANCHORS " + JSON.stringify(anchors));
     setTimer("fieldSample", 500);
-    queue("fieldFinish", 120000);
+    queue("fieldFinish", FIELD_CASE === "ground-pressure" ? 35000 : 120000);
 }
 function fieldAir() {
     const p = startPositions[1];
@@ -63,6 +68,23 @@ function fieldAir() {
     fieldUnit("enemyAir1", 2, p.x + 4, p.y - 2, "V-Tol", "MG1-VTOL");
     fieldUnit("enemyAir2", 2, p.x + 5, p.y - 2, "V-Tol", "MG1-VTOL");
     dump("FIELD_DEPLOY " + JSON.stringify(fieldIDs));
+}
+function fieldGround() {
+    const p = startPositions[1], ref = fieldIDs.target;
+    const target = getObject(ref[0], ref[1], ref[2]);
+    const first = fieldUnit("enemyGround1", 2, p.x + 4, p.y - 2, "wheeled01", "MG1Mk1");
+    const second = fieldUnit("enemyGround2", 2, p.x + 5, p.y - 2, "wheeled01", "MG1Mk1");
+    if (!orderDroidObj(first, DORDER_ATTACK, target) || !orderDroidObj(second, DORDER_ATTACK, target)) {
+        throw new Error("Ground pressure could not target the generator");
+    }
+    dump("FIELD_DEPLOY " + JSON.stringify(fieldIDs));
+    queue("fieldGroundClear", 5000);
+}
+function fieldGroundClear() {
+    for (const key of ["enemyGround1", "enemyGround2"]) {
+        const [type, player, id] = fieldIDs[key], droid = getObject(type, player, id);
+        if (droid) removeObject(droid, false);
+    }
 }
 function fieldDeploy() {
     const p = startPositions[1];

@@ -77,6 +77,17 @@ function trUpdateDamage(view) {
     trOpponentMemory.hits = hits.slice(-120);
 }
 
+function trDamageEncounters(view) {
+    const weapons = (view.contacts || []).filter(c => c.id != null && c.player != null && trGun(c));
+    const encounters = [];
+    for (const hit of trOpponentMemory.hits) {
+        if (view.now - hit.time > 2000) continue;
+        const nearby = weapons.filter(c => trDistance(c,hit) <= (c.role === "indirect" ? 16 : 8));
+        if (nearby.length) encounters.push({h:hit, attackers:nearby});
+    }
+    return encounters;
+}
+
 function trTerrainClass(x, y) {
     if (typeof trTerrainAt !== "function") return "unknown";
     const t = trTerrainAt(x, y);
@@ -110,7 +121,7 @@ function trBuildTracks(view, player, cs) {
     return tracks;
 }
 
-function trUpdateProfiles(view, player, cs, tick) {
+function trUpdateProfiles(view, player, cs, tick, encounters) {
     const tracks = trBuildTracks(view, player, cs);
     const role = name => cs.filter(c => c.role === name);
     const mobile = cs.filter(c => c.kind === "droid" && trGun(c) && !trFlying(c));
@@ -121,12 +132,16 @@ function trUpdateProfiles(view, player, cs, tick) {
     const forts = role("defense"), enemyBase = cs.find(c => ["hq","factory","vtolfactory"].includes(c.role));
     if (enemyBase) player.base = {x:enemyBase.x, y:enemyBase.y};
     const derricks = view.structs.filter(s => trStructureRole(s) === "derrick" && trDistance(s,view.home)>16);
-    const coHit = [];
-    for (const h of trOpponentMemory.hits) {
-        if (view.now - h.time > 2000) continue;
-        const attackers = view.contacts.filter(c => trGun(c) && trDistance(c,h) <= (c.role === "indirect" ? 16 : 8));
-        if (!attackers.length || attackers.some(c => c.player !== player.id)) continue;
-        coHit.push({h:h, attackers:attackers});
+    // A hit and a nearby weapon establish local pressure. Attribute a style
+    // only when every plausible visible contact has the same owner.
+    const coHit = encounters.filter(e => e.attackers.every(c => c.player === player.id));
+    let rushHit = null;
+    let corePressure = false;
+    for (const {h, attackers} of coHit) {
+        if (attackers.filter(c => mobile.includes(c)).length >= 2) {
+            rushHit = Math.max(rushHit === null ? h.time : rushHit, h.time);
+            if (trDistance(h,view.home) <= 16) corePressure = true;
+        }
         const oil = trNearest(derricks,h);
         if (oil && trDistance(oil,h)<=7 && attackers.some(c => c.kind === "droid")) player.raids[trTileKey(oil)] = h.time;
     }
@@ -162,7 +177,7 @@ function trUpdateProfiles(view, player, cs, tick) {
     const bank = hovers.filter(c => tracks[c.id].landed);
     const artillery = cs.filter(c => c.role==="indirect" || c.weaponRole==="indirect");
     const profileSignals = {
-        rush: [now <= 300000 && clustered(movingIn,3,14), coHit.some(p => p.attackers.filter(c => mobile.includes(c)).length>=2), leaving.length>=2],
+        rush: [now <= 300000 && (corePressure || clustered(movingIn,3,14)), rushHit !== null, leaving.length>=2],
         raid: [isRaid, raidMoving.length>=2, stationary.length>=2 && cs.some(c=>c.building === true && nearby(stationary,c,6).length>=2)],
         cyborg: [cyborgs.length>=4, mobile.some(p => {const g=nearby(mobile,p,12); return g.length>=6 && g.filter(c=>c.role==="cyborg").length*3>=g.length*2;}), mobile.length>=4 && cyborgs.length<=1 && mobile.length-cyborgs.length>=4],
         armor: [heavy.length>=3, heavy.filter(c => tracks[c.id].delta>=4).length>=2, leaving.filter(trIsHeavy).length + seenLosses.filter(trIsHeavy).length>=2],
@@ -177,7 +192,8 @@ function trUpdateProfiles(view, player, cs, tick) {
         const signals = profileSignals[key];
         for (let i=0; i<3; ++i) {
             if (!signals[i]) continue;
-            if (key==="raid" && i===0) p.obs[i]=Math.max.apply(null,Object.values(player.raids));
+            if (key==="rush" && i===1) p.obs[i]=Math.max(p.obs[i] === null ? rushHit : p.obs[i],rushHit);
+            else if (key==="raid" && i===0) p.obs[i]=Math.max.apply(null,Object.values(player.raids));
             else if (key==="oil" && i===0) p.obs[i]=outerBuilt[0].time;
             else if (key==="oil" && i===1) p.obs[i]=Math.max.apply(null,workingSites.map(s=>s.workTime));
             else p.obs[i]=now;
@@ -246,6 +262,7 @@ function trFrontMemory(view, player, identified) {
 
 function trStrategy(view) {
     trUpdateDamage(view);
+    const encounters=trDamageEncounters(view);
     const bucket=Math.floor(view.now/10000), tick=bucket!==trOpponentMemory.lastBucket;
     trOpponentMemory.lastBucket=bucket;
     const contacts=view.contacts || [], grouped={};
@@ -257,7 +274,7 @@ function trStrategy(view) {
     const needs={antiAir:0,antiTank:0,antiCyborg:0,siege:0,mobility:0,defense:0,expand:0,scout:0}, profiles={}, observedThreats=[];
     for (const id of Object.keys(trOpponentMemory.players)) {
         const player=trOpponentMemory.players[id];
-        trUpdateProfiles(view,player,grouped[id] || [],tick);
+        trUpdateProfiles(view,player,grouped[id] || [],tick,encounters);
         observedThreats.push.apply(observedThreats,trFrontMemory(view,player,grouped[id] || []));
         profiles[id]=player.profiles;
         for (const key of Object.keys(player.profiles)) {
@@ -274,16 +291,19 @@ function trStrategy(view) {
     front(view.home,1);
     for (const oil of view.structs.filter(s=>trBorn(s) && trStructureRole(s)==="derrick")) front(oil,0.7);
     for (const aid of view.allyObjectives || []) front(aid,0.7);
+    const pressures=fronts.map(f=>new Set(encounters.filter(e=>trDistance(e.h,f)<=8)
+        .flatMap(e=>e.attackers.map(c=>c.id))));
     for (const c of observedThreats) {
         const worth=trThreatValue(c)*trFresh(view.now,c.seen,c.kind==="structure"?180000:60000);
         if (!worth) continue;
         const ability=trFlying(c)?"antiAir":trIsHeavy(c)?"antiTank":c.role==="cyborg"?"antiCyborg":c.role==="defense"||c.role==="indirect"?"siege":"defense";
-        const weights=fronts.map(f=>{
+        const weights=fronts.map((f,i)=>{
             const d=trApproachDistance(c,f,trFlying(c),trIsHover(c));
             const reach=c.role==="indirect"?14:7, speed=trFlying(c)?4:trIsHover(c)?2.4:1.6;
-            const t=c.kind==="structure" && d>reach?Infinity:Math.max(0,d-reach)/speed;
+            const engaged=Number.isFinite(d) && pressures[i].has(c.ticket);
+            const t=engaged?0:c.kind==="structure" && d>reach?Infinity:Math.max(0,d-reach)/speed;
             const intent=trOpponentMemory.players[c.player] && trOpponentMemory.players[c.player].tracks[c.ticket];
-            return {t:t,w:f.value*Math.max(0,1-t/180)*(d<=reach || (intent && intent.delta>=4)?1:0.5)};
+            return {t:t,w:f.value*Math.max(0,1-t/180)*(engaged || d<=reach || (intent && intent.delta>=4)?1:0.5)};
         });
         const divisor=Math.max(1,weights.reduce((sum,v)=>sum+v.w,0));
         fronts.forEach((f,i)=>{

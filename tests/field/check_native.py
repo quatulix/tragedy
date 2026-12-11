@@ -88,7 +88,8 @@ def read_evidence(profile, case, source_digest, release):
         details = recovery(ids, records(referee, "FIELD_RECOVERY_SETUP "), world, gestures,
                            records(own, "FIELD_ENGINEER "), records(own, "FIELD_COMPLETION "))
     else:
-        details = {"service": service, "coordination": coordination, "air-profile": air_profile}[case](
+        details = {"service": service, "coordination": coordination, "air-profile": air_profile,
+                   "ground-pressure": ground_pressure}[case](
             ids, anchors, world, plans, gestures, states)
     result = {"scenario": case, "engine": end["game"]["version"], "map": end["game"]["mapName"],
               "productionTreeSHA256": source_digest, "evidence": details}
@@ -251,14 +252,50 @@ def air_profile(ids, anchors, world, plans, gestures, states):
             "antiAirNeed": after["needs"]["antiAir"], "airProfileActiveMs": active["t"]}
 
 
+def ground_pressure(ids, anchors, world, plans, gestures, states):
+    target = ids["target"][2]
+    shots = {}
+    for key in ("enemyGround1", "enemyGround2"):
+        fired = first(world, lambda w: key in w["units"] and (w["units"][key][5] or 0) > 12000,
+                      f"Missing native shot from {key}")
+        shots[key] = fired["units"][key][5]
+    damaged = first(world, lambda w: w["targetHealth"] is not None and w["targetHealth"] < anchors["target"]["health"],
+                    "Missing native damage to the friendly generator")
+    assert min(shots.values()) <= damaged["t"]
+
+    visible = [p for p in plans if p["groundOwners"] == [2, 2]]
+    witness = first(visible, lambda p: any(a["id"] == target and 0 <= p["t"] - a["time"] <= 2000
+                                         for a in p["alarms"]), "No simultaneous ground sightings and damage alarm")
+    duration = visible[-1]["t"] - visible[0]["t"]
+    assert 0 < duration < 6000, ("Expected only brief visual evidence", duration)
+    response = first(plans, lambda p: witness["t"] <= p["t"] <= visible[-1]["t"] and p["defense"] > 0,
+                     "No protection need during the encounter")
+    active = next((p for p in plans if p["rush"] and p["rush"]["active"]), None)
+    high = next((p for p in plans if p["rush"] and p["rush"]["high"] == 1), None)
+    if active:
+        assert high and not high["rush"]["active"] and active["rush"]["high"] >= 2
+        assert 9500 <= active["t"] - high["t"] <= 10500 and active["t"] > visible[-1]["t"]
+    at_31 = first(plans, lambda p: p["t"] >= 31000, "Missing sample after two strategic profile checks")
+    return {"firstNativeShotMs": shots, "firstNativeDamageSampleMs": damaged["t"],
+            "damagedGeneratorHealth": damaged["targetHealth"], "ownerIdentified": 2,
+            "firstPairAndAlarmMs": witness["t"], "lastPairInViewMs": visible[-1]["t"],
+            "pairVisibilitySpanMs": duration, "immediateDefenseSampleMs": response["t"],
+            "immediateDefenseNeed": response["defense"], "firstHighCheckMs": high["t"] if high else None,
+            "rushActiveMs": active["t"] if active else None,
+            "defenseSampleMs": at_31["t"], "defenseNeed": at_31["defense"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, required=True)
-    parser.add_argument("--case", choices=["service", "coordination", "air-profile", "recovery"], required=True)
+    parser.add_argument("--case", choices=["service", "coordination", "air-profile", "ground-pressure", "recovery"], required=True)
     parser.add_argument("--package", type=Path, help="Load exact production script bytes from a release .wz file.")
+    parser.add_argument("--control-package", type=Path, help="Ground-pressure control archive, run before the candidate.")
     parser.add_argument("--work", type=Path, help="Keep a new run directory under this parent for inspection.")
     parser.add_argument("--output", type=Path, help="Write the compact verified evidence as JSON.")
     args = parser.parse_args()
+    if bool(args.control_package) != (args.case == "ground-pressure"):
+        parser.error("--control-package is required for ground-pressure and applies only to that case")
     with tempfile.TemporaryDirectory(prefix="wz-field-") as tmp:
         if args.work:
             args.work.mkdir(exist_ok=True, parents=True)
@@ -266,7 +303,17 @@ def main():
         else:
             directory = Path(tmp)
         print(directory, flush=True)
-        result = json.dumps(run(args.engine.resolve(), directory, args.case, args.package), indent=2)
+        engine = args.engine.resolve()
+        if args.control_package:
+            control = run(engine, directory / "control", args.case, args.control_package)
+            candidate = run(engine, directory / "candidate", args.case, args.package)
+            prior, current = control["evidence"], candidate["evidence"]
+            assert prior["rushActiveMs"] is None and current["rushActiveMs"] is not None, (prior, current)
+            assert current["defenseNeed"] > prior["defenseNeed"], (prior, current)
+            evidence = {"scenario": args.case, "control": control, "candidate": candidate}
+        else:
+            evidence = run(engine, directory, args.case, args.package)
+        result = json.dumps(evidence, indent=2)
         print(result)
         if args.output:
             args.output.write_text(result + "\n", encoding="utf-8")

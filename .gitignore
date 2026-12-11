@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
+/research/04-testing/runs/
 /tests/field/.work/
 /tests/field/.final-runs/

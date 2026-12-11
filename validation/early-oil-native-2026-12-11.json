@@ -1,0 +1,133 @@
+{
+  "visibility": {
+    "case": "derrick",
+    "samples": [
+      {
+        "time": 2502,
+        "native_derrick_exists": true,
+        "native_derrick_visibility": 255,
+        "native_free_oil_exists": false,
+        "native_free_oil_visibility": null,
+        "identified_derrick": true,
+        "remembered_site": true,
+        "contested": true,
+        "blocked": true,
+        "optically_free": false
+      },
+      {
+        "time": 4702,
+        "native_derrick_exists": true,
+        "native_derrick_visibility": 255,
+        "native_free_oil_exists": false,
+        "native_free_oil_visibility": null,
+        "identified_derrick": false,
+        "remembered_site": true,
+        "contested": true,
+        "blocked": true,
+        "optically_free": false
+      },
+      {
+        "time": 6902,
+        "native_derrick_exists": false,
+        "native_derrick_visibility": null,
+        "native_free_oil_exists": true,
+        "native_free_oil_visibility": 0,
+        "identified_derrick": false,
+        "remembered_site": true,
+        "contested": true,
+        "blocked": true,
+        "optically_free": false
+      },
+      {
+        "time": 9102,
+        "native_derrick_exists": false,
+        "native_derrick_visibility": null,
+        "native_free_oil_exists": true,
+        "native_free_oil_visibility": 255,
+        "identified_derrick": false,
+        "remembered_site": true,
+        "contested": false,
+        "blocked": false,
+        "optically_free": true
+      }
+    ],
+    "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+    "observe_sha256": "444e7f58fb76d56cca6a36e69941632f256fcda62be76662909543bf7047b5ae",
+    "package_sha256": "40cb772dcb213e9e34d18fd70be0f7dc2ae325718aea7cf087390e762ca9aa0e",
+    "lifecycle": {
+      "first_identification_ms": 1402,
+      "last_blocked_ms": 8402,
+      "first_optically_free_ms": 8502,
+      "continuous_blocked_ticks": 71
+    }
+  },
+  "save_load": {
+    "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+    "package_sha256": "40cb772dcb213e9e34d18fd70be0f7dc2ae325718aea7cf087390e762ca9aa0e",
+    "source_save": {
+      "t": 60602,
+      "f": 165089,
+      "design": [
+        "Body1REC",
+        "wheeled01",
+        []
+      ]
+    },
+    "next_native_save": {
+      "t": 62802
+    },
+    "completed": {
+      "t": 70902,
+      "f": 165089,
+      "id": 165177,
+      "design": [
+        "Body1REC",
+        "wheeled01",
+        []
+      ]
+    },
+    "factory_before": {
+      "template": 226160,
+      "timeStarted": 60602,
+      "buildPointsRemaining": 307
+    },
+    "factory_after": {
+      "template": 226160,
+      "timeStarted": 60602,
+      "buildPointsRemaining": 241
+    },
+    "trTick": {
+      "before": {
+        "calls": 606,
+        "frame": 60702,
+        "functionRestoreInfo": {
+          "function": "trTick",
+          "stringArg": ""
+        },
+        "me": 1,
+        "ms": 100,
+        "scriptName": "tragedy",
+        "timerID": 4,
+        "timerName": "trTick",
+        "type": 0
+      },
+      "after": {
+        "calls": 628,
+        "frame": 62902,
+        "functionRestoreInfo": {
+          "function": "trTick",
+          "stringArg": ""
+        },
+        "me": 1,
+        "ms": 100,
+        "scriptName": "tragedy",
+        "timerID": 4,
+        "timerName": "trTick",
+        "type": 0
+      }
+    },
+    "before_gestures": 7,
+    "after_gestures": 14,
+    "premature_repeat_orders": 0
+  }
+}

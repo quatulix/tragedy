@@ -127,7 +127,7 @@ def read_result(profile, config, packages):
                         "outcome": player["usertype"], "droids_built": player["droidsBuilt"],
                         "structures_built": player["structuresBuilt"], "kills": player["kills"],
                         "research": player["researchComplete"], "oil": player["oilRigs"]})
-        if script in {"tragedy.js", "tragedy_base.js"}:
+        if script in {"tragedy.js", "tragedy_base.js", "tragedy_previous.js"}:
             players[-1]["audit"] = audit_inputs(profile / "logs" / journal)
     outcomes = {p["outcome"] for p in players}
     winners = {p["team"] for p in players if p["outcome"] == "winner"}

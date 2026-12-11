@@ -177,6 +177,44 @@ test("recently lost derricks require cover before another truck returns",()=>{
     assert.equal(api.trEconOil(view,builder).length,1);
 });
 
+test("construction at a threatened frontier well waits for two nearby fighters",()=>{
+    const {api,view,truck}=fixture();
+    const builder=truck(1), frontier={x:30,y:12}, local={x:14,y:12};
+    view.now=240000;
+    view.oil=[frontier,local];
+    view.droids=[builder,{id:2,x:30,y:13,weapons:["MG1Mk1"]}];
+    const available=well=>api.trEconOil(view,builder).some(o=>o.x===well.x && o.y===well.y);
+    assert.ok(available(frontier));
+
+    view.alarms=[{id:2,x:30,y:13,time:view.now-1000}];
+    assert.equal(available(frontier),false);
+    assert.ok(available(local));
+    view.droids.push({id:3,x:31,y:13,weapons:["MG1Mk1"]});
+    assert.ok(available(frontier));
+
+    view.droids.pop();
+    view.alarms=[];
+    api.trLedger.lostOil["30,12"]=view.now-70000;
+    assert.equal(available(frontier),false);
+    view.now+=5001;
+    assert.ok(available(frontier));
+});
+
+test("an outward scout avoids a recently hit approach and can return after the alarm ages out",()=>{
+    function destination(alarmAge) {
+        const {api,view,calls,truck}=fixture();
+        const builder=truck(1,12,12);
+        view.now=210000;
+        view.droids=[builder];
+        view.alarms=alarmAge===undefined ? [] : [{id:8,x:25,y:25,time:view.now-alarmAge}];
+        assert.ok(api.trEconScout(view,builder,true));
+        return [calls[0].x,calls[0].y];
+    }
+    assert.deepEqual(destination(),[25,25]);
+    assert.notDeepEqual(destination(1000),[25,25]);
+    assert.deepEqual(destination(26000),[25,25]);
+});
+
 test("forward tower protects a confirmed outer cluster and cannot silently move back to base",()=>{
     const {api,view,calls,truck,struct}=fixture();
     const builder=truck(1,28,30);

@@ -161,6 +161,12 @@ function trEconOil(view, truck) {
         const guards = view.droids.filter(d => d.weapons && d.weapons.length && trEconDistance(d, oil) < 9).length;
         const lost = trLedger.lostOil[oil.x + "," + oil.y];
         if (danger > guards || (lost !== undefined && view.now - lost < 60000 && guards === 0)) continue;
+        // An exposed well under recent pressure needs enough local cover
+        // before a constructor is sent back to it.
+        const frontier=trEconDistance(view.home,oil)>=12;
+        const lostRecently=lost!==undefined && view.now-lost<75000;
+        const alarm=(view.alarms || []).some(a=>view.now-a.time<25000 && trEconDistance(a,oil)<=7);
+        if (frontier && guards<2 && (lostRecently || alarm)) continue;
         const travel = trEconDistance(truck, oil);
         const workSeconds = 10 + travel/1.2 + (needCapacity?20:0);
         const escortCost = danger*6 + (danger ? 0.3*trEconDistance(view.home,oil) : 0);
@@ -442,12 +448,18 @@ function trEconScout(view, truck, outward) {
         // These are waypoints for scouting, never locations of a known enemy.
         dirs.splice(0,dirs.length,[vx/length,vy/length],[Math.sign(vx)||1,0],[0,Math.sign(vy)||1],
             [0.85*vx/length-0.45*vy/length,0.85*vy/length+0.45*vx/length],
-            [0.85*vx/length+0.45*vy/length,0.85*vy/length-0.45*vx/length]);
+            [0.85*vx/length+0.45*vy/length,0.85*vy/length-0.45*vx/length],
+            [0.35*vx/length-0.94*vy/length,0.35*vy/length+0.94*vx/length],
+            [0.35*vx/length+0.94*vy/length,0.35*vy/length-0.94*vx/length]);
     }
     const sequence=trLedger.scouts[truck.id] || 0;
     const options=[];
     const large=view.structs.some(s=>s.stattype===FACTORY);
     const radii=outward ? [18,26,36,48] : (large ? [4,8,13,18,26,36] : [2,4,6]);
+    const hazards=(view.alarms || []).filter(a=>view.now-a.time<=25000 && trEconDistance(a,view.home)>=10);
+    // Sample the area around a waypoint from the existing terrain memory so
+    // adjacent radial destinations do not repeatedly survey the same ground.
+    const surveyOffsets=[[5,0],[-5,0],[0,5],[0,-5]];
     for (let i=0;i<dirs.length*radii.length;i++) {
         const index=(sequence+i)% (dirs.length*radii.length);
         const radius=radii[Math.floor(index/dirs.length)], dir=dirs[index%dirs.length];
@@ -456,9 +468,21 @@ function trEconScout(view, truck, outward) {
         const key=x+","+y;
         if (trLedger.explored[key]>view.now-240000 || trEconOrders().some(o=>o.survey && o.x===x && o.y===y)) continue;
         const point={x:x,y:y};
+        const dx=x-truck.x, dy=y-truck.y, lengthSquared=dx*dx+dy*dy;
+        const crossesRecentFire=hazards.some(a=>{
+            const projection=((a.x-truck.x)*dx+(a.y-truck.y)*dy)/lengthSquared;
+            if (projection<=0) return false;
+            const t=Math.min(1,projection);
+            return trEconDistance(a,{x:truck.x+t*dx,y:truck.y+t*dy})<7;
+        });
+        if (crossesRecentFire) continue;
         const inward=trEconDistance(point,{x:view.width/2,y:view.height/2});
         let score=trEconDistance(truck,point)+radius*0.25+inward*(outward?0.28:0.1);
         if (outward) {
+            for (const [ox,oy] of surveyOffsets) {
+                const tx=x+ox, ty=y+oy;
+                if (tx<1 || ty<1 || tx>=view.width-1 || ty>=view.height-1 || trKnownTile(tx,ty)) score+=4;
+            }
             for (const blip of view.blips || []) score+=Math.max(0,12-trEconDistance(point,blip))*2;
             for (const other of trEconOrders().filter(o=>o.outward)) score+=Math.max(0,16-trEconDistance(point,other))*2;
         }
