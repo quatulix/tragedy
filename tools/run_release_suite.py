@@ -20,9 +20,10 @@ def main():
     parser.add_argument("--phase", choices=("calibration", "heldout", "coverage"), required=True)
     parser.add_argument("--pairs", type=runner.positive_int, help="override default sample size per variant and opponent")
     parser.add_argument("--jobs", type=runner.positive_int, default=4)
-    parser.add_argument("--engine", type=Path, default=runner.DEVICE_ENGINE)
+    parser.add_argument("--engine", type=Path, help=runner.ENGINE_HELP)
     parser.add_argument("--packages", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
+    engine = runner.resolve_engine(parser, args.engine)
     tests = ROOT / "tests/scenarios"
     gamma = ROOT / "research/04-testing/gamma-stock.json"
     stock = ["semperfi.js","Cobra.js","nb_generic.js"]
@@ -37,7 +38,7 @@ def main():
         cases = [(tests / "rush-ffa.json", None, None), (tests / "bloat-teams.json", None, None),
                  (tests / "highground.json", "nb_generic.js", None),
                  (tests / "startup-t2.json", "FishBot_v0_5_3.js", None),
-                 (tests / "ntw.json", "PeacemakerAI.js", ROOT / "research/02-spielmechanik/community-karten/2p-NTWFor2.wz")]
+                 (tests / "ntw.json", "PeacemakerAI.js", ROOT / "research/02-game-mechanics/community-maps/2p-NTWFor2.wz")]
         pairs = args.pairs or 1
     root = ROOT / "research/04-testing/runs"
     root.mkdir(exist_ok=True)
@@ -52,10 +53,10 @@ def main():
     if args.phase == "coverage":
         for bot, path in [("FishBot_v0_5_3.js","fishbot-v0.5.3/fishbot-v0.5.3.zip"),
                           ("PeacemakerAI.js","peacemaker-v0.14/PeacemakerAI.wz")]:
-            package = ROOT/"research/03-gegner/pakete"/path
+            package = ROOT/"research/03-opponents/packages"/path
             extra[bot] = frozen/(package.stem+".wz")
             shutil.copyfile(package,extra[bot])
-    result = {"phase":args.phase,"jobs":args.jobs,"pairs":pairs,"engine_sha256":runner.checksum(args.engine),
+    result = {"phase":args.phase,"jobs":args.jobs,"pairs":pairs,"engine_sha256":runner.checksum(engine),
               "packages":{p.name:runner.checksum(p) for p in frozen.iterdir()},"matches":[]}
     print(batch,flush=True)
     started = time.monotonic()
@@ -81,7 +82,7 @@ def main():
                     if number == 1:
                         runner.write_json(case/"scenario.json",scenario)
                     mods = [package] + ([extra[enemy]] if enemy in extra else [])
-                    job = pool.submit(runner.play,number,case,args.engine.resolve(),scenario,mods,
+                    job = pool.submit(runner.play,number,case,engine,scenario,mods,
                                       map_file,600,started)
                     launched[job] = label
         for job in as_completed(launched):

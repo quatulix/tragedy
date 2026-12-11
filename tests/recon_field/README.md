@@ -1,26 +1,26 @@
-# Radaraufklärung in der Originalengine
+# Radar scouting in the original engine
 
-Zwei lokale Gamma-Partien prüfen denselben stationären gegnerischen Sensordroiden auf Feld (22, 18). Slot 1 besitzt ein weit entferntes HQ für die Minikarte und einen Radardetektor. Sobald die anonyme 4×4-Radarzelle über fünf Spielsekunden bekannt ist, stehen ein gesunder mobiler Scout und ein anderer gesunder Verteidiger bei der Heimatbasis zur Verfügung. Beim Zuteilen der Mission weist die Engine den Sender in beiden Szenen noch als teilweise sichtbar aus. Die virtuelle Kamera der KI hat bis dahin kein optisches Ticket für ihn geliefert. [Geprüfte Ergebnisse und Prüfsummen](results-4.7.0.json)
+Two local Gamma matches use the same stationary enemy sensor droid on tile (22, 18). Slot 1 has a distant HQ for the minimap and a radar detector. Once the anonymous 4×4 radar cell has been known for over five game seconds, a healthy mobile scout and a separate healthy defender are available at home. At mission assignment the engine still reports the emitter as partially visible in both scenes. The AI's virtual camera has yet to issue a visual contact ticket for it. [Verified results and checksums](results-4.7.0.json)
 
-| Szene | Tatsächlich ausgeführte Eingaben und beobachtete Folge |
+| Scene | Inputs and observed outcome |
 |---|---|
-| Flugfähiger Scout | Die KI teilt den VTOL bei 8,602 s zu und bezahlt den Marschbefehl bei 8,902 s. Der unabhängige Beobachter misst Bewegung unter dem nativen MOVE-Auftrag. Halt und Kamera werden bei 13,302 s und 13,602 s bezahlt. Bei 14,502 s liefert genau dieser Scout das erste Ticket für das richtige Objekt. Bei 15,102 s schließt die KI ihre Mission mit `optical-contact` ab. |
-| Festgefahrener Bodenscout | Derselbe Radarpunkt führt bei 8,802 s zu einem angenommenen Marschbefehl für einen gesunden Sensorwagen. Der Wagen verlässt sein Startfeld bis zum Abbruch nicht. Der ursprüngliche Sender bleibt auf dem Feld und der native Radarkontakt besteht durchgehend. Bei 18,602 s schließt die KI mit `blocked` ab. Es gab bis dahin kein optisches Ticket. |
+| Airborne scout | The AI assigns the VTOL at 8.602 s and spends an input on movement at 8.902 s. The independent observer measures movement under a native MOVE order. Stop and camera inputs follow at 13.302 s and 13.602 s. At 14.502 s that scout supplies the first ticket for the correct object. At 15.102 s the AI ends its mission with `optical-contact`. |
+| Stuck ground scout | The same radar point leads to an accepted move order for a healthy sensor vehicle at 8.802 s. The vehicle stays on its starting tile until cancellation. The original emitter remains in place and the native radar contact persists throughout. At 18.602 s the AI ends the mission with `blocked`. No visual ticket was issued. |
 
-Die genauen Zeiten stammen aus dem archivierten Lauf. Eine Wiederholung beider Szenen in frischen Profilen ergab einen bytegleichen kompakten Bericht. Der Test wertet Ereignisreihenfolge, Sichtstatus, tatsächliche Bewegung, Zeugenzuordnung und die Mindestdauer der Kamerabeobachtung aus. Die Ursache des ausbleibenden Fahrfortschritts ist offen. Der Test prüft hier die Reaktion auf einen angenommenen Auftrag ohne beobachtbare Bewegung.
+The exact times come from the archived run. Repeating both scenes in fresh profiles produced a byte-identical compact report. The test checks event order, visibility, actual movement, observer attribution and minimum camera observation time. The reason for the stall remains open. This test checks how the bot responds to an accepted order without observable movement.
 
-## Ausführen
+## Run the test
 
-Vom Repo-Stamm mit Python und der lokalen Warzone-2100-Engine 4.7.0 starten. Die beiden kurz laufenden Instanzen werden nacheinander ausgeführt.
+From the repository root, use Python and a local Warzone 2100 4.7.0 installation. Replace the example path with your executable. The two short instances run in sequence.
 
 ```powershell
-python tests/recon_field/check_native.py --engine 'C:\dev\MostlyHarmless_WarzoneAI\.wz\game\4.7.0-arm64\bin\warzone2100.exe' --package dist/TRAGEDY.wz
+python tests/recon_field/check_native.py --engine 'C:/path/to/warzone2100.exe' --package dist/TRAGEDY.wz
 ```
 
-Ohne Zusatzoptionen werden die Profile nach der Prüfung freigegeben. `--work tests/recon_field/runs` behält die privaten Rohprofile, `--output DATEI` schreibt den erfolgreich geprüften kompakten JSON-Bericht. [Teststarter und Auswertung](check_native.py)
+By default the profiles are discarded after verification. Use `--work tests/recon_field/runs` to keep the private raw profiles and `--output FILE` to write the compact JSON report after a successful check. [Runner and analysis](check_native.py)
 
-## Nachweise
+## Evidence
 
-- Slot 0 richtet ausschließlich die Spielsituation ein, liest den echten Zustand und beendet die Szene. Für den lebenden, ortsfesten Sensordroiden liefert `enumBlips(1)` eine Position genau bei positivem Sichtwert unter 255. `enumDroid(2, DROID_ANY, 1)` weist zugleich einen positiven Sichtwert nach. Für denselben weiterhin vorhandenen Sensor bedeutet ein Ende des nativen Blips bei weiter positivem Sichtwert volle Sicht. Die Aufzeichnung vergleicht diesen Befund an der optischen Identifikation mit dem Ticket. Die Radardarstellung wird über ihre nativen Eingangsdaten geprüft. [Referenzbeobachter](referee.js) · [4.7.0-Implementierung von enumBlips und enumDroid](../../research/upstream/4.7.0/src/wzapi.cpp)
-- Slot 1 lädt die veröffentlichten Produktionsdateien aus dem angegebenen Archiv bytegleich. Die ergänzende Testdatei protokolliert ausschließlich die bereits vorhandenen Ansichten aus dem KI-Kontext. Der Sicht-Audit-Hook schreibt den Zeitpunkt der Freigabe und den eigenen Zeugen ins Journal. Die Auswertung verbindet diese Daten erst nach dem Prozessende mit den Referenzdaten. [Testeinstieg](telemetry.js) · [Sicht-Audit](../sight_log.js)
-- Der Vergleich hält die Kennung des Scouts, die abweichende Kennung der Heimreserve, deren tatsächliche Position und den Gesundheitszustand fest. Alle für die Mission bezahlten Gesten müssen dem Scout gehören. Das gewöhnliche Eingabeaudit überprüft den vollständigen KI-Lauf beider Szenen. [Gestenaudit](../../research/04-testing/audit_inputs.py)
+- Slot 0 only sets up the scene, reads actual state and ends the test. For a live stationary sensor droid, `enumBlips(1)` returns a position exactly when visibility is positive and below 255. At the same time, `enumDroid(2, DROID_ANY, 1)` confirms positive visibility. If the same sensor still exists and visibility stays positive when the native blip disappears, visibility is full. The recording compares this observation with the ticket at visual identification. Radar display is checked through its native inputs. [Reference observer](referee.js) · [4.7.0 implementation of enumBlips and enumDroid](../../research/upstream/4.7.0/src/wzapi.cpp)
+- Slot 1 loads the released production files byte for byte from the specified archive. An extra test file logs only existing views from the AI context. The visibility audit hook records the authorization time and friendly observer. The analysis joins these with the reference data only after the process ends. [Test entry point](telemetry.js) · [Visibility audit](../sight_log.js)
+- The comparison records the scout ID, the distinct ID of the home reserve, actual positions and health. All gestures charged to the mission must belong to the scout. The regular input audit checks the entire AI run in both scenes. [Gesture audit](../../research/04-testing/audit_inputs.py)

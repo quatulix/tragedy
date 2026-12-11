@@ -10,13 +10,15 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 ## Version 1 design
 
-The [design document](konzept/README.md) describes how TRAGEDY identifies opponents, chooses counterstrategies, manages its economy, and commands its units within the visibility and input limits. The [implementation plan and acceptance tests](konzept/Implementierung-und-Abnahme.md) cover everything from loading the bot to evaluating it in duels, free-for-all matches, and team games.
+The [design document](design/README.md) describes how TRAGEDY identifies opponents, chooses counterstrategies, manages its economy, and commands its units within the visibility and input limits. The [implementation plan and acceptance tests](design/implementation-and-acceptance-tests.md) cover everything from loading the bot to evaluating it in duels, free-for-all matches, and team games.
 
 ## Research
 
 The [Warzone 2100 4.7.0 research collection](research/README.md) includes the scripting API, multiplayer game data, opponent profiles, maps, and a tested setup for AI duels.
 
 ## Running AI duels
+
+The match runner and release suite require Python 3.9 or later and Warzone 2100 4.7.0. Both use the executable specified by `--engine` first, then the `WZ2100_BIN` environment variable, then `warzone2100` on your `PATH`.
 
 Run `python research/04-testing/run_matches.py` to play four duels in parallel using the original game engine in headless mode. By default, Cobra and NullBot swap starting positions between games. The [match runner guide](research/04-testing/README.md) explains how to run a series, load custom bot packages, and read the results.
 
@@ -30,3 +32,9 @@ node --test tests/*.test.js
 The in-engine tests cover [visibility and radar](tests/visibility/README.md), [retreats, group orders, and air defense](tests/field/README.md), and [resuming production after loading a saved game](tests/savegame/README.md).
 
 The [validation report](validation/README.md) summarizes the functional tests and match results against other AIs and explains what those results tell us about TRAGEDY’s playing strength.
+
+## License
+
+You may redistribute and modify TRAGEDY under the [GNU General Public License](LICENSE), version 2 or, at your option, any later version (`GPL-2.0-or-later`). This covers the project's original code and documentation, including the TRAGEDY and TRAGEDY Fixed packages in `dist/`. TRAGEDY comes without any warranty.
+
+Third-party materials retain their own licenses. See the notices for [Warzone 2100 source and data](research/upstream/README.md), [FishBot and PeacemakerAI](research/03-opponents/README.md), and the [community maps](research/02-game-mechanics/community-maps/README.md).

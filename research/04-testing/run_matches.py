@@ -18,11 +18,18 @@ from audit_inputs import audit_inputs
 
 
 HERE = Path(__file__).resolve().parent
-DEVICE_ENGINE = Path(r"C:\dev\MostlyHarmless_WarzoneAI\.wz\game\4.7.0-arm64\bin\warzone2100.exe")
+ENGINE_HELP = "path to Warzone 2100 4.7.0 (defaults to WZ2100_BIN, then warzone2100 on PATH)"
 SCRIPT_ERROR = re.compile(
     r"failed to (?:load AI!|read (?:script|include) file)|syntax / compilation error in"
     r"|syntax error in|uncaught exception (?:in|calling function)", re.I
 )
+
+
+def resolve_engine(parser, engine):
+    executable = engine or os.environ.get("WZ2100_BIN") or shutil.which("warzone2100")
+    if not executable or not Path(executable).is_file():
+        parser.error("Warzone 2100 4.7.0 not found. Use --engine, set WZ2100_BIN or add warzone2100 to PATH.")
+    return Path(executable).resolve()
 
 
 def write_json(path, data):
@@ -189,7 +196,7 @@ def play(number, batch, engine, scenario, packages, map_file, wall_timeout, batc
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--engine", type=Path, help="override WZ2100_BIN and device installation")
+    parser.add_argument("--engine", type=Path, help=ENGINE_HELP)
     parser.add_argument("--games", type=positive_int, default=4)
     parser.add_argument("--jobs", type=positive_int, default=4, help="maximum concurrent engine processes")
     parser.add_argument("--scenario", type=Path, default=HERE / "gamma-stock.json")
@@ -223,11 +230,7 @@ def main():
         override_bot = ({1: args.bot_b} if host_script else {1: args.bot_a, 2: args.bot_b}).get(slot)
         if override_bot:
             spec.update(ai=f"multiplay/skirmish/{override_bot}", name=PurePosixPath(override_bot).stem)
-    override = args.engine or os.environ.get("WZ2100_BIN")
-    executable = override or (DEVICE_ENGINE if DEVICE_ENGINE.is_file() else shutil.which("warzone2100"))
-    if not executable or not Path(executable).is_file():
-        parser.error("Warzone 2100 4.7.0 not found; supply --engine or set WZ2100_BIN")
-    engine = Path(executable).resolve()
+    engine = resolve_engine(parser, args.engine)
     if any(not p.is_file() or p.suffix.lower() not in (".wz", ".zip") for p in args.mod):
         parser.error("--mod requires an existing .wz or .zip file")
     if len({p.stem.casefold() for p in args.mod}) != len(args.mod):

@@ -113,17 +113,17 @@ def export_direct(batch):
 
 
 def results_markdown(suites, data_file):
-    sections={"calibration":"Gamma gegen drei mitgelieferte Bots","heldout":"Monocot gegen Nexus",
-              "coverage":"Weitere Gegner, Karten und Teams","direct":"Direktvergleich auf Gamma"}
-    lines=["# Spielstärke des freigegebenen Pakets","",
-           "Ein Sieg zählt einen Punkt, eine Niederlage null. Ein reguläres Remis oder das Erreichen der "
-           "Spielzeitgrenze als noch aktiver Teilnehmer zählt einen halben Punkt. Bereits eliminierte Teams "
-           "behalten ihre Niederlage. Technische Abbrüche werden separat ausgewiesen.",
-           "",f"[Einzelpartien, Startpositionen, Endzustände und Eingabeaudits]({data_file})"]
+    sections = {"calibration": "Gamma against three built-in bots", "heldout": "Monocot against Nexus",
+                "coverage": "Other opponents, maps and teams", "direct": "Head-to-head comparison on Gamma"}
+    lines = ["# Playing strength of the release build", "",
+             "A win earns one point and a loss earns zero. A draw or reaching the time limit while still "
+             "in the game earns half a point. Eliminated teams keep their losses. The tables list technical "
+             "failures separately.",
+             "", f"[Individual matches, starting positions, final states and input audits]({data_file})"]
     total=errors=gestures=peak1=peak60=0
     for suite in suites:
         lines.extend(["","## "+sections[suite["phase"]],"",
-                      "| Versuch | Spiele | Siege | Remis/Zeitlimit | Niederlagen | Technische Fehler | Punkte pro gewertetem Spiel |",
+                      "| Matchup | Games | Wins | Draws/timeouts | Losses | Technical failures | Points per scored game |",
                       "|---|---:|---:|---:|---:|---:|---:|"])
         cases={}
         for m in suite["matches"]:
@@ -138,17 +138,16 @@ def results_markdown(suites, data_file):
                     peak60=max(peak60,a["peak_minute"])
         for name,rows in cases.items():
             scores=[m["score"] for m in rows if "score" in m]
-            avg=f"{sum(scores)/len(scores):.3f}".replace(".",",") if scores else "–"
+            avg=f"{sum(scores)/len(scores):.3f}" if scores else "–"
             lines.append(f"| {name} | {len(rows)} | {scores.count(1)} | {scores.count(0.5)} | "
                          f"{scores.count(0)} | {len(rows)-len(scores)} | {avg} |")
-    lines.extend(["","## Gültigkeit","",
-                  f"Die Tabellen enthalten {total} Partien und {errors} technische Fehler. Der unabhängige "
-                  f"Journalprüfer kontrollierte {gestures:,} virtuelle Eingaben der TRAGEDY-Varianten. "
-                  f"Die beobachteten Höchstwerte waren {peak1} Eingaben in einer rollenden Spielsekunde "
-                  f"und {peak60} in 60 Spielsekunden.".replace(","," "),
-                  "", "Die Eingangsdateien und Startseiten sind nachvollziehbar. Dieselbe Paarung garantiert "
-                  "bei den Stock-Gegnern keinen identischen Zufallsverlauf. Die Punkte beschreiben diese "
-                  "Stichprobe, eine universelle Rangliste lässt sich daraus nicht ableiten.",""])
+    lines.extend(["", "## Validation", "",
+                  f"The tables cover {total} matches with {errors} technical failures. The independent log "
+                  f"checker audited {gestures:,} virtual inputs from the TRAGEDY variants. The highest counts "
+                  f"in rolling windows were {peak1} inputs in one second and {peak60} in 60 seconds of game time.",
+                  "", "The records identify the input files and starting positions. Random choices by built-in "
+                  "opponents can vary across runs of the same matchup. The scores describe this sample and "
+                  "do not establish a general ranking.", ""])
     return "\n".join(lines)
 
 
