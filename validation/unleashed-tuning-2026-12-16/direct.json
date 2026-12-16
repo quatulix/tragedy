@@ -1,0 +1,1525 @@
+{
+  "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+  "packages": {
+    "TRAGEDY.wz": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+    "TRAGEDY-Unleashed.wz": "cf73e86c2f8d6657e85ed0764be185cc012119909f21cc740564087636b4ea6e"
+  },
+  "difficulty": "Medium",
+  "limit_minutes": 30,
+  "excluded_pairs_with_duplicate_seed_and_fixture": 0,
+  "unleashed": {
+    "games": 16,
+    "wins": 9,
+    "draws": 7,
+    "losses": 0,
+    "points": 12.5,
+    "score_rate": 0.78125
+  },
+  "by_map": {
+    "Gamma": {
+      "games": 8,
+      "wins": 1,
+      "draws": 7,
+      "losses": 0,
+      "points": 4.5,
+      "score_rate": 0.5625
+    },
+    "Monocot": {
+      "games": 8,
+      "wins": 8,
+      "draws": 0,
+      "losses": 0,
+      "points": 8.0,
+      "score_rate": 1
+    }
+  },
+  "games": [
+    {
+      "map": "Gamma",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 1,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 110,
+          "droids_built": 153,
+          "research": 40,
+          "oil": 10,
+          "direct": {
+            "commands": 10537,
+            "rejected": 31,
+            "peak_tick": 44
+          },
+          "opening_8m": {
+            "orders": 395,
+            "by_kind": {
+              "build": 42,
+              "move": 93,
+              "produce": 28,
+              "research": 10,
+              "help": 5,
+              "scout": 191,
+              "attack": 26
+            },
+            "oil": 13,
+            "actor_orders": 335,
+            "quick_followups": 24,
+            "built": 25,
+            "lost": 4,
+            "units": 23
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 77,
+          "droids_built": 155,
+          "research": 43,
+          "oil": 15,
+          "audit": {
+            "gestures": 7730,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "build": 68,
+              "look": 88,
+              "research": 44,
+              "produce": 158,
+              "help": 7,
+              "move": 493,
+              "scout": 548,
+              "hold": 4,
+              "repair": 172
+            },
+            "rejected": {
+              "build": 38,
+              "scout": 6,
+              "move": 2
+            },
+            "peak_droids": 44,
+            "known_oil": 17,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 290,
+            "by_kind": {
+              "build": 25,
+              "research": 12,
+              "produce": 28,
+              "help": 2,
+              "move": 164,
+              "scout": 58,
+              "hold": 1
+            },
+            "oil": 11,
+            "actor_orders": 446,
+            "quick_followups": 6,
+            "built": 26,
+            "lost": 1,
+            "units": 27
+          }
+        }
+      ],
+      "seed": 5230,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 2,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 30,
+          "droids_built": 203,
+          "research": 45,
+          "oil": 18,
+          "direct": {
+            "commands": 7008,
+            "rejected": 25,
+            "peak_tick": 65
+          },
+          "opening_8m": {
+            "orders": 495,
+            "by_kind": {
+              "move": 85,
+              "build": 36,
+              "produce": 31,
+              "research": 11,
+              "help": 3,
+              "scout": 246,
+              "attack": 83
+            },
+            "oil": 15,
+            "actor_orders": 427,
+            "quick_followups": 24,
+            "built": 28,
+            "lost": 2,
+            "units": 28
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 57,
+          "droids_built": 105,
+          "research": 40,
+          "oil": 8,
+          "audit": {
+            "gestures": 6680,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 385,
+              "build": 57,
+              "produce": 108,
+              "research": 38,
+              "look": 140,
+              "help": 8,
+              "scout": 525,
+              "hold": 3,
+              "repair": 23
+            },
+            "rejected": {
+              "build": 62,
+              "scout": 1,
+              "move": 1
+            },
+            "peak_droids": 76,
+            "known_oil": 11,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 255,
+            "by_kind": {
+              "move": 137,
+              "build": 25,
+              "produce": 21,
+              "research": 14,
+              "help": 2,
+              "scout": 53,
+              "hold": 3
+            },
+            "oil": 10,
+            "actor_orders": 359,
+            "quick_followups": 9,
+            "built": 20,
+            "lost": 4,
+            "units": 18
+          }
+        }
+      ],
+      "seed": 15425,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 1,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 122,
+          "droids_built": 159,
+          "research": 31,
+          "oil": 11,
+          "direct": {
+            "commands": 19306,
+            "rejected": 106,
+            "peak_tick": 128
+          },
+          "opening_8m": {
+            "orders": 509,
+            "by_kind": {
+              "build": 40,
+              "move": 107,
+              "produce": 28,
+              "research": 10,
+              "help": 4,
+              "scout": 194,
+              "attack": 126
+            },
+            "oil": 11,
+            "actor_orders": 452,
+            "quick_followups": 45,
+            "built": 26,
+            "lost": 4,
+            "units": 24
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 12,
+          "droids_built": 146,
+          "research": 52,
+          "oil": 16,
+          "audit": {
+            "gestures": 7322,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "build": 55,
+              "look": 137,
+              "research": 51,
+              "produce": 149,
+              "help": 13,
+              "move": 471,
+              "scout": 640,
+              "hold": 2,
+              "repair": 127
+            },
+            "rejected": {
+              "build": 50,
+              "scout": 13,
+              "move": 1
+            },
+            "peak_droids": 29,
+            "known_oil": 16,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 311,
+            "by_kind": {
+              "build": 30,
+              "research": 14,
+              "produce": 23,
+              "help": 2,
+              "move": 146,
+              "scout": 94,
+              "hold": 2
+            },
+            "oil": 12,
+            "actor_orders": 425,
+            "quick_followups": 5,
+            "built": 22,
+            "lost": 1,
+            "units": 23
+          }
+        }
+      ],
+      "seed": 29511,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 2,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 79,
+          "droids_built": 174,
+          "research": 38,
+          "oil": 14,
+          "direct": {
+            "commands": 9835,
+            "rejected": 37,
+            "peak_tick": 70
+          },
+          "opening_8m": {
+            "orders": 490,
+            "by_kind": {
+              "move": 102,
+              "build": 38,
+              "produce": 30,
+              "research": 11,
+              "help": 3,
+              "scout": 226,
+              "attack": 80
+            },
+            "oil": 14,
+            "actor_orders": 421,
+            "quick_followups": 12,
+            "built": 28,
+            "lost": 0,
+            "units": 30
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 128,
+          "droids_built": 109,
+          "research": 44,
+          "oil": 8,
+          "audit": {
+            "gestures": 7116,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 303,
+              "build": 96,
+              "produce": 111,
+              "research": 43,
+              "look": 129,
+              "help": 15,
+              "scout": 380,
+              "hold": 3,
+              "repair": 50,
+              "attack": 1
+            },
+            "rejected": {
+              "build": 78,
+              "move": 1
+            },
+            "peak_droids": 55,
+            "known_oil": 15,
+            "peak_visible_contacts": 4
+          },
+          "opening_8m": {
+            "orders": 272,
+            "by_kind": {
+              "move": 141,
+              "build": 24,
+              "produce": 23,
+              "research": 13,
+              "help": 1,
+              "scout": 67,
+              "hold": 3
+            },
+            "oil": 10,
+            "actor_orders": 373,
+            "quick_followups": 5,
+            "built": 21,
+            "lost": 3,
+            "units": 20
+          }
+        }
+      ],
+      "seed": 29511,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 1,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 81,
+          "droids_built": 114,
+          "research": 43,
+          "oil": 6,
+          "audit": {
+            "gestures": 6864,
+            "peak_second": 10,
+            "peak_minute": 298,
+            "accepted": {
+              "move": 633,
+              "build": 57,
+              "produce": 116,
+              "research": 40,
+              "look": 160,
+              "help": 19,
+              "scout": 346,
+              "hold": 8,
+              "repair": 135,
+              "attack": 5
+            },
+            "rejected": {
+              "build": 72,
+              "move": 1,
+              "scout": 2
+            },
+            "peak_droids": 54,
+            "known_oil": 13,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 259,
+            "by_kind": {
+              "move": 136,
+              "build": 27,
+              "produce": 19,
+              "research": 16,
+              "help": 4,
+              "scout": 52,
+              "hold": 5
+            },
+            "oil": 10,
+            "actor_orders": 323,
+            "quick_followups": 7,
+            "built": 18,
+            "lost": 5,
+            "units": 15
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 105,
+          "droids_built": 188,
+          "research": 46,
+          "oil": 20,
+          "direct": {
+            "commands": 10329,
+            "rejected": 21,
+            "peak_tick": 102
+          },
+          "opening_8m": {
+            "orders": 532,
+            "by_kind": {
+              "move": 91,
+              "build": 35,
+              "produce": 31,
+              "research": 11,
+              "help": 4,
+              "scout": 260,
+              "attack": 100
+            },
+            "oil": 15,
+            "actor_orders": 464,
+            "quick_followups": 21,
+            "built": 28,
+            "lost": 0,
+            "units": 30
+          }
+        }
+      ],
+      "seed": 12966,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 2,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 54,
+          "droids_built": 147,
+          "research": 48,
+          "oil": 11,
+          "audit": {
+            "gestures": 7381,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "build": 64,
+              "look": 127,
+              "research": 48,
+              "produce": 148,
+              "help": 5,
+              "move": 493,
+              "scout": 657,
+              "hold": 3,
+              "repair": 120
+            },
+            "rejected": {
+              "build": 37,
+              "scout": 7
+            },
+            "peak_droids": 34,
+            "known_oil": 16,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 344,
+            "by_kind": {
+              "build": 29,
+              "research": 15,
+              "produce": 24,
+              "help": 2,
+              "move": 155,
+              "scout": 118,
+              "hold": 1
+            },
+            "oil": 12,
+            "actor_orders": 476,
+            "quick_followups": 41,
+            "built": 22,
+            "lost": 1,
+            "units": 23
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 128,
+          "droids_built": 176,
+          "research": 38,
+          "oil": 12,
+          "direct": {
+            "commands": 14227,
+            "rejected": 82,
+            "peak_tick": 73
+          },
+          "opening_8m": {
+            "orders": 575,
+            "by_kind": {
+              "build": 42,
+              "move": 108,
+              "produce": 28,
+              "research": 11,
+              "help": 4,
+              "scout": 214,
+              "attack": 168
+            },
+            "oil": 11,
+            "actor_orders": 513,
+            "quick_followups": 51,
+            "built": 25,
+            "lost": 4,
+            "units": 23
+          }
+        }
+      ],
+      "seed": 12966,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1575.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 37,
+          "droids_built": 60,
+          "research": 40,
+          "oil": 4,
+          "audit": {
+            "gestures": 5271,
+            "peak_second": 10,
+            "peak_minute": 296,
+            "accepted": {
+              "move": 507,
+              "build": 60,
+              "produce": 62,
+              "research": 38,
+              "look": 176,
+              "help": 15,
+              "scout": 423,
+              "hold": 3,
+              "repair": 36,
+              "attack": 1
+            },
+            "rejected": {
+              "build": 66,
+              "scout": 4
+            },
+            "peak_droids": 19,
+            "known_oil": 10,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 266,
+            "by_kind": {
+              "move": 139,
+              "build": 25,
+              "produce": 18,
+              "research": 16,
+              "help": 4,
+              "scout": 61,
+              "hold": 3
+            },
+            "oil": 9,
+            "actor_orders": 358,
+            "quick_followups": 10,
+            "built": 18,
+            "lost": 4,
+            "units": 16
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 62,
+          "droids_built": 158,
+          "research": 37,
+          "oil": 19,
+          "direct": {
+            "commands": 8722,
+            "rejected": 31,
+            "peak_tick": 93
+          },
+          "opening_8m": {
+            "orders": 497,
+            "by_kind": {
+              "move": 88,
+              "build": 37,
+              "produce": 30,
+              "research": 11,
+              "help": 3,
+              "scout": 233,
+              "attack": 95
+            },
+            "oil": 15,
+            "actor_orders": 429,
+            "quick_followups": 14,
+            "built": 28,
+            "lost": 1,
+            "units": 29
+          }
+        }
+      ],
+      "seed": 25698,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 2,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 43,
+          "droids_built": 158,
+          "research": 47,
+          "oil": 7,
+          "audit": {
+            "gestures": 7289,
+            "peak_second": 10,
+            "peak_minute": 297,
+            "accepted": {
+              "build": 68,
+              "look": 134,
+              "research": 44,
+              "produce": 161,
+              "help": 17,
+              "move": 650,
+              "scout": 535,
+              "hold": 4,
+              "attack": 3,
+              "repair": 146
+            },
+            "rejected": {
+              "build": 26,
+              "scout": 5,
+              "move": 3
+            },
+            "peak_droids": 31,
+            "known_oil": 17,
+            "peak_visible_contacts": 2
+          },
+          "opening_8m": {
+            "orders": 323,
+            "by_kind": {
+              "build": 26,
+              "research": 15,
+              "produce": 23,
+              "help": 3,
+              "move": 189,
+              "scout": 64,
+              "hold": 3
+            },
+            "oil": 11,
+            "actor_orders": 409,
+            "quick_followups": 7,
+            "built": 22,
+            "lost": 0,
+            "units": 24
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 158,
+          "droids_built": 170,
+          "research": 32,
+          "oil": 16,
+          "direct": {
+            "commands": 16580,
+            "rejected": 65,
+            "peak_tick": 80
+          },
+          "opening_8m": {
+            "orders": 471,
+            "by_kind": {
+              "build": 42,
+              "move": 77,
+              "produce": 28,
+              "research": 10,
+              "help": 5,
+              "scout": 292,
+              "attack": 17
+            },
+            "oil": 11,
+            "actor_orders": 409,
+            "quick_followups": 23,
+            "built": 25,
+            "lost": 2,
+            "units": 25
+          }
+        }
+      ],
+      "seed": 25698,
+      "unleashed_score": 0.5
+    },
+    {
+      "map": "Monocot",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 921.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 38,
+          "droids_built": 65,
+          "research": 22,
+          "oil": 17,
+          "direct": {
+            "commands": 2660,
+            "rejected": 14,
+            "peak_tick": 20
+          },
+          "opening_8m": {
+            "orders": 590,
+            "by_kind": {
+              "move": 75,
+              "build": 30,
+              "research": 11,
+              "produce": 27,
+              "scout": 163,
+              "attack": 277,
+              "help": 6,
+              "hold": 1
+            },
+            "oil": 14,
+            "actor_orders": 520,
+            "quick_followups": 38,
+            "built": 23,
+            "lost": 10,
+            "units": 15
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 28,
+          "droids_built": 36,
+          "research": 23,
+          "oil": 4,
+          "audit": {
+            "gestures": 3132,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 199,
+              "look": 88,
+              "build": 35,
+              "research": 23,
+              "produce": 40,
+              "scout": 303,
+              "hold": 3,
+              "help": 1,
+              "attack": 4
+            },
+            "rejected": {
+              "build": 123,
+              "scout": 2
+            },
+            "peak_droids": 16,
+            "known_oil": 11,
+            "peak_visible_contacts": 1
+          },
+          "opening_8m": {
+            "orders": 220,
+            "by_kind": {
+              "move": 69,
+              "build": 25,
+              "research": 11,
+              "produce": 19,
+              "scout": 96
+            },
+            "oil": 8,
+            "actor_orders": 280,
+            "quick_followups": 35,
+            "built": 17,
+            "lost": 6,
+            "units": 13
+          }
+        }
+      ],
+      "seed": 29036,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1098.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 60,
+          "droids_built": 91,
+          "research": 30,
+          "oil": 20,
+          "direct": {
+            "commands": 4661,
+            "rejected": 22,
+            "peak_tick": 30
+          },
+          "opening_8m": {
+            "orders": 660,
+            "by_kind": {
+              "move": 103,
+              "build": 32,
+              "produce": 24,
+              "research": 14,
+              "help": 3,
+              "scout": 135,
+              "attack": 349
+            },
+            "oil": 14,
+            "actor_orders": 588,
+            "quick_followups": 52,
+            "built": 23,
+            "lost": 4,
+            "units": 21
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 17,
+          "droids_built": 58,
+          "research": 30,
+          "oil": 3,
+          "audit": {
+            "gestures": 4195,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "move": 255,
+              "build": 58,
+              "look": 82,
+              "research": 30,
+              "produce": 62,
+              "help": 8,
+              "scout": 403,
+              "hold": 1
+            },
+            "rejected": {
+              "build": 96,
+              "scout": 3
+            },
+            "peak_droids": 22,
+            "known_oil": 16,
+            "peak_visible_contacts": 1
+          },
+          "opening_8m": {
+            "orders": 268,
+            "by_kind": {
+              "move": 94,
+              "build": 33,
+              "research": 11,
+              "produce": 22,
+              "help": 4,
+              "scout": 103,
+              "hold": 1
+            },
+            "oil": 12,
+            "actor_orders": 290,
+            "quick_followups": 19,
+            "built": 20,
+            "lost": 5,
+            "units": 17
+          }
+        }
+      ],
+      "seed": 29036,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 843.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 43,
+          "droids_built": 61,
+          "research": 22,
+          "oil": 19,
+          "direct": {
+            "commands": 2985,
+            "rejected": 21,
+            "peak_tick": 21
+          },
+          "opening_8m": {
+            "orders": 628,
+            "by_kind": {
+              "move": 80,
+              "build": 32,
+              "research": 11,
+              "produce": 29,
+              "scout": 179,
+              "attack": 290,
+              "help": 6,
+              "hold": 1
+            },
+            "oil": 15,
+            "actor_orders": 558,
+            "quick_followups": 82,
+            "built": 25,
+            "lost": 7,
+            "units": 20
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 12,
+          "droids_built": 41,
+          "research": 20,
+          "oil": 1,
+          "audit": {
+            "gestures": 2573,
+            "peak_second": 10,
+            "peak_minute": 285,
+            "accepted": {
+              "move": 156,
+              "look": 96,
+              "build": 28,
+              "research": 20,
+              "produce": 44,
+              "scout": 260,
+              "help": 2
+            },
+            "rejected": {
+              "build": 120,
+              "scout": 1
+            },
+            "peak_droids": 14,
+            "known_oil": 9,
+            "peak_visible_contacts": 1
+          },
+          "opening_8m": {
+            "orders": 211,
+            "by_kind": {
+              "move": 69,
+              "build": 24,
+              "research": 11,
+              "produce": 19,
+              "scout": 88
+            },
+            "oil": 8,
+            "actor_orders": 252,
+            "quick_followups": 22,
+            "built": 17,
+            "lost": 8,
+            "units": 11
+          }
+        }
+      ],
+      "seed": 30154,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "UNLEASHED",
+      "right": "TRAGEDY",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1281.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 87,
+          "droids_built": 121,
+          "research": 34,
+          "oil": 26,
+          "direct": {
+            "commands": 5464,
+            "rejected": 56,
+            "peak_tick": 77
+          },
+          "opening_8m": {
+            "orders": 718,
+            "by_kind": {
+              "move": 77,
+              "build": 37,
+              "produce": 24,
+              "research": 14,
+              "help": 2,
+              "scout": 200,
+              "attack": 364
+            },
+            "oil": 15,
+            "actor_orders": 642,
+            "quick_followups": 79,
+            "built": 23,
+            "lost": 2,
+            "units": 23
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 34,
+          "droids_built": 85,
+          "research": 29,
+          "oil": 3,
+          "audit": {
+            "gestures": 5057,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "move": 367,
+              "build": 60,
+              "look": 77,
+              "research": 27,
+              "produce": 87,
+              "help": 8,
+              "scout": 368,
+              "hold": 2
+            },
+            "rejected": {
+              "build": 124,
+              "scout": 9,
+              "move": 1
+            },
+            "peak_droids": 25,
+            "known_oil": 18,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 287,
+            "by_kind": {
+              "move": 100,
+              "build": 32,
+              "research": 11,
+              "produce": 24,
+              "help": 6,
+              "scout": 114
+            },
+            "oil": 15,
+            "actor_orders": 311,
+            "quick_followups": 23,
+            "built": 21,
+            "lost": 5,
+            "units": 18
+          }
+        }
+      ],
+      "seed": 372,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1410.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 63,
+          "droids_built": 98,
+          "research": 34,
+          "oil": 4,
+          "audit": {
+            "gestures": 5874,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 369,
+              "build": 64,
+              "look": 75,
+              "research": 33,
+              "produce": 101,
+              "help": 9,
+              "scout": 501,
+              "hold": 2
+            },
+            "rejected": {
+              "build": 121,
+              "scout": 1,
+              "move": 1
+            },
+            "peak_droids": 30,
+            "known_oil": 18,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 276,
+            "by_kind": {
+              "move": 98,
+              "build": 32,
+              "research": 11,
+              "produce": 22,
+              "help": 3,
+              "scout": 109,
+              "hold": 1
+            },
+            "oil": 11,
+            "actor_orders": 286,
+            "quick_followups": 19,
+            "built": 20,
+            "lost": 5,
+            "units": 17
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 100,
+          "droids_built": 115,
+          "research": 40,
+          "oil": 20,
+          "direct": {
+            "commands": 5389,
+            "rejected": 37,
+            "peak_tick": 27
+          },
+          "opening_8m": {
+            "orders": 687,
+            "by_kind": {
+              "move": 86,
+              "build": 34,
+              "produce": 22,
+              "research": 13,
+              "help": 2,
+              "scout": 175,
+              "attack": 355
+            },
+            "oil": 12,
+            "actor_orders": 617,
+            "quick_followups": 29,
+            "built": 21,
+            "lost": 1,
+            "units": 22
+          }
+        }
+      ],
+      "seed": 18956,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 852.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 17,
+          "droids_built": 36,
+          "research": 18,
+          "oil": 3,
+          "audit": {
+            "gestures": 2674,
+            "peak_second": 10,
+            "peak_minute": 285,
+            "accepted": {
+              "move": 134,
+              "look": 95,
+              "build": 34,
+              "research": 18,
+              "produce": 39,
+              "scout": 317,
+              "attack": 6
+            },
+            "rejected": {
+              "build": 120,
+              "scout": 3
+            },
+            "peak_droids": 13,
+            "known_oil": 9,
+            "peak_visible_contacts": 2
+          },
+          "opening_8m": {
+            "orders": 210,
+            "by_kind": {
+              "move": 59,
+              "build": 26,
+              "research": 10,
+              "produce": 17,
+              "scout": 98
+            },
+            "oil": 8,
+            "actor_orders": 255,
+            "quick_followups": 30,
+            "built": 15,
+            "lost": 7,
+            "units": 10
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 38,
+          "droids_built": 64,
+          "research": 20,
+          "oil": 17,
+          "direct": {
+            "commands": 2799,
+            "rejected": 6,
+            "peak_tick": 25
+          },
+          "opening_8m": {
+            "orders": 629,
+            "by_kind": {
+              "move": 81,
+              "build": 32,
+              "research": 11,
+              "produce": 27,
+              "scout": 171,
+              "attack": 300,
+              "help": 7
+            },
+            "oil": 12,
+            "actor_orders": 557,
+            "quick_followups": 39,
+            "built": 24,
+            "lost": 8,
+            "units": 18
+          }
+        }
+      ],
+      "seed": 18956,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1185.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 46,
+          "droids_built": 74,
+          "research": 29,
+          "oil": 4,
+          "audit": {
+            "gestures": 4626,
+            "peak_second": 10,
+            "peak_minute": 297,
+            "accepted": {
+              "move": 266,
+              "build": 53,
+              "look": 73,
+              "research": 28,
+              "produce": 79,
+              "help": 5,
+              "scout": 437,
+              "hold": 1
+            },
+            "rejected": {
+              "build": 110,
+              "scout": 3,
+              "move": 1
+            },
+            "peak_droids": 24,
+            "known_oil": 17,
+            "peak_visible_contacts": 0
+          },
+          "opening_8m": {
+            "orders": 252,
+            "by_kind": {
+              "move": 86,
+              "build": 33,
+              "research": 10,
+              "produce": 23,
+              "help": 4,
+              "scout": 95,
+              "hold": 1
+            },
+            "oil": 13,
+            "actor_orders": 273,
+            "quick_followups": 26,
+            "built": 20,
+            "lost": 5,
+            "units": 17
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 74,
+          "droids_built": 95,
+          "research": 34,
+          "oil": 21,
+          "direct": {
+            "commands": 3701,
+            "rejected": 28,
+            "peak_tick": 20
+          },
+          "opening_8m": {
+            "orders": 747,
+            "by_kind": {
+              "move": 73,
+              "build": 32,
+              "produce": 22,
+              "research": 13,
+              "help": 3,
+              "scout": 141,
+              "attack": 463
+            },
+            "oil": 13,
+            "actor_orders": 678,
+            "quick_followups": 47,
+            "built": 21,
+            "lost": 4,
+            "units": 19
+          }
+        }
+      ],
+      "seed": 31941,
+      "unleashed_score": 1
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "UNLEASHED",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1089.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 21,
+          "droids_built": 54,
+          "research": 26,
+          "oil": 3,
+          "audit": {
+            "gestures": 3571,
+            "peak_second": 10,
+            "peak_minute": 298,
+            "accepted": {
+              "move": 205,
+              "look": 110,
+              "build": 46,
+              "research": 25,
+              "produce": 57,
+              "scout": 306,
+              "attack": 1,
+              "help": 7,
+              "hold": 1
+            },
+            "rejected": {
+              "build": 198,
+              "scout": 2
+            },
+            "peak_droids": 18,
+            "known_oil": 14,
+            "peak_visible_contacts": 1
+          },
+          "opening_8m": {
+            "orders": 223,
+            "by_kind": {
+              "move": 75,
+              "build": 27,
+              "research": 11,
+              "produce": 21,
+              "scout": 87,
+              "attack": 1,
+              "help": 1
+            },
+            "oil": 11,
+            "actor_orders": 227,
+            "quick_followups": 6,
+            "built": 18,
+            "lost": 5,
+            "units": 15
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 56,
+          "droids_built": 77,
+          "research": 27,
+          "oil": 21,
+          "direct": {
+            "commands": 3901,
+            "rejected": 16,
+            "peak_tick": 36
+          },
+          "opening_8m": {
+            "orders": 552,
+            "by_kind": {
+              "move": 86,
+              "build": 31,
+              "research": 11,
+              "produce": 24,
+              "scout": 188,
+              "attack": 206,
+              "help": 6
+            },
+            "oil": 14,
+            "actor_orders": 489,
+            "quick_followups": 62,
+            "built": 22,
+            "lost": 7,
+            "units": 17
+          }
+        }
+      ],
+      "seed": 21901,
+      "unleashed_score": 1
+    }
+  ]
+}

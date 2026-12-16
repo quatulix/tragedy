@@ -12,6 +12,8 @@ function trSubmit(intent) {
     const proposal = {key: intent.key, kind: intent.kind, actors: distinct.slice().sort((a,b) => a-b),
         priority: Math.min(1,Math.max(0,intent.priority)), expires: intent.expires,
         x: intent.x, y: intent.y, stat: intent.stat, target: intent.target};
+    if (intent.advance) proposal.advance=true;
+    if (Number.isInteger(intent.policyEpoch)) proposal.policyEpoch=intent.policyEpoch;
     if (intent.design) {
         const d = intent.design;
         if (![d.body,d.prop,d.turret].every(s => typeof s === "string")) return false;
@@ -36,6 +38,30 @@ function trInBox(d, box) {
 function trBoxIds(view, box) {
     return view.droids.filter(d=>trInBox(d,box)).map(d=>d.id).sort((a,b)=>a-b);
 }
+function trBoxOnScreen(camera, box) {
+    return trVisibleOnScreen(camera,{x:box.left,y:box.top}) &&
+        trVisibleOnScreen(camera,{x:box.right,y:box.bottom});
+}
+function trCameraMoves(from, to, radar) {
+    return radar ? 1 : Math.max(1,Math.ceil(Math.abs(to.x-from.x)/12),Math.ceil(Math.abs(to.y-from.y)/10));
+}
+function trSelectionBox(actors, ids, view, radar) {
+    if (actors.length < 2) return null;
+    const xs=actors.map(a=>a.x), ys=actors.map(a=>a.y);
+    const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...ys), bottom=Math.max(...ys);
+    const padded={left:Math.max(0,left-1),right:Math.min(mapWidth-1,right+1),
+        top:Math.max(0,top-1),bottom:Math.min(mapHeight-1,bottom+1)};
+    let best=null;
+    // At equal input cost, leave one tile of room for movement during the drag.
+    for (const box of [padded,{left,right,top,bottom}]) {
+        if (box.right-box.left>=12 || box.bottom-box.top>=10 || !trSameIds(trBoxIds(view,box),ids)) continue;
+        const center={x:Math.floor((box.left+box.right+1)/2),y:Math.floor((box.top+box.bottom+1)/2)};
+        const focus=trBoxOnScreen(view.camera,box) ? null : center;
+        const cost=2+(focus ? trCameraMoves(view.camera,focus,radar) : 0);
+        if (!best || cost<best.cost) best={box,focus,cost};
+    }
+    return best;
+}
 function trFinish(i, ok) {
     if (typeof trOnOrder === "function") trOnOrder(i,ok);
 }
@@ -47,7 +73,7 @@ function trPlanInputs(intent, view) {
     function focus(obj, force) {
         if (!obj || (!force && trVisibleOnScreen(camera,obj))) return;
         const dx = obj.x-camera.x, dy = obj.y-camera.y;
-        const n = radar ? 1 : Math.max(1,Math.ceil(Math.abs(dx)/12),Math.ceil(Math.abs(dy)/10));
+        const n = trCameraMoves(camera,obj,radar);
         const start = camera;
         for (let j=1; j<=n; ++j) {
             gesture("camera",{x:Math.round(start.x+dx*j/n),y:Math.round(start.y+dy*j/n)});
@@ -68,10 +94,7 @@ function trPlanInputs(intent, view) {
         if (slot >= 0) {
             gesture("recall",{ids:intent.actors,slot:slot});
         } else {
-            const xs=actors.map(a=>a.x), ys=actors.map(a=>a.y);
-            const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...ys), bottom=Math.max(...ys);
-            const box = {left:left,right:right,top:top,bottom:bottom};
-            const canBox=actors.length>1 && right-left<12 && bottom-top<10 && trSameIds(trBoxIds(view,box),intent.actors);
+            const drag=trSelectionBox(actors,intent.actors,view,radar);
             const wanted=new Set(intent.actors), grouped=new Set(trMotor.groups.flat());
             const bases=trMotor.groups.map((ids,index)=>({ids:ids,slot:index}));
             bases.push({ids:trMotor.selection,slot:-1});
@@ -87,7 +110,7 @@ function trPlanInputs(intent, view) {
                     let cost=base.slot<0 ? 0 : 1, cursor=camera;
                     for (const actor of extras) {
                         if (!trVisibleOnScreen(cursor,actor)) {
-                            cost+=radar ? 1 : Math.max(Math.ceil(Math.abs(actor.x-cursor.x)/12),Math.ceil(Math.abs(actor.y-cursor.y)/10));
+                            cost+=trCameraMoves(cursor,actor,radar);
                             cursor=actor;
                         }
                         cost+=2;  // new Shift plus the actual extra hit target
@@ -95,9 +118,8 @@ function trPlanInputs(intent, view) {
                     if (cost<bestCost) {bestCost=cost;best={base:base,extras:extras};}
                 }
             }
-            // A legal drag already wins in three gestures, including a
-            // one-step camera move. Prefer it on ties over complex selection.
-            if (best && (!canBox || bestCost<3)) {
+            const extend=best && (!drag || bestCost<drag.cost);
+            if (extend) {
                 let ids=best.base.ids.slice();
                 if (best.base.slot>=0) gesture("recall",{ids:ids,slot:best.base.slot,extend:true});
                 for (const actor of best.extras) {
@@ -107,9 +129,9 @@ function trPlanInputs(intent, view) {
                     ids=oldIds.concat(actor.id).sort((a,b)=>a-b);
                     gesture("select",{actor:actor.id,beforeIds:oldIds,ids:ids,extend:true});
                 }
-            } else if (canBox) {
-                focus({x:Math.floor((left+right+1)/2),y:Math.floor((top+bottom+1)/2)},true);
-                gesture("box-start",{box:box}); gesture("box-end",{box:box,ids:intent.actors});
+            } else if (drag) {
+                focus(drag.focus,true);
+                gesture("box-start",{box:drag.box}); gesture("box-end",{box:drag.box,ids:intent.actors});
             } else {
                 for (let index=0; index<actors.length; ++index) {
                     focus(actors[index],false);
@@ -118,7 +140,7 @@ function trPlanInputs(intent, view) {
                 }
             }
             if (actors.length>1) {
-                const oldSlot=best && (!canBox || bestCost<3) ? trMotor.groups.findIndex(g=>trSameIds(g,best.base.ids)) : -1;
+                const oldSlot=extend ? trMotor.groups.findIndex(g=>trSameIds(g,best.base.ids)) : -1;
                 gesture("ctrl"); gesture("bind",{ids:intent.actors,slot:oldSlot>=0?oldSlot:trMotor.nextSlot,rebound:oldSlot>=0});
             }
         }
@@ -171,8 +193,7 @@ function trExecutableStep(step, intent, view) {
     }
     if (step.name==="box-start" || step.name==="box-end") {
         const box=step.box;
-        if (!trVisibleOnScreen(camera,{x:box.left,y:box.top}) ||
-            !trVisibleOnScreen(camera,{x:box.right,y:box.bottom})) return false;
+        if (!trBoxOnScreen(camera,box)) return false;
         if (step.name==="box-start") return trSameIds(trBoxIds(view,box),intent.actors);
         return !!m.drag && m.drag.left===box.left && m.drag.top===box.top &&
             trSameIds(trBoxIds(view,box),step.ids);
@@ -236,6 +257,10 @@ function trMotorTick(view) {
     function rank(entry) {
         const base = entry.intent.priority;
         const age = Math.max(0, now - (entry.since == null ? now : entry.since));
+        // A lab order expires after eight seconds. Give it a turn before
+        // repeated production and squad requests consume its entire window.
+        // Rescue, withdrawal and emergency construction still take precedence.
+        if (entry.intent.kind==="research" && age>=2000) return Math.max(base,0.895);
         return Math.max(base, Math.min(0.85, base + 0.05 * Math.floor(age / 20000)));
     }
     m.queue.sort((a,b)=>rank(b)-rank(a) || a.intent.expires-b.intent.expires || a.seq-b.seq);

@@ -1,5 +1,7 @@
 // Only own state and evidence supplied by the perception adapter enter the economy.
 var trLedger = { orders: {}, retry: {}, failures: {}, factoryUse: {}, scouts: {}, explored: {}, ownedOil: {}, lostOil: {} };
+const TR_ECON_YARD = typeof TR_STYLE!=="undefined" && TR_STYLE==="opening" && !TR_FIXED;
+const TR_ECON_GROWTH = typeof TR_STYLE!=="undefined" && TR_STYLE==="growth" && !TR_FIXED;
 
 // 4.7.0 charges an entire order at its first positive work tick. P-Q also
 // falls by the full price when a request enters the engine queue, and is
@@ -21,8 +23,14 @@ function trEconomyFunds(view) {
 }
 
 function trEconDistance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function trEconRouteOpen(view, truck, point, coreWork) {
+    // Keep local construction possible while the base is under pressure.
+    if (coreWork && trEconDistance(view.home,point)<=8 && trEconDistance(view.home,truck)<=8 &&
+            trEconDistance(truck,point)<=8) return true;
+    return typeof trRouteRisk!=="function" || trRouteRisk(view,truck,point)<0.5;
+}
 function trEconOrders() { return Object.values(trLedger.orders); }
-function trEconHeld(actor) { return trEconOrders().some(o => o.actor === actor); }
+function trEconHeld(actor) { return trEconOrders().some(o => o.actor === actor || (o.spread && o.spread.includes(actor))); }
 function trEconBudget(view) {
     return Math.max(0, view.power - view.queued - trEconOrders().reduce((sum, o) => sum + o.cost, 0));
 }
@@ -43,12 +51,29 @@ function trEconRelease(order, now, failed) {
         const count=previous && now-previous.time<120000 ? previous.count+1 : 1;
         trLedger.failures[order.key]={time:now,count:count};
         trLedger.retry[order.key]=now+(order.kind==="build" ? Math.min(90000,10000*count*count) : 2000);
+        if (order.spread) {
+            // A paid move can be accepted while the stack remains wedged.
+            // Change direction before spending more inputs on the same pair.
+            const recent=count>1 && previous.targets ? previous.targets.slice(-3) : [];
+            if (order.sent) recent.push({x:order.x,y:order.y});
+            trLedger.failures[order.key].targets=recent;
+            trLedger.retry[order.key]=now+Math.min(60000,2000*count*count);
+        }
     } else if (order.sent) delete trLedger.failures[order.key];
     delete trLedger.orders[order.key];
 }
 function trEconomyOrder(intent, ok) {
     const order = trLedger.orders[intent.key];
     if (!order) return;
+    // Count distinct paid placement failures, never cancelled orders or
+    // guesses about the terrain that caused the failure.
+    if (TR_ECON_YARD && order.stat==="A0LightFactory" && order.lastTick<60000 && !trLedger.yardDone) {
+        if (ok) trLedger.yardDone=true;
+        else if (intent.placementRejected) {
+            const misses=trLedger.yardMisses || (trLedger.yardMisses={});
+            misses[order.key]={x:order.x,y:order.y,time:order.lastTick};
+        }
+    }
     if (!ok) { trEconRelease(order, order.lastTick, true); return; }
     if (order.sent) return;
     if (order.cost && Number.isFinite(trLedger.funds)) {
@@ -59,7 +84,7 @@ function trEconomyOrder(intent, ok) {
     }
     order.sent = true;
     order.progress = order.lastTick;
-    if (order.survey) trLedger.explored[order.x + "," + order.y] = order.lastTick;
+    if (order.survey && !order.standby) trLedger.explored[order.x + "," + order.y] = order.lastTick;
 }
 function trEconReconcile(view) {
     for (const k of Object.keys(trLedger.retry)) if (trLedger.retry[k] <= view.now) delete trLedger.retry[k];
@@ -74,6 +99,12 @@ function trEconReconcile(view) {
         if (!unit && !building) { trEconRelease(order, view.now, false); continue; }
         if (!order.sent) {
             if (view.now >= order.expires) trEconRelease(order, view.now, false);
+            continue;
+        }
+        if (order.spread) {
+            const together = view.droids.filter(d => order.spread.includes(d.id) && d.x===unit.x && d.y===unit.y);
+            if (together.length < order.spread.length) trEconRelease(order, view.now, false);
+            else if (view.now - order.progress > 5000) trEconRelease(order, view.now, true);
             continue;
         }
         if (order.kind === "research" && trHasResearch(order.stat)) {
@@ -127,7 +158,7 @@ function trEconReconcile(view) {
 function trEconSubmit(view, intent, actor, cost, extra) {
     if (trEconHeld(actor.id) || trLedger.orders[intent.key] || trLedger.retry[intent.key] > view.now
             || cost > trEconBudget(view)) return false;
-    intent.actors = [actor.id];
+    intent.actors = extra && extra.spread || [actor.id];
     intent.expires = view.now + 8000;
     trLedger.orders[intent.key] = Object.assign({key: intent.key, kind: intent.kind,
         actor: actor.id, stat: intent.stat, x: intent.x, y: intent.y, target: intent.target,
@@ -167,7 +198,13 @@ function trEconOil(view, truck) {
         const lostRecently=lost!==undefined && view.now-lost<75000;
         const alarm=(view.alarms || []).some(a=>view.now-a.time<25000 && trEconDistance(a,oil)<=7);
         if (frontier && guards<2 && (lostRecently || alarm)) continue;
+        if (!trEconRouteOpen(view,truck,oil)) continue;
         const travel = trEconDistance(truck, oil);
+        // A nearby surveyor can interrupt its trip for a claim. A builder
+        // already committed to construction cannot take on the same job.
+        if (frontier && travel>12 && view.droids.some(d=>trEconTruck(d) && d.health>=55 &&
+                trEconDistance(d,oil)<travel-8 && trEconRouteOpen(view,d,oil) && (!trEconHeld(d.id) ||
+                    trEconOrders().some(o=>o.actor===d.id && o.outward)))) continue;
         const workSeconds = 10 + travel/1.2 + (needCapacity?20:0);
         const escortCost = danger*6 + (danger ? 0.3*trEconDistance(view.home,oil) : 0);
         const expectedNet = Math.max(0,90-workSeconds)*rate - (needCapacity?12.5:0) - escortCost;
@@ -181,18 +218,21 @@ function trEconTargets(view, strategy) {
     const needs = strategy.needs || {};
     const threat = needs.defense || 0, tank = needs.antiTank || 0, air = needs.antiAir || 0;
     const oils = view.structs.filter(s => s.stattype === RESOURCE_EXTRACTOR && s.status === BUILT).length;
+    // Give the second lab its own branch while the first finishes mobility.
+    const parallel = oils >= 3 && threat < 0.65 &&
+        view.structs.filter(s => s.stattype === RESEARCH_LAB && s.status === BUILT).length >= 2;
     const goals = [
-        ["R-Wpn-MG1Mk1",1], ["R-Struc-PowerModuleMk1",oils >= 4 ? 0.85 : 0.62],
-        ["R-Wpn-MG2Mk1",0.91], ["R-Wpn-Rocket05-MiniPod",0.77 + tank * 0.17],
-        ["R-Vehicle-Prop-Halftracks",0.74], ["R-Wpn-MG3Mk1",0.78 + (needs.antiCyborg || 0)*0.14],
+        ["R-Wpn-MG1Mk1",1], ["R-Struc-PowerModuleMk1",parallel ? 0.975 : (oils >= 4 ? 0.85 : 0.62)],
+        ["R-Wpn-MG2Mk1",parallel ? 0.97 : 0.91], ["R-Wpn-Rocket05-MiniPod",0.77 + tank * 0.17],
+        ["R-Vehicle-Prop-Halftracks",0.74], ["R-Wpn-MG3Mk1",parallel ? 0.956 : 0.78 + (needs.antiCyborg || 0)*0.14],
         ["R-Struc-Factory-Module",0.69], ["R-Vehicle-Body05",0.68],
-        ["R-Wpn-Rocket01-LtAT",0.65 + tank*0.26], ["R-Vehicle-Metals01",0.61 + Math.max(tank,threat)*0.17],
+        ["R-Wpn-Rocket01-LtAT",0.65 + tank*0.26], ["R-Vehicle-Metals01",parallel && view.droids.filter(trEconArmed).length>=8 ? 0.90 : 0.61 + Math.max(tank,threat)*0.17],
         ["R-Struc-Research-Module",0.56], ["R-Struc-Research-Upgrade01",0.55],
         ["R-Struc-Factory-Upgrade01",0.55], ["R-Wpn-MG4",0.53], ["R-Vehicle-Body09",0.50],
         ["R-Wpn-Rocket07-Tank-Killer",0.48+tank*0.12], ["R-Vehicle-Metals03",0.46],
         ["R-Vehicle-Prop-Tracks",0.47], ["R-Wpn-MG5",0.43]
     ];
-    if (TR_ECON_OUTPOSTS && oils >= 4) goals.push(["R-Defense-Tower01",0.93+0.03*threat]);
+    if (TR_ECON_OUTPOSTS && oils >= 4) goals.push(["R-Defense-Tower01",0.88+0.04*threat]);
     else if (threat > 0.65) goals.push(["R-Defense-Tower01",0.86]);
     if (air >= 0.42) goals.push(["R-Wpn-AAGun03",0.89+0.07*air],["R-Defense-AASite-QuadMg1",0.79]);
     if ((needs.siege || 0) >= 0.4) goals.push(["R-Wpn-Mortar01Lt",0.84],["R-Sys-Sensor-Turret01",0.86],["R-Wpn-Mortar3",0.62]);
@@ -233,16 +273,18 @@ function trEconPaths(view, goals) {
 }
 function trEconResearch(view, plans) {
     const labs = view.structs.filter(s => s.stattype === RESEARCH_LAB && trIdle(s) && !trEconHeld(s.id));
+    if (!labs.length) return;
+    const armed=view.droids.filter(trEconArmed).length;
+    const reserve=armed>0 && armed<10 && trEconCount(view,"A0LightFactory")>0;
     for (const lab of labs) {
         let chosen = false;
         for (const plan of plans) {
             for (const topic of plan.next) {
                 if (trEconOrders().some(o => o.kind === "research" && o.stat === topic.id)) continue;
-                const keepForFactory = view.droids.some(trEconArmed) && trEconCount(view,"A0LightFactory")>0 &&
-                    plan.priority<0.85 ? 60 : 0;
+                const keepForFactory = reserve && plan.priority<0.85 ? 60 : 0;
                 if (trEconBudget(view)<topic.power+keepForFactory) continue;
                 const key = "economy/research/" + lab.id + "/" + topic.id;
-                chosen = trEconSubmit(view, {key:key,kind:"research",stat:topic.id,priority:0.51+plan.priority*0.20},lab,topic.power);
+                chosen = trEconSubmit(view, {key:key,kind:"research",stat:topic.id,priority:0.65+plan.priority*0.18},lab,topic.power);
                 if (chosen) break;
             }
             if (chosen) break;
@@ -286,7 +328,10 @@ function trEconRoles(view, strategy, factory) {
     const defend = needs.defense || 0, expand = needs.expand || 0;
     let targetTrucks = oils >= 8 ? 7 : 5;
     if (expand>0.42 && defend<0.58 && oils>=4 && trEconBudget(view)>=180) targetTrucks++;
-    if (trucks < trDroidLimit(DROID_CONSTRUCT) && (trucks < 3 || (!combatUnlocked && trucks < 5) ||
+    // Keep the first vehicle line free for combat once two builders can
+    // cover the base and another two can survey the frontier.
+    if (oils<10 && (armed<10 || trEconBudget(view)<300)) targetTrucks=4;
+    if (trucks < trDroidLimit(DROID_CONSTRUCT) && (trucks < 3 || (!combatUnlocked && trucks < Math.min(5,targetTrucks)) ||
             (trucks < targetTrucks && armed >= trucks-1 && (needs.defense || 0)<0.7))) {
         roles.push({role:"truck",turrets:["Spade1Mk1"]});
     }
@@ -310,7 +355,13 @@ function trEconRoles(view, strategy, factory) {
 }
 function trEconProduce(view, strategy) {
     const factories = view.structs.filter(s => [FACTORY,CYBORG_FACTORY,VTOL_FACTORY].includes(s.stattype) && trIdle(s));
-    for (const factory of factories) {
+    // Saving a few seconds of income avoids repeatedly buying the cheapest
+    // wheeled design as soon as the balance recovers from the previous order.
+    const canSave = factories.length > 0 && view.droids.filter(d => trEconArmed(d) && d.health >= 55).length >= 3 &&
+        view.structs.some(s => s.stattype === POWER_GEN && s.status === BUILT) &&
+        view.structs.filter(s => s.stattype === RESOURCE_EXTRACTOR && s.status === BUILT).length >= 3 &&
+        ((strategy.needs || {}).defense || 0) < 0.65;
+    production: for (const factory of factories) {
         if (trEconHeld(factory.id)) continue;
         if (view.droids.length + trEconOrders().filter(o => o.kind === "produce").length >= trDroidLimit()) break;
         let accepted = false;
@@ -326,8 +377,10 @@ function trEconProduce(view, strategy) {
                     for (const prop of props) {
                         const model = trEconTemplate(view,factory,body,prop,turret);
                         if (!model) continue;
+                        if (canSave && option.role === "mg" && prop === "HalfTrack" && body === "Body1REC" &&
+                                (turret === "MG1Mk1" || turret === "MG2Mk1") && model.cost > trEconBudget(view)) continue production;
                         const priority = option.role === "truck" && !view.droids.some(trEconTruck) ? 0.99 :
-                            0.68 + ((strategy.needs || {}).defense || 0)*0.12;
+                            0.81 + ((strategy.needs || {}).defense || 0)*0.08;
                         accepted = trEconSubmit(view,{key:"economy/produce/"+factory.id,kind:"produce",design:model.design,
                             priority:priority}, factory,model.cost,{role:option.role});
                         if (accepted) break;
@@ -353,7 +406,7 @@ function trEconOutposts(view,truck) {
     for (const oil of far) {
         if (defenses.some(s=>trEconDistance(s,oil)<=9)) continue;
         const dist=trEconDistance(truck,oil);
-        if (free.some(d=>trEconDistance(d,oil)+4<dist)) continue;
+        if (free.some(d=>trEconDistance(d,oil)+4<dist && trEconRouteOpen(view,d,oil))) continue;
         const cluster=live.filter(s=>trEconDistance(s,oil)<=9).length;
         const alarms=(view.alarms || []).filter(a=>view.now-a.time<=30000 && trEconDistance(a,oil)<=13).length;
         const contacts=view.contacts.filter(c=>c.role!=="truck" && trEconDistance(c,oil)<=15);
@@ -392,10 +445,24 @@ function trEconBuildingList(view, strategy, truck, plans) {
     const armed = view.droids.filter(trEconArmed).length;
     const activeLine=armed>0 || (fac===1 && hq>0 && view.droids.filter(trEconTruck).length>=3 &&
         trHasResearch("R-Wpn-MG1Mk1") && funds>=350);
-    if (fac<caps && busy && funds>=220 && activeLine) add("A0LightFactory",0.86);
-    if (fac>0 && lab<Math.min(4,caps) && nextTopics.size>=2 && funds>=220 &&
+    // Two vehicle lines can consume more than the starting generators earn.
+    // Fund the second lab ahead of a third line while income is constrained.
+    const growing = hq>0 && gen>0 && derricks>=3 && (needs.defense || 0)<0.48;
+    const waitForPower = growing && fac>=2 && derricks<8 && !trHasResearch("R-Struc-PowerModuleMk1");
+    if (fac<caps && busy && funds>=220 && activeLine && !waitForPower) add("A0LightFactory",0.86);
+    const catchUp=armed>=10 && fac>=2 && gen>0 && derricks>=6 && lab>0 && lab<4 &&
+        nextTopics.size>=2 && funds>=180 && (needs.defense || 0)<0.65;
+    const thirdLab=fac>=2 && lab===2 && derricks>=7 && funds>=175 && armed>=4 && growing;
+    const secondLab = growing && lab===1 && funds>=240;
+    const regularLab=fac>0 && lab<Math.min(4,caps) && nextTopics.size>=2 && funds>=220 &&
             (lab===0 || (needs.defense || 0)<0.48) &&
-            (lab===0 || armed>=4 || (lab===1 && fac>=2 && hq>0 && derricks>=5 && funds>=350))) add("A0ResearchFacility",0.80);
+            (lab===0 || armed>=4 || secondLab || (lab===1 && fac>=2 && hq>0 && derricks>=5 && funds>=350));
+    // A foundation is not a productive line. Let the third factory start
+    // while the second is still being built, then catch up on research.
+    const twoLines=view.structs.filter(s=>s.stattype===FACTORY && s.status===BUILT).length>=2;
+    if (regularLab && secondLab && twoLines) add("A0ResearchFacility",0.88);
+    else if (catchUp || thirdLab) add("A0ResearchFacility",0.872);
+    else if (regularLab) add("A0ResearchFacility",secondLab ? 0.855 : 0.80);
     for (const s of view.structs.filter(s=>s.status===BUILT)) {
         if (s.stattype===POWER_GEN && s.modules===0 && derricks>=3) add("A0PowMod1",0.89,s,true);
         if (s.stattype===FACTORY && s.modules<2 && derricks>=4 && funds>=190) add("A0FacMod1",0.81,s,true);
@@ -410,7 +477,7 @@ function trEconBuildingList(view, strategy, truck, plans) {
             !trEconOrders().some(o=>o.stat==="GuardTower1" && trEconDistance(o,view.home)<10)) {
         if (trHasStructure("GuardTower1")) jobs.push({stat:"GuardTower1",priority:0.87+0.07*needs.defense,anchor:view.home,radius:8});
     }
-    jobs.push(...trEconOutposts(view,truck));
+    if (armed>=8) jobs.push(...trEconOutposts(view,truck));
     if (needs.antiAir>0.5 && !defenses.some(s=>s.canHitAir && !s.canHitGround) && !trEconOrders().some(o=>o.stat==="AASite-QuadMg1"))
         add("AASite-QuadMg1",0.88);
     if (derricks>=5 && funds>=230 && !count("A0CyborgFactory") && needs.antiTank>=0.55 &&
@@ -428,6 +495,7 @@ function trEconBuild(view, truck, job) {
     for (const offset of offsets) {
         const point = job.point || trSite(view,stat,anchor.x+offset[0],anchor.y+offset[1]);
         if (!point || (job.anchor && trEconDistance(job.anchor,point)>job.radius)) continue;
+        if (stat!=="A0ResourceExtractor" && !trEconRouteOpen(view,truck,point,true)) continue;
         const clash=trEconOrders().some(o => o.kind==="build" &&
             (job.point ? (o.x===point.x && o.y===point.y) : (Math.abs(o.x-point.x)<3 && Math.abs(o.y-point.y)<3)));
         if (clash) continue;
@@ -437,7 +505,56 @@ function trEconBuild(view, truck, job) {
     }
     return false;
 }
+// Remember travel by our own units, independently of camera focus.
+// This is a route history only. It never certifies terrain or a resource.
+function trEconTrail(view) {
+    const seen=trLedger.trail || (trLedger.trail={});
+    for (const d of view.droids) {
+        const x=Math.round(d.x/6), y=Math.round(d.y/6);
+        seen[x+","+y]=view.now;
+    }
+}
+
+function trEconSweep(view,truck) {
+    // Six-tile cells overlap the adjacent routes. Prefer a fresh corridor
+    // but fall back to the radial survey if every approach is unsafe.
+    const seen=trLedger.trail || {};
+    const column=Math.round(truck.x/6), row=Math.round(truck.y/6);
+    const previous=trEconOrders().filter(o=>o.outward);
+    const danger=(view.alarms || []).filter(a=>view.now-a.time<30000).concat(view.blips || []);
+    const limit=Math.max(46,Math.hypot(view.width,view.height)*0.46);
+    const departing=TR_ECON_GROWTH && view.now<330000 && trEconDistance(view.home,truck)<14;
+    const center={x:view.width/2,y:view.height/2};
+    let best=null, cheapest=Infinity;
+    for (let dy=-5;dy<=5;++dy) for (let dx=-5;dx<=5;++dx) {
+        const col=column+dx, line=row+dy;
+        const p={x:col*6,y:line*6}, key=p.x+","+p.y;
+        if (p.x<3 || p.x>=view.width-3 || p.y<3 || p.y>=view.height-3 ||
+                trLedger.explored[key]>view.now-120000 || trKnownTile(p.x,p.y)) continue;
+        const d=trEconDistance(truck,p), depth=trEconDistance(view.home,p);
+        if (d<10 || d>31 || depth>limit) continue;
+        let score=d*0.68+depth*0.21+trEconDistance(center,p)*0.36;
+        // Cross the already busy yard in one trip when there is a safe
+        // alternative. A newly discovered well can still interrupt the trip.
+        if (departing) score+=Math.max(0,20-d)+Math.max(0,22-depth);
+        if (score>=cheapest) continue;
+        for (let i=-1;i<=1;++i) for (let j=-1;j<=1;++j) {
+            if (seen[(col+i)+","+(line+j)]>view.now-180000) score+=7;
+        }
+        if (score>=cheapest || previous.some(o=>trEconDistance(o,p)<16) || !trEconRouteOpen(view,truck,p)) continue;
+        const vx=p.x-truck.x,vy=p.y-truck.y;
+        if (danger.some(a=>{
+            const t=Math.min(1,((a.x-truck.x)*vx+(a.y-truck.y)*vy)/(d*d));
+            return t>0 && trEconDistance(a,{x:truck.x+t*vx,y:truck.y+t*vy})<10;
+        })) continue;
+        best=p;cheapest=score;
+    }
+    if (!best) return false;
+    return trEconSubmit(view,{key:"economy/scout/"+truck.id+"/"+best.x+"/"+best.y,kind:"move",
+        x:best.x,y:best.y,priority:0.72},truck,0,{survey:true,outward:true});
+}
 function trEconScout(view, truck, outward) {
+    if (outward && trLedger.trail && view.now<600000 && trEconSweep(view,truck)) return true;
     // Alternate small surveys around the base and longer radial trips. The directions
     // are relative to our own start, independent of the map name and enemy layout.
     const dirs=[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]];
@@ -475,7 +592,7 @@ function trEconScout(view, truck, outward) {
             const t=Math.min(1,projection);
             return trEconDistance(a,{x:truck.x+t*dx,y:truck.y+t*dy})<7;
         });
-        if (crossesRecentFire) continue;
+        if (crossesRecentFire || !trEconRouteOpen(view,truck,point)) continue;
         const inward=trEconDistance(point,{x:view.width/2,y:view.height/2});
         let score=trEconDistance(truck,point)+radius*0.25+inward*(outward?0.28:0.1);
         if (outward) {
@@ -507,12 +624,13 @@ function trEconSurveyWing(view,truck) {
         const key=x+","+y;
         if (x<2 || y<2 || x>=view.width-2 || y>=view.height-2 || trKnownTile(x,y)
                 || trLedger.explored[key]>view.now-90000 || trEconOrders().some(o=>o.survey && o.x===x && o.y===y)) continue;
+        if (!trEconRouteOpen(view,truck,{x:x,y:y},true)) continue;
         if (trEconSubmit(view,{key:"economy/wing/"+truck.id+"/"+key,kind:"move",x:x,y:y,priority:0.92},
                 truck,0,{survey:true,wing:true})) return true;
     }
     return false;
 }
-function trEconSurveyYard(view, truck) {
+function trEconSurveyYard(view, truck, avoid) {
     // Choose a compact 3x3 workshop site from our own explored terrain.
     // Aim the truck at one missing corner, allowing its next footprint to join
     // the known patch instead of repeatedly surveying unrelated, isolated cells.
@@ -521,6 +639,9 @@ function trEconSurveyYard(view, truck) {
     for (let dy=-6;dy<=6;++dy) for (let dx=-6;dx<=6;++dx) {
         const x=center.x+dx, y=center.y+dy;
         if (x<3 || y<3 || x>=view.width-3 || y>=view.height-3) continue;
+        // For a single change of area, seek an unexplored center with a 3x3
+        // footprint separate from recent attempts. Placement still needs sight.
+        if (avoid && (trKnownTile(x,y) || avoid.some(p=>Math.abs(p.x-x)<3 && Math.abs(p.y-y)<3))) continue;
         if (view.structs.some(s=>Math.abs(s.x-x)<3 && Math.abs(s.y-y)<3) ||
             trEconOrders().some(o=>o.kind==="build" && Math.abs(o.x-x)<3 && Math.abs(o.y-y)<3)) continue;
         const missing=[];
@@ -531,9 +652,15 @@ function trEconSurveyYard(view, truck) {
         }
         if (unusable || !missing.length || view.oil.some(o=>Math.abs(o.x-x)<=1 && Math.abs(o.y-y)<=1)) continue;
         missing.sort((a,b)=>trEconDistance(truck,a)-trEconDistance(truck,b));
-        const next=missing.find(p=>trLedger.explored[p.x+","+p.y]===undefined || view.now-trLedger.explored[p.x+","+p.y]>10000);
+        const next=missing.find(p=>(!avoid || (p.x===x && p.y===y)) &&
+            (trLedger.explored[p.x+","+p.y]===undefined || view.now-trLedger.explored[p.x+","+p.y]>10000)
+            && trEconRouteOpen(view,truck,p,true));
         if (!next) continue;
-        const score=(9-missing.length)*5-trEconDistance(truck,next)-Math.hypot(dx,dy)*0.3;
+        // A second builder already surveys toward the middle. Once many
+        // different footprints have failed, try a fresh patch behind home.
+        const score=avoid ? -Math.hypot(dx-4*Math.sign(center.x-view.width/2),
+            dy-4*Math.sign(center.y-view.height/2))-0.2*trEconDistance(truck,next) :
+            (9-missing.length)*5-trEconDistance(truck,next)-Math.hypot(dx,dy)*0.3;
         if (score>bestScore) {bestScore=score;best=next;}
     }
     if (!best) return false;
@@ -606,8 +733,42 @@ function trEconOffers(view, strategy, paths) {
     }
     return offers;
 }
+// A single click cannot distinguish builders sharing a tile. Reserve no
+// construction site for them. Move a free stack with one paid group order.
+function trEconStacked(view, truck) {
+    if (typeof trMotor === "undefined") return false;
+    const stack = view.droids.filter(d => d.x===truck.x && d.y===truck.y);
+    if (stack.length < 2) return false;
+    if (trMotor.selection.length === 1 && stack.some(d => d.id===trMotor.selection[0]))
+        return truck.id !== trMotor.selection[0];
+    const ids = stack.map(d => d.id).sort((a,b)=>a-b);
+    if (truck.id===ids[0] && stack.every(d => trEconTruck(d) && !trEconHeld(d.id) && d.health>=55)) {
+        const key="economy/spread/"+ids.join("-");
+        if (trLedger.retry[key]>view.now) return true;
+        const failed=trLedger.failures[key];
+        const recent=failed && view.now-failed.time<120000 ? failed.targets || [] : [];
+        const options = [[4,0],[0,4],[-4,0],[0,-4],[3,3],[3,-3],[-3,3],[-3,-3]]
+            .map(([dx,dy])=>({x:truck.x+dx,y:truck.y+dy}))
+            .filter(p=>p.x>0 && p.y>0 && p.x<view.width-1 && p.y<view.height-1 &&
+                !view.structs.some(s=>trEconDistance(s,p)<2) && !view.droids.some(d=>trEconDistance(d,p)<2) &&
+                trEconRouteOpen(view,truck,p))
+            .sort((a,b)=>trEconDistance(a,view.home)-trEconDistance(b,view.home));
+        const fresh=options.filter(p=>!recent.some(q=>p.x===q.x && p.y===q.y));
+        const point = trSafeWaypoint(view,truck,fresh) || trSafeWaypoint(view,truck,options);
+        if (point) trEconSubmit(view,{key:key,kind:"move",
+            x:point.x,y:point.y,priority:0.72},truck,0,{spread:ids});
+    }
+    return true;
+}
 function trEconomy(view, strategy) {
     trEconReconcile(view);
+    if (view.now<600000) trEconTrail(view);
+    if (!trLedger.oilDiscovery || trLedger.oilDiscovery.count!==view.oil.length) {
+        trLedger.oilDiscovery={count:view.oil.length,time:view.now};
+    }
+    const frontierThreat=Object.values(trLedger.lostOil).some(lost=>view.now-lost<120000) ||
+        (view.alarms || []).some(alarm=>view.now-alarm.time<30000 && trEconDistance(alarm,view.home)>=10);
+    const saturated=frontierThreat && view.now>=180000 && view.now-trLedger.oilDiscovery.time>=45000;
     for (const s of view.structs.filter(s=>s.stattype===FACTORY && s.status===BUILT)) {
         const samples = trLedger.factoryUse[s.id] || (trLedger.factoryUse[s.id]=[]);
         samples.push(!trIdle(s));
@@ -618,9 +779,19 @@ function trEconomy(view, strategy) {
     const trucks=view.droids.filter(trEconTruck).sort((a,b)=>a.id-b.id);
     for (const truck of trucks) {
         if (trEconHeld(truck.id) || (truck.health<55 && view.contacts.some(c=>trEconDistance(c,truck)<10))) continue;
+        if (trEconStacked(view,truck)) continue;
         const jobs=trEconBuildingList(view,strategy,truck,plans);
         if (truck.id===trucks[0].id && trEconCount(view,"A0LightFactory")===0 && trHasStructure("A0LightFactory")) {
             const factory = jobs.find(job=>job.stat==="A0LightFactory");
+            // Only switch after exhausting several different nearby sites.
+            if (TR_ECON_YARD && !trLedger.yardDone && view.now<60000 && truck.health>=55) {
+                const nearby=Object.values(trLedger.yardMisses || {}).filter(p=>
+                    view.now-p.time<20000 && trEconDistance(truck,p)<=5);
+                if (nearby.length>=9 && trEconSurveyYard(view,truck,nearby)) {
+                    trLedger.yardDone=true;
+                    continue;
+                }
+            }
             if (factory && trEconBuild(view,truck,factory)) continue;
             if (trEconSurveyYard(view,truck)) continue;
         }
@@ -634,22 +805,43 @@ function trEconomy(view, strategy) {
         }
         const coreReady=trEconCount(view,"A0CommandCentre")>0 && trEconCount(view,"A0PowerGenerator")>0;
         const expansion=(strategy.needs || {}).expand || 0, pressure=(strategy.needs || {}).defense || 0;
-        const explorerCount=coreReady && trucks.length>=4 && pressure<0.60 ? (expansion>0.55 && trucks.length>=6 ? 3 : 2) : 1;
-        if (trucks.length>=3 && trucks.indexOf(truck)>=trucks.length-explorerCount && trEconCount(view,"A0ResourceExtractor")>=3) {
-            const outerJobs=jobs.filter(j=>j.stat==="A0ResourceExtractor" || j.anchor && j.stat==="GuardTower1");
+        const explorerCount=!saturated && coreReady && trucks.length>=4 && pressure<0.60 ? (expansion>0.55 && trucks.length>=6 ? 3 : 2) : 1;
+        const explorer=trucks.length>=3 && trucks.indexOf(truck)>=trucks.length-explorerCount &&
+            trEconCount(view,"A0ResourceExtractor")>=3;
+        if (explorer) {
+            // During early expansion let a surveyor finish its local search
+            // before crossing the map. If no safe survey is available the
+            // ordinary job list below still includes distant wells.
+            const local = TR_ECON_GROWTH && coreReady && trucks.length>=4 && view.now<480000;
+            const outerJobs=jobs.filter(j=>{
+                if (j.stat==="A0ResourceExtractor") return !local || trEconDistance(truck,j.point)<=24;
+                return j.anchor && j.stat==="GuardTower1";
+            });
             if (outerJobs.some(j=>trEconBuild(view,truck,j)) || trEconScout(view,truck,true)) continue;
         }
         if (jobs.some(job=>trEconBuild(view,truck,job))) continue;
         const unfinished=view.structs.filter(s => s.status!==BUILT && trEconDistance(s,truck)<8
+            && trEconRouteOpen(view,truck,s,true)
             && !trEconOrders().some(o=>o.kind==="help" && o.target===s.id));
         if (unfinished.length) {
             const s=unfinished.sort((a,b)=>trEconDistance(a,truck)-trEconDistance(b,truck))[0];
             if (trEconSubmit(view,{key:"economy/help/"+s.id,kind:"help",target:s.id,x:s.x,y:s.y,priority:0.59},truck,0)) continue;
         }
-        trEconScout(view,truck);
+        if (!saturated || explorer) {
+            trEconScout(view,truck);
+        } else if (trEconDistance(truck,view.home)>14 && trEconRouteOpen(view,truck,view.home)) {
+            const assembly=trSafeWaypoint(view,truck,[view.home]);
+            if (assembly) trEconSubmit(view,{key:"economy/standby/"+truck.id,kind:"move",
+                x:assembly.x,y:assembly.y,priority:0.56},truck,0,{survey:true,standby:true});
+        }
     }
+    const ready=view.droids.filter(trEconArmed).length;
+    // Give critical upgrades a chance before a factory consumes the next
+    // power increment. Keep early production first during a defense alarm.
+    const canInvest=ready>=6 && ((strategy.needs || {}).defense || 0)<0.6;
+    if (canInvest) trEconResearch(view,ready>=12 ? plans : plans.filter(p=>p.priority>=0.9));
     trEconProduce(view,strategy);
-    trEconResearch(view,plans);
+    if (!canInvest || ready<12) trEconResearch(view,plans);
     return {budget:trEconBudget(view),fronts:offers,capabilities:plans.slice(0,5).map(p=>({
         goal:p.goal, power:p.power, criticalPoints:p.criticalPoints, next:p.next[0] && p.next[0].id}))};
 }

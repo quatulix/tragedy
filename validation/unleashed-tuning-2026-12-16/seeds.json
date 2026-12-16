@@ -1,0 +1,398 @@
+{
+  "league-1": [
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 1,
+      "seed": 1676
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 2,
+      "seed": 27247
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 1,
+      "seed": 21334
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 2,
+      "seed": 14779
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 1,
+      "seed": 26724
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 2,
+      "seed": 4053
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 1,
+      "seed": 5844
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 2,
+      "seed": 6443
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 1,
+      "seed": 19835
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 2,
+      "seed": 19835
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 1,
+      "seed": 19835
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 2,
+      "seed": 19835
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 1,
+      "seed": 8858
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 2,
+      "seed": 2955
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 1,
+      "seed": 23540
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 2,
+      "seed": 28118
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 1,
+      "seed": 6997
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 2,
+      "seed": 14272
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 1,
+      "seed": 19835
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 2,
+      "seed": 7149
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 1,
+      "seed": 5257
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 2,
+      "seed": 1669
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 1,
+      "seed": 7093
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 2,
+      "seed": 6159
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 1,
+      "seed": 27557
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 2,
+      "seed": 32643
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 1,
+      "seed": 7944
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 2,
+      "seed": 2875
+    }
+  ],
+  "league-2": [
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 1,
+      "seed": 3164
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 2,
+      "seed": 4629
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 1,
+      "seed": 22191
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 2,
+      "seed": 26182
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 1,
+      "seed": 13284
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 2,
+      "seed": 1467
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 1,
+      "seed": 21423
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 2,
+      "seed": 9823
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 1,
+      "seed": 19534
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 2,
+      "seed": 19534
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 1,
+      "seed": 19534
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 2,
+      "seed": 19534
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 1,
+      "seed": 32544
+    },
+    {
+      "map": "Gamma",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 2,
+      "seed": 18943
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 1,
+      "seed": 31256
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "BoneCrusher!",
+      "leg": 2,
+      "seed": 17082
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 1,
+      "seed": 4563
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Cobra",
+      "leg": 2,
+      "seed": 19569
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 1,
+      "seed": 19534
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "NullBot",
+      "leg": 2,
+      "seed": 3900
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 1,
+      "seed": 28842
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Hover AI",
+      "leg": 2,
+      "seed": 5102
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 1,
+      "seed": 11954
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Turtle AI",
+      "leg": 2,
+      "seed": 9792
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 1,
+      "seed": 25238
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "Nexus",
+      "leg": 2,
+      "seed": 17505
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 1,
+      "seed": 29658
+    },
+    {
+      "map": "Monocot",
+      "subject": "UNLEASHED",
+      "opponent": "SemperFi",
+      "leg": 2,
+      "seed": 10237
+    }
+  ]
+}

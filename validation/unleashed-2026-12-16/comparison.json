@@ -1,0 +1,239 @@
+{
+  "TRAGEDY": {
+    "leagues": 22,
+    "elo": [
+      1389.6969690696098,
+      1386.8893314653894,
+      1367.6082986756865,
+      1467.418102765213,
+      1431.0233478902662,
+      1451.2403077079364,
+      1373.77424282973,
+      1487.2315644137716,
+      1471.05900702761,
+      1413.4881366515845,
+      1433.661302281365,
+      1434.272252603209,
+      1508.6824667065093,
+      1354.9527828091882,
+      1492.4646944916144,
+      1434.4277086799052,
+      1512.4871257040966,
+      1451.3775753751522,
+      1469.6352919320318,
+      1392.6918343009727,
+      1455.2253578322252,
+      1454.380381549929
+    ],
+    "mean_elo": 1437.8949128528634,
+    "total": {
+      "n": 616,
+      "wins": 231,
+      "draws": 73,
+      "losses": 312,
+      "points": 267.5,
+      "rate": 0.4342532467532468
+    },
+    "by_map": {
+      "Gamma": {
+        "n": 308,
+        "wins": 128,
+        "draws": 30,
+        "losses": 150,
+        "points": 143.0,
+        "rate": 0.4642857142857143
+      },
+      "Monocot": {
+        "n": 308,
+        "wins": 103,
+        "draws": 43,
+        "losses": 162,
+        "points": 124.5,
+        "rate": 0.4042207792207792
+      }
+    },
+    "by_opponent": {
+      "BoneCrusher!": {
+        "n": 88,
+        "wins": 6,
+        "draws": 2,
+        "losses": 80,
+        "points": 7.0,
+        "rate": 0.07954545454545454
+      },
+      "Cobra": {
+        "n": 88,
+        "wins": 0,
+        "draws": 0,
+        "losses": 88,
+        "points": 0,
+        "rate": 0
+      },
+      "Hover AI": {
+        "n": 88,
+        "wins": 83,
+        "draws": 4,
+        "losses": 1,
+        "points": 85.0,
+        "rate": 0.9659090909090909
+      },
+      "Nexus": {
+        "n": 88,
+        "wins": 42,
+        "draws": 43,
+        "losses": 3,
+        "points": 63.5,
+        "rate": 0.7215909090909091
+      },
+      "NullBot": {
+        "n": 88,
+        "wins": 20,
+        "draws": 12,
+        "losses": 56,
+        "points": 26.0,
+        "rate": 0.29545454545454547
+      },
+      "SemperFi": {
+        "n": 88,
+        "wins": 1,
+        "draws": 3,
+        "losses": 84,
+        "points": 2.5,
+        "rate": 0.028409090909090908
+      },
+      "Turtle AI": {
+        "n": 88,
+        "wins": 79,
+        "draws": 9,
+        "losses": 0,
+        "points": 83.5,
+        "rate": 0.9488636363636364
+      }
+    },
+    "early_direct": {
+      "n": 16,
+      "orders": 285.625,
+      "actor_orders": 5791,
+      "quick_followups": 284,
+      "oil": 10.625,
+      "built": 19.125,
+      "lost": 2.625,
+      "units": 18.5625,
+      "scout": 101.375,
+      "produced_orders": 20.9375
+    }
+  },
+  "UNLEASHED": {
+    "leagues": 2,
+    "elo": [
+      1291.524804959071,
+      1261.7467036756907
+    ],
+    "mean_elo": 1276.6357543173808,
+    "total": {
+      "n": 56,
+      "wins": 10,
+      "draws": 12,
+      "losses": 34,
+      "points": 16.0,
+      "rate": 0.2857142857142857
+    },
+    "by_map": {
+      "Gamma": {
+        "n": 28,
+        "wins": 3,
+        "draws": 7,
+        "losses": 18,
+        "points": 6.5,
+        "rate": 0.23214285714285715
+      },
+      "Monocot": {
+        "n": 28,
+        "wins": 7,
+        "draws": 5,
+        "losses": 16,
+        "points": 9.5,
+        "rate": 0.3392857142857143
+      }
+    },
+    "by_opponent": {
+      "BoneCrusher!": {
+        "n": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "points": 0,
+        "rate": 0
+      },
+      "Cobra": {
+        "n": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "points": 0,
+        "rate": 0
+      },
+      "Hover AI": {
+        "n": 8,
+        "wins": 6,
+        "draws": 0,
+        "losses": 2,
+        "points": 6,
+        "rate": 0.75
+      },
+      "Nexus": {
+        "n": 8,
+        "wins": 4,
+        "draws": 3,
+        "losses": 1,
+        "points": 5.5,
+        "rate": 0.6875
+      },
+      "NullBot": {
+        "n": 8,
+        "wins": 0,
+        "draws": 1,
+        "losses": 7,
+        "points": 0.5,
+        "rate": 0.0625
+      },
+      "SemperFi": {
+        "n": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "points": 0,
+        "rate": 0
+      },
+      "Turtle AI": {
+        "n": 8,
+        "wins": 0,
+        "draws": 8,
+        "losses": 0,
+        "points": 4.0,
+        "rate": 0.5
+      }
+    },
+    "early_direct": {
+      "n": 16,
+      "orders": 456.125,
+      "actor_orders": 15849,
+      "quick_followups": 4128,
+      "oil": 9.75,
+      "built": 22.375,
+      "lost": 5.3125,
+      "units": 19.0625,
+      "scout": 236.3125,
+      "produced_orders": 23.9375
+    }
+  },
+  "direct": {
+    "games": 16,
+    "wins": 2,
+    "draws": 5,
+    "losses": 9,
+    "points": 4.5,
+    "score_rate": 0.28125
+  },
+  "difference_elo": -161.25915853548258
+}

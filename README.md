@@ -8,6 +8,16 @@ Download [TRAGEDY.wz](dist/TRAGEDY.wz). In Warzone 2100 **4.7.0**, choose **Opti
 
 To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), run `python tools/package_ai.py`. The optional [fixed-strategy baseline](dist/TRAGEDY-Fixed.wz) follows the same visibility rules and input limits as TRAGEDY but keeps its strategic priorities fixed. Build it with `python tools/package_ai.py --baseline`.
 
+### TRAGEDY: UNLEASHED
+
+Copy [TRAGEDY-Unleashed.wz](dist/TRAGEDY-Unleashed.wz) into the same autoload directory. Both packages can stay installed. Select the map first, then choose **TRAGEDY: UNLEASHED** for the opponent slot. Changing the map can reset the selection. Medium keeps the standard income rate.
+
+UNLEASHED uses the same growth planner and issues multiple orders in a simulation tick without virtual clicks. It coordinates travel toward shared objectives, assigns nearby targets individually, and sends a spare builder to look for more oil. It uses Warzone's visibility filter across the map, including partial or fading contacts that standard TRAGEDY would need more time and evidence to identify. It has no global reveal or extra resources.
+
+The optimized version scored **9 wins, 7 draws and 0 losses** against the standard build. Seven draws came on Gamma. It won all eight games on Monocot. The [head-to-head and league comparison](validation/unleashed-tuning-2026-12-16/README.md) is separate from the human-limited Elo history.
+
+Build the standalone package with `python tools/package_ai.py --unleashed`. The [control and observation overrides](variants/unleashed.js) load only in its own script context.
+
 ## Version 1 design
 
 The [design document](design/README.md) describes how TRAGEDY identifies opponents, chooses counterstrategies, manages its economy, and commands its units within the visibility and input limits. The [implementation plan and acceptance tests](design/implementation-and-acceptance-tests.md) cover everything from loading the bot to evaluating it in duels, free-for-all matches, and team games.

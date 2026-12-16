@@ -4,6 +4,39 @@ from collections import Counter, deque
 import json
 
 
+def audit_direct(path, slot):
+    """Count accepted direct orders, independently of the human gesture audit."""
+    last = -1
+    actors = set()
+    commands = rejected = peak_tick = batch = 0
+    with path.open(encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            if line.startswith(("TRORDERERROR ", "TRGEST ")):
+                raise ValueError(f"{path.name}: unexpected dispatcher event: {line.strip()}")
+            if not line.startswith("TRDIRECT "):
+                continue
+            row = json.loads(line[9:])
+            if row["player"] != slot or row["t"] < last or type(row["result"]) is not bool:
+                raise ValueError(f"{path.name}: invalid direct order")
+            if row["t"] != last:
+                actors.clear()
+                batch = 0
+                last = row["t"]
+            if not row["result"]:
+                rejected += 1
+                continue
+            ids = row["actors"]
+            if not ids or len(set(ids)) != len(ids) or actors.intersection(ids):
+                raise ValueError(f"{path.name}: conflicting orders at {last}")
+            actors.update(ids)
+            commands += 1
+            batch += 1
+            peak_tick = max(peak_tick, batch)
+    if not commands:
+        raise ValueError(f"{path.name}: missing direct orders")
+    return {"commands": commands, "rejected": rejected, "peak_tick": peak_tick}
+
+
 def audit_inputs(path):
     history = deque()
     last = -60000
