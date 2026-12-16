@@ -1,0 +1,223 @@
+{
+  "sha256": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+  "leagues": 22,
+  "mean": 1437.8949128528634,
+  "sd": 45.503918794160114,
+  "min": 1354.9527828091882,
+  "max": 1512.4871257040966,
+  "total": {
+    "n": 616,
+    "points": 267.5,
+    "wins": 231,
+    "draws": 73,
+    "losses": 312
+  },
+  "top": {
+    "n": 352,
+    "points": 35.5,
+    "wins": 27,
+    "draws": 17,
+    "losses": 308
+  },
+  "by_opponent": {
+    "BoneCrusher!": {
+      "n": 88,
+      "points": 7.0,
+      "wins": 6,
+      "draws": 2,
+      "losses": 80
+    },
+    "Cobra": {
+      "n": 88,
+      "points": 0,
+      "wins": 0,
+      "draws": 0,
+      "losses": 88
+    },
+    "NullBot": {
+      "n": 88,
+      "points": 26.0,
+      "wins": 20,
+      "draws": 12,
+      "losses": 56
+    },
+    "Hover AI": {
+      "n": 88,
+      "points": 85.0,
+      "wins": 83,
+      "draws": 4,
+      "losses": 1
+    },
+    "Turtle AI": {
+      "n": 88,
+      "points": 83.5,
+      "wins": 79,
+      "draws": 9,
+      "losses": 0
+    },
+    "Nexus": {
+      "n": 88,
+      "points": 63.5,
+      "wins": 42,
+      "draws": 43,
+      "losses": 3
+    },
+    "SemperFi": {
+      "n": 88,
+      "points": 2.5,
+      "wins": 1,
+      "draws": 3,
+      "losses": 84
+    }
+  },
+  "by_map": {
+    "Gamma": {
+      "n": 308,
+      "points": 143.0,
+      "wins": 128,
+      "draws": 30,
+      "losses": 150
+    },
+    "Monocot": {
+      "n": 308,
+      "points": 124.5,
+      "wins": 103,
+      "draws": 43,
+      "losses": 162
+    }
+  },
+  "runs": [
+    {
+      "benchmark": 117,
+      "source": "cycles-2026-12-13/elo-outward.json",
+      "elo": 1389.6969690696098,
+      "points": 11.0
+    },
+    {
+      "benchmark": 119,
+      "source": "cycles-2026-12-13/elo-outward-repeat.json",
+      "elo": 1386.8893314653894,
+      "points": 11.0
+    },
+    {
+      "benchmark": 120,
+      "source": "cycles-2026-12-13/elo-verify-outward-1.json",
+      "elo": 1367.6082986756865,
+      "points": 10.5
+    },
+    {
+      "benchmark": 123,
+      "source": "cycles-2026-12-13/elo-verify-outward-2.json",
+      "elo": 1467.418102765213,
+      "points": 13.0
+    },
+    {
+      "benchmark": 124,
+      "source": "cycles-2026-12-13/elo-verify-outward-3.json",
+      "elo": 1431.0233478902662,
+      "points": 12.0
+    },
+    {
+      "benchmark": 126,
+      "source": "cycles-2026-12-13/elo-release.json",
+      "elo": 1451.2403077079364,
+      "points": 12.5
+    },
+    {
+      "benchmark": 133,
+      "source": "morning-2026-12-13/elo-control.json",
+      "elo": 1373.77424282973,
+      "points": 10.5
+    },
+    {
+      "benchmark": 137,
+      "source": "morning-2026-12-13/elo-control-confirm.json",
+      "elo": 1487.2315644137716,
+      "points": 13.5
+    },
+    {
+      "benchmark": 139,
+      "source": "morning-2026-12-13/elo-control-closing.json",
+      "elo": 1471.05900702761,
+      "points": 13.0
+    },
+    {
+      "benchmark": 140,
+      "source": "noon-2026-12-13/elo-control.json",
+      "elo": 1413.4881366515845,
+      "points": 11.5
+    },
+    {
+      "benchmark": 146,
+      "source": "noon-2026-12-13/elo-control2.json",
+      "elo": 1433.661302281365,
+      "points": 12.0
+    },
+    {
+      "benchmark": 153,
+      "source": "noon-2026-12-13/elo-control3.json",
+      "elo": 1434.272252603209,
+      "points": 12.0
+    },
+    {
+      "benchmark": 161,
+      "source": "noon-2026-12-13/elo-control4.json",
+      "elo": 1508.6824667065093,
+      "points": 14.0
+    },
+    {
+      "benchmark": 164,
+      "source": "noon-2026-12-13/elo-control5.json",
+      "elo": 1354.9527828091882,
+      "points": 10.0
+    },
+    {
+      "benchmark": 165,
+      "source": "noon-2026-12-13/elo-control6.json",
+      "elo": 1492.4646944916144,
+      "points": 13.5
+    },
+    {
+      "benchmark": 175,
+      "source": "noon-2026-12-13/elo-control7.json",
+      "elo": 1434.4277086799052,
+      "points": 12.0
+    },
+    {
+      "benchmark": 178,
+      "source": "noon-2026-12-13/elo-control8.json",
+      "elo": 1512.4871257040966,
+      "points": 14.0
+    },
+    {
+      "benchmark": 179,
+      "source": "noon-2026-12-13/elo-control9.json",
+      "elo": 1451.3775753751522,
+      "points": 12.5
+    },
+    {
+      "benchmark": 186,
+      "source": "noon-2026-12-13/elo-closing.json",
+      "elo": 1469.6352919320318,
+      "points": 13.0
+    },
+    {
+      "benchmark": 187,
+      "source": "afternoon-2026-12-13/elo-control.json",
+      "elo": 1392.6918343009727,
+      "points": 11.0
+    },
+    {
+      "benchmark": 223,
+      "source": "afternoon-2026-12-13/elo-control2.json",
+      "elo": 1455.2253578322252,
+      "points": 12.5
+    },
+    {
+      "benchmark": 244,
+      "source": "afternoon-2026-12-13/elo-closing.json",
+      "elo": 1454.380381549929,
+      "points": 12.5
+    }
+  ]
+}

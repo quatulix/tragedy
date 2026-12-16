@@ -8,9 +8,14 @@ var trTacticalMemory = { pending:{}, orders:{}, squads:{}, hurt:{}, parked:{}, p
 // A launch appointment belongs to its own droids. Looking away revokes a
 // target ticket, but must not authorize the same advance as an untimed scout.
 function trTacticsCanIssue(intent, now) {
-    if (!intent || !intent.key || !intent.key.startsWith("tac/") ||
-        (intent.kind!=="attack" && intent.kind!=="scout")) return true;
-    const locks=trTacticalMemory.launchAfter || {};
+    if (!intent || !intent.key || !intent.key.startsWith("tac/")) return true;
+    const m=trTacticalMemory;
+    if (intent.policyEpoch!=null && intent.policyEpoch!==m.policyEpoch) return false;
+    // Pending squad orders can outlive a member's withdrawal decision.
+    if (intent.key.startsWith("tac/group") && intent.actors.some(id=>
+        (m.hurt[id] && m.hurt[id].ground) || m.parked[id]!=null)) return false;
+    if (intent.kind!=="attack" && intent.kind!=="scout" && !intent.advance) return true;
+    const locks=m.launchAfter || {};
     return !intent.actors.some(id=>locks[id]>now);
 }
 
@@ -30,7 +35,13 @@ function trTacticsOrder(intent, ok) {
     delete m.pending[key];
     if (!request) return;
     if (!ok) {
-        m.orders[key]={time:m.now,signature:request.signature,cooldown:1500,actors:request.actors};
+        // Repeated failed location commands can strand an entire squad while
+        // the motor keeps retrying a long selection. An expired target ticket
+        // on its own says nothing about the feasibility of the selection.
+        const old=m.orders[key];
+        const attempts=old && m.now-old.time<20000 ? old.attempts || 0 : 0;
+        m.orders[key]={time:m.now,signature:request.signature,cooldown:1500,actors:request.actors,
+            attempts:intent.kind==="scout" || intent.kind==="move" ? attempts+1 : 0};
         return;
     }
     const actual=[intent.kind,intent.actors.join(","),intent.target!=null?"id="+intent.target:intent.x+","+intent.y].join("|");
@@ -38,7 +49,7 @@ function trTacticsOrder(intent, ok) {
     if (intent.kind==="look") m.cameraTime=m.now;
 }
 
-function trTacticalIntent(view, key, kind, actors, point, target, priority, cooldown) {
+function trTacticalIntent(view, key, kind, actors, point, target, priority, cooldown, advance) {
     if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return false;
     const m=trTacticalMemory, name="tac/"+key;
     const x=Math.max(0,Math.min(view.width-1,Math.round(point.x))), y=Math.max(0,Math.min(view.height-1,Math.round(point.y)));
@@ -55,7 +66,9 @@ function trTacticalIntent(view, key, kind, actors, point, target, priority, cool
         if (view.now-o.progress<12000) return false;
     }
     const intent={key:name,kind:kind,actors:ids,x:x,y:y,priority:priority,expires:expires};
+    if (m.policyEpoch!=null && (advance || kind==="scout")) intent.policyEpoch=m.policyEpoch;
     if (target!=null) intent.target=target;
+    if (advance) intent.advance=true;
     if (!trTacticsCanIssue(intent,view.now) || trSubmit(intent)===false) return false;
     m.pending[name]={signature:signature,cooldown:cooldown,actors:ids,expires:expires};
     return true;
@@ -102,6 +115,28 @@ function trStartHypotheses(view) {
     return points;
 }
 
+function trOilLaneGoals(view) {
+    if (view.now<120000 || view.now>600000) return [];
+    // Leave the opening fighters available for defense until the army can
+    // send a scout group and still keep a ground force behind it.
+    const defenders=view.droids.filter(d=>d.health>=70 && !d.isVTOL && d.canHitGround!==false && trFightRole(trOwnRole(d)));
+    if (defenders.length<5) return [];
+    const owned=view.structs.filter(s=>trBorn(s) && trStructureRole(s)==="derrick");
+    const frontier=owned.filter(s=>trDistance(s,view.home)>=13).sort((a,b)=>trDistance(b,view.home)-trDistance(a,view.home));
+    const goals=[];
+    for (const rig of frontier) {
+        if (goals.length>=3) break;
+        const depth=trDistance(rig,view.home);
+        const outward={x:Math.round(rig.x+10*(rig.x-view.home.x)/depth),y:Math.round(rig.y+10*(rig.y-view.home.y)/depth)};
+        if (outward.x<3 || outward.y<3 || outward.x>=view.width-3 || outward.y>=view.height-3 ||
+            owned.some(s=>trDistance(s,outward)<6) || goals.some(p=>trDistance(p,outward)<10)) continue;
+        const knownOil=(view.oil || []).filter(p=>trDistance(p,outward)<=9 && !owned.some(s=>trTileKey(s)===trTileKey(p)));
+        const goal=trNearest(knownOil,outward) || outward;
+        goals.push(goal);
+    }
+    return goals;
+}
+
 function trProbeGoal(view,key,group) {
     const m=trTacticalMemory, c=trCenter(group);
     if (!m.failedProbes) m.failedProbes={};
@@ -122,7 +157,10 @@ function trProbeGoal(view,key,group) {
     }
     const active=Object.values(m.probes);
     if (active.length>=2 || (active.length && group.length<3)) return null;
-    const points=trStartHypotheses(view);
+    // Explore the next oil lane outward from our own known frontier before
+    // committing the opening squads to much longer geometric guesses.
+    const lanes=trOilLaneGoals(view);
+    const points=lanes.concat(trStartHypotheses(view));
     let best=null,score=Infinity;
     for (let i=0;i<points.length;i++) {
         const p=points[i], visited=m.probeVisits[trTileKey(p)];
@@ -137,6 +175,7 @@ function trProbeGoal(view,key,group) {
     if (!best) return null;
     const probe={x:best.x,y:best.y,start:view.now,progress:view.now,best:trDistance(c,best)};
     m.probes[key]=probe;
+    if (lanes.includes(best)) dump("TROILLANE " + JSON.stringify({t:view.now,key:key,x:probe.x,y:probe.y,actors:group.length}));
     return probe;
 }
 
@@ -180,6 +219,14 @@ function trScoutGoal(view, key, group) {
     if (!best) return null;
     m.patrol[key]={x:best.x,y:best.y,best:trDistance(center,best),progress:view.now,start:view.now};
     return m.patrol[key];
+}
+
+// An anonymous radar cell can change the kind of travel order. It cannot
+// identify a target. Damage events refer only to our own group members.
+function trMarchAlert(view, group) {
+    if (typeof TR_STYLE==="undefined" || TR_FIXED || TR_STYLE!=="growth") return false;
+    return (view.alarms || []).some(a=>view.now-a.time<6000 && group.some(d=>a.id===d.id)) ||
+        (view.blips || []).some(p=>group.some(d=>trDistance(d,p)<=10));
 }
 
 function trDangerNear(view, point, radius) {
@@ -464,7 +511,7 @@ function trFireWindow(unit, target) {
     return impact;
 }
 
-function trForceRatio(view, group, target) {
+function trForceRatio(view, group, target, support) {
     const center=trCenter(group);
     let opposition=0;
     const rates={combat:14,cyborg:10,heavy:25,hover:15,vtol:22,indirect:18,defense:19,aa:17};
@@ -477,13 +524,18 @@ function trForceRatio(view, group, target) {
         const eta=Math.max(0,distance-reach)/(trFlying(c)?4:1.6);
         opposition+=rates[c.role]*Math.max(0,6-eta);
     }
-    return group.reduce((sum,u)=>sum+trFireWindow(u,target),0)/Math.max(1,opposition);
+    const friendly=group.concat(support || []);
+    return friendly.reduce((sum,u)=>sum+trFireWindow(u,target),0)/Math.max(1,opposition);
 }
 
 function trLocalStep(view,key,group,goal) {
     if (group.every(u=>trOwnRole(u)==="vtol")) return goal;
     const m=trTacticalMemory, hover=group.every(trIsHover), start=trCenter(group);
-    if (trLineDistance(start,goal,false,hover)!==Infinity) return goal;
+    // A one-tile detour from a squad centroid need not be reachable by its
+    // individual members. Leave longer journeys to native movement, which
+    // follows the paid location command without returning a path to the AI.
+    const distance=trDistance(start,goal);
+    if ((distance>12 && goal===m.advance) || trLineDistance(start,goal,false,hover)!==Infinity) return goal;
     const saved=m.routes[key];
     if (saved && saved.goal===trTileKey(goal) && view.now<saved.expires && trDistance(start,saved.step)>2) return saved.step;
     // Bounded local A*: unknown terrain is an exploration cost, confirmed barriers are impassable.
@@ -510,7 +562,7 @@ function trLocalStep(view,key,group,goal) {
             open.push({p:p,cost:cost,rank:cost+trDistance(p,goal),first:n.first || p});
         }
     }
-    if (!best) return null;
+    if (!best || (distance>5 && trDistance(start,best)<=2)) return goal;
     m.routes[key]={goal:trTileKey(goal),step:best,expires:view.now+4000};
     return best;
 }
@@ -518,6 +570,23 @@ var trTacticalPathBudget=0;
 
 function trWithdraw(view, d, repairs) {
     const m=trTacticalMemory, h=Number.isFinite(d.health)?d.health:100, role=trOwnRole(d);
+    // Cancel trips already in motion when another builder is lost nearby.
+    // Use a paid order towards a reachable friendly refuge outside that area.
+    if (role==="truck" && view.risks && view.truckLosses.some(p=>
+            view.now-p.time<12000 && trDistance(p,d)<=9)) {
+        const refuges=[view.home].concat(view.structs.filter(s=>trBorn(s) &&
+            ["factory","repair","lab","hq"].includes(trStructureRole(s))));
+        const safe=trSafeWaypoint(view,d,refuges.filter(p=>trDistance(d,p)>3 &&
+            trRouteRisk(view,d,p)<0.5 && trRouteRisk(view,p,p)<0.5));
+        if (safe) {
+            if (!m.hurt[d.id]) m.hurt[d.id]={since:view.now};
+            m.hurt[d.id].ground=true;
+            delete m.hurt[d.id].stable;
+            if (trTacticalIntent(view,"unit/"+d.id,"move",[d],safe,null,1,10000))
+                dump("TRRISK "+JSON.stringify({t:view.now,event:"escape",id:d.id}));
+            return true;
+        }
+    }
     const recent=trOpponentMemory.hits.filter(hit=>hit.own===d.id && view.now-hit.time<=3500);
     const quickLoss=recent.reduce((a,v)=>a+v.loss,0);
     const threat=trDangerNear(view,d,11), retreat=m.hurt[d.id];
@@ -538,9 +607,12 @@ function trWithdraw(view, d, repairs) {
         delete m.hurt[d.id]; return false;
     }
     if (role==="vtol") return false; // VTOL service is handled with the pad reservation.
+    recovering.ground=true;
     const shop=trSafeWaypoint(view,d,repairs);
     const safe=trSafeWaypoint(view,d,[view.home].concat(repairs));
     if (shop && (!safe || trDistance(shop,safe)<2 || (trDangerNear(view,shop,9)===0 && trDistance(d,shop)<20))) {
+        // A vehicle already returning for service needs no second click.
+        if (m.activeStyle==="finish" && typeof DORDER_RTR!=="undefined" && d.order===DORDER_RTR) return true;
         trTacticalIntent(view,"unit/"+d.id,"repair",[d],shop,null,0.98,18000);
     } else if (safe && trDistance(d,safe)>3) {
         trTacticalIntent(view,"unit/"+d.id,"move",[d],safe,null,threatenedTruck?1:0.97,10000);
@@ -568,19 +640,52 @@ function trServiceAircraft(view, d, pads, reservations) {
     return true;
 }
 
+function trSplitStalledGroup(members) {
+    // Preserve a paid subgroup whenever possible. Its next order still goes
+    // through the normal selection, camera and dispatch checks.
+    const ids=new Set(members.map(u=>u.id));
+    const bindings=typeof trMotor==="undefined" ? [] : trMotor.groups;
+    let core=[];
+    for (const group of bindings) {
+        if (group.length>core.length && group.every(id=>ids.has(id))) core=group;
+    }
+    if (core.length===members.length) return [];
+    if (core.length>=2) return members.filter(u=>!core.includes(u.id));
+    // Otherwise take the nearest half around the squad's first member.
+    const origin=members[0];
+    const sorted=members.slice().sort((a,b)=>trDistance(a,origin)-trDistance(b,origin));
+    return sorted.slice(Math.ceil(sorted.length/2));
+}
+
 function trFormGroups(view, army) {
-    const squads=trTacticalMemory.squads, result={};
+    const m=trTacticalMemory, squads=m.squads, result={};
+    const finishing=m.activeStyle==="finish";
+    if (!m.splitUntil) m.splitUntil={};
     for (const key of Object.keys(squads)) {
-        const ids=squads[key], members=army.filter(u=>ids.includes(u.id));
-        if (members.length) {result[key]=members; squads[key]=members.map(u=>u.id);}
-        else delete squads[key];
+        const ids=squads[key], members=army.filter(u=>ids.includes(u.id)), old=m.orders["tac/"+key];
+        if (!members.length) {delete squads[key];delete m.splitUntil[key];continue;}
+        if (old && old.attempts>=2 && view.now-old.time<20000 && members.length>=4 && !(m.splitUntil[key]>view.now)) {
+            const wing=trSplitStalledGroup(members);
+            old.attempts=0;
+            if (wing.length) {
+                const next="group"+(++m.nextGroup);
+                result[next]=wing;
+                squads[next]=wing.map(u=>u.id);
+                m.splitUntil[key]=m.splitUntil[next]=view.now+30000;
+                result[key]=members.filter(u=>!wing.includes(u));
+            }
+        }
+        if (!result[key]) result[key]=members;
+        squads[key]=result[key].map(u=>u.id);
     }
     for (const u of army) {
         if (Object.values(result).some(g=>g.some(m=>m.id===u.id))) continue;
         let best=null, bestDist=Infinity;
         for (const key of Object.keys(result)) {
             const g=result[key];
-            if (g.length>=8 || trFlying({role:trOwnRole(g[0])})!==trFlying({role:trOwnRole(u)}) || trIsHover(g[0])!==trIsHover(u)) continue;
+            if (m.splitUntil[key]>view.now || g.length>=8 || trFlying({role:trOwnRole(g[0])})!==trFlying({role:trOwnRole(u)}) || trIsHover(g[0])!==trIsHover(u)) continue;
+            // Avoid repeatedly rebinding established squads to distant arrivals.
+            if (finishing && (g.length>=5 || trDistance(u,trCenter(g))>9)) continue;
             const distance=trApproachDistance(u,trCenter(g),trOwnRole(u)==="vtol",trIsHover(u));
             if (distance<bestDist && distance<25) {best=key;bestDist=distance;}
         }
@@ -657,8 +762,177 @@ function trTrimSquadState(groups) {
             if (!groups[k]) delete table[k];
 }
 
+// In a well supplied late game, follow one destination while the main body
+// makes progress. Only optical contacts can become object orders. Radar,
+// remembered infrastructure and geometric guesses supply locations only.
+function trFinishAdvance(view,groups,held) {
+    const m=trTacticalMemory, now=view.now;
+    const units=Object.keys(groups).filter(k=>!held.has(k)).flatMap(k=>groups[k])
+        .filter(d=>trOwnRole(d)==="combat" && d.health>=55 && d.canHitGround!==false);
+    if (units.length<5) return null;
+    if (!m.inspected) m.inspected={};
+    for (const k of Object.keys(m.inspected)) if (m.inspected[k]<=now) delete m.inspected[k];
+    const old=m.advance;
+    if (old) {
+        // A lone scout passing through must not retire the destination.
+        const distances=units.map(d=>trDistance(d,old)).sort((a,b)=>a-b);
+        const distance=distances[Math.min(5,Math.floor(units.length/3))];
+        if (distance<old.best-1) {old.best=distance;old.progress=now;}
+        if (distance<=7 && !old.reached) old.reached=now;
+        if (old.reached ? now-old.reached<16000 : now-old.progress<28000 && now-old.start<125000) return old;
+        m.inspected[trTileKey(old)]=now+(old.reached?90000:45000);
+        dump("TRFINISH "+JSON.stringify({t:now,event:old.reached?"reached":"stalled",x:old.x,y:old.y}));
+        delete m.advance;
+        m.policyEpoch++;
+    }
+    const center=trCenter(units), radar=view.blips || [];
+    let best=null, score=-Infinity;
+    function consider(p,kind,value) {
+        if (m.inspected[trTileKey(p)] || trDistance(p,view.home)<14 || trDistance(center,p)<4) return;
+        const terrain=trTerrainClass(p.x,p.y);
+        if (terrain==="cliff" || terrain==="water") return;
+        const merit=value-trDistance(center,p)*0.45;
+        if (merit>score) {score=merit;best={x:p.x,y:p.y,source:kind};}
+    }
+    for (const p of Object.values(m.observedSites)) {
+        if (["factory","cyborgfactory","vtolfactory","hq"].includes(p.role))
+            consider(p,"observed",160-(now-p.last)/3000);
+    }
+    for (const p of radar) {
+        let neighbors=0;
+        for (const q of radar) if (trDistance(p,q)<=12 && ++neighbors===6) break;
+        consider(p,"radar",45+neighbors*10);
+    }
+    for (const p of trStartHypotheses(view)) consider(p,"hypothesis",64);
+    if (!best) for (const p of trScoutPoints(view)) consider(p,"survey",0);
+    if (!best) return null;
+    m.advance=Object.assign(best,{start:now,progress:now,best:trDistance(center,best)+1});
+    dump("TRFINISH "+JSON.stringify({t:now,event:"objective",x:best.x,y:best.y,source:best.source}));
+    return m.advance;
+}
+
+// A ground force can share an approach even while the camera is elsewhere.
+// Use anonymous map cells and our own exploration history only.
+function trGroundAdvance(view,groups) {
+    const m=trTacticalMemory;
+    const units=Object.values(groups).flat().filter(d=>trOwnRole(d)==="combat" && d.canHitGround!==false && d.health>=55);
+    if (units.length<6 || view.now<165000) {delete m.advance;return null;}
+    if (!m.passed) m.passed={};
+    const old=m.advance;
+    if (old) {
+        const near=units.filter(u=>trDistance(u,old)<=8).length;
+        if (near>=3 && !old.reached) old.reached=view.now;
+        if (view.now<old.until && (!old.reached || view.now-old.reached<8000)) return old;
+        m.passed[trTileKey(old)]=view.now;
+        delete m.advance;
+    }
+    const center=trCenter(units);
+    for (const key of Object.keys(m.passed)) if (view.now-m.passed[key]>=90000) delete m.passed[key];
+    const points=(view.blips || []).filter(p=>trDistance(p,view.home)>14);
+    const goals=points.concat(trStartHypotheses(view));
+    let best=null, cheapest=Infinity;
+    for (const p of goals) {
+        if (m.passed[trTileKey(p)]>view.now-90000 || trDistance(center,p)<6) continue;
+        const terrain=trTerrainClass(p.x,p.y);
+        if (terrain==="cliff" || terrain==="water") continue;
+        // The size of an anonymous cluster influences only the destination.
+        let nearby=0;
+        for (const q of points) if (trDistance(q,p)<=12 && ++nearby===4) break;
+        const score=trDistance(center,p)*0.84+trDistance(view.home,p)*0.1-7*nearby;
+        if (score<cheapest) {best=p;cheapest=score;}
+    }
+    if (!best) return null;
+    m.advance={x:best.x,y:best.y,until:view.now+42000};
+    return m.advance;
+}
+
+// Reserve at most one available ground squad. These are location requests,
+// never target tickets. An economic job proceeds independently of our arrival.
+function trRegionalStyle(strategy) {
+    if (typeof TR_STYLE==="undefined" || TR_FIXED) return "explorer";
+    const style=(strategy && strategy.style) || TR_STYLE;
+    return style==="controller" || style==="disruptor" ? style : "explorer";
+}
+
+function trRegionClaim(view,groups,held,claims,strategy) {
+    const style=trRegionalStyle(strategy);
+    if (style==="explorer" || view.now<120000) return;
+    const m=trTacticalMemory, now=view.now, disrupt=style==="disruptor";
+    const reserved=new Set((view.offers || []).filter(o=>o.onTime && o.immediate &&
+        o.deadline>=now && o.deadline<=now+20000).map(o=>o.immediate.actor));
+    const available=Object.keys(groups).filter(k=>!held.has(k) && groups[k].length>=2 &&
+        groups[k].every(u=>trOwnRole(u)==="combat" && u.health>=60 && u.canHitGround!==false &&
+            !reserved.has(u.id) && !(m.launchAfter[u.id]>now)));
+    if (strategy && strategy.consolidate) {
+        // Existing local responses take precedence. Keep one spare squad close
+        // to the production area until the danger has subsided.
+        const distance=k=>trDistance(trCenter(groups[k]),view.home);
+        const key=available.sort((a,b)=>distance(a)-distance(b))[0];
+        if (key) {held.add(key);claims[key]=view.home;}
+        return;
+    }
+    if (!m.regionVisits) m.regionVisits={};
+    const old=m.region;
+    if (old) {
+        if (available.includes(old.key)) {
+            const group=groups[old.key], nearest=trNearest(group,old), d=trDistance(nearest,old);
+            if (d<old.best-1) {old.progress=now;old.best=d;}
+            if (d<=5 && !old.arrived) old.arrived=now;
+            if (now<old.until && (old.arrived ? now-old.arrived<8000 : now-old.progress<14000) &&
+                    trFlankStep(view,group,old)) {
+                claims[old.key]=old;held.add(old.key);return;
+            }
+        }
+        m.regionVisits[trTileKey(old)]=now+45000;
+        delete m.region;
+    }
+    if (!available.length || m.regionNext>now) return;
+    m.regionNext=now+3000;
+    for (const k of Object.keys(m.regionVisits)) if (m.regionVisits[k]<=now) delete m.regionVisits[k];
+    const goals=[];
+    for (const r of trRegions(view)) {
+        const p=disrupt ? r.contested : r.free || r.owned;
+        if (!p || trDistance(view.home,p)<13) continue;
+        const value=disrupt ? 110 : (r.free?45:28)+Math.min(16,trDistance(view.home,p)*0.45);
+        goals.push({p:p,value:value+Math.min(3,r.oil)*4-(r.danger>0?14:0)});
+    }
+    // Sample the approaches to possible starts until an actual economic
+    // objective is known. A hypothesis grants no information about ownership.
+    if (disrupt) for (const h of trStartHypotheses(view)) {
+        const p={x:Math.round(view.home.x*0.3+h.x*0.7),y:Math.round(view.home.y*0.3+h.y*0.7)};
+        goals.push({p:p,value:65});
+    }
+    let best=null, score=0;
+    for (const key of available) {
+        const group=groups[key], center=trCenter(group);
+        for (const {p,value} of goals) {
+            if (m.regionVisits[trTileKey(p)]>now || trDistance(center,p)<5) continue;
+            const travel=trApproachDistance(center,p,false,group.every(trIsHover))/1.6;
+            if (travel>60 || value-travel<=score || !trFlankStep(view,group,p)) continue;
+            score=value-travel;
+            best={x:p.x,y:p.y,key:key,best:trDistance(trNearest(group,p),p),progress:now,
+                until:now+Math.ceil((travel+20)*1000)};
+        }
+    }
+    if (!best) return;
+    m.region=best;held.add(best.key);claims[best.key]=best;
+    dump("TRREGION "+JSON.stringify({t:now,style:style,key:best.key,x:best.x,y:best.y}));
+}
+
 function trTactics(view,strategy) {
     const m=trTacticalMemory, now=view.now;
+    const style=trRegionalStyle(strategy);
+    if (strategy.style) {
+        const mode=strategy.consolidate?"consolidate":strategy.finish?"finish":style;
+        if (mode!==m.activeStyle) {
+            m.activeStyle=mode;
+            m.policyEpoch=(m.policyEpoch || 0)+1;
+            delete m.region;
+            delete m.advance;
+            m.regionNext=now;
+            m.probes={};
+        }
+    }
     m.now=now; trTacticalPathBudget=64;
     for (const k of ["ownOil","lostOil","probes","probeVisits","noRepair"]) if (!m[k]) m[k]={};
     const owned=new Set(view.droids.map(d=>String(d.id)));
@@ -705,11 +979,38 @@ function trTactics(view,strategy) {
         }
         if (candidate) {held.add(candidate);claims[candidate]=f;}
     }
+    // Keep responders on immediate alarms. Other ground squads can commit
+    // to the same location without a live ticket or a free group selection.
+    const finishing=m.activeStyle==="finish";
+    if (!finishing) trRegionClaim(view,groups,held,claims,strategy);
+    const advance=finishing?trFinishAdvance(view,groups,held):trGroundAdvance(view,groups);
+    if (advance) {
+        for (const key of Object.keys(groups)) {
+            const group=groups[key], current=claims[key];
+            if (held.has(key) && (finishing || style!=="explorer")) continue;
+            if ((current && trDistance(current,view.home)<14) || !group.every(d=>trOwnRole(d)==="combat") ||
+                    !group.some(d=>d.canHitGround!==false)) continue;
+            if (current && trDistance(current,trCenter(group))<13 && (view.alarms || []).some(a=>
+                view.now-a.time<5000 && trDistance(current,a)<=7)) continue;
+            claims[key]=advance;
+        }
+    }
     const operation=trCoordinate(view,groups,claims), goals={};
+    const fighting={};
+    for (const key of Object.keys(groups)) {
+        const target=operation.selected[key];
+        if (!target || operation.wait[key] || (claims[key] && trDistance(target,claims[key])>12)) continue;
+        if (!fighting[target.id]) fighting[target.id]=[];
+        fighting[target.id].push({key:key,group:groups[key]});
+    }
     for (const key of Object.keys(groups)) {
         const group=groups[key], center=trCenter(group);
         const enemy=operation.selected[key], danger=trDangerNear(view,center,12);
-        const ratio=enemy ? trForceRatio(view,group,enemy) : 1;
+        // A neighboring squad on the same live target can supply fire while we
+        // engage. Scheduled reinforcements and droids on another front cannot.
+        const support=enemy ? (fighting[enemy.id] || []).filter(ally=>ally.key!==key)
+            .flatMap(ally=>ally.group.filter(u=>trDistance(u,center)<=10)) : [];
+        const ratio=enemy ? trForceRatio(view,group,enemy,support) : 1;
         const battle=m.battles[key] || {target:null,above:0};
         if (enemy && battle.target!==enemy.id) {battle.above=0;battle.target=enemy.id;}
         battle.above=enemy && ratio>=1.30?Math.min(2,battle.above+1):0;
@@ -752,7 +1053,13 @@ function trTactics(view,strategy) {
         // Scout orders engage autonomously on the way, including outside optical identification.
         const safe=trFlankStep(view,group,goal);
         const step=safe && trLocalStep(view,key,group,safe);
-        if (step && trDistance(center,step)>1) trTacticalIntent(view,key,"scout",group,step,null,priority,9000);
+        if (step && trDistance(center,step)>1) {
+            const shared=advance && claims[key]===advance;
+            const march=!finishing && shared && trDistance(center,step)>10 && !danger &&
+                !trMarchAlert(view,group);
+            trTacticalIntent(view,key,march?"move":"scout",group,step,null,
+                finishing && shared ? 0.79 : priority,finishing && shared ? 18000 : 9000,march);
+        }
         // A stopped scout supplies a stationary witness without reading any hidden target.
         if (group.length && (key===Object.keys(groups)[Math.floor(now/14000)%Object.keys(groups).length]))
             trTacticalLook(view,group[0],0.47);

@@ -21,6 +21,58 @@ function trPlannerPermit(intent, now) {
     return intent.actors.every(id => !(trRescueUntil[id] > now || trTacticalMemory.hurt[id]));
 }
 
+// Assign one regional policy from friendly progress and observed pressure.
+// A transient change in available squads must not reverse the last commitment.
+function trSelectStyle(view, strategy) {
+    if (typeof TR_STYLE==="undefined" || TR_FIXED ||
+            !["adaptive","both","finish","late","opening","growth"].includes(TR_STYLE)) return;
+    const now=view.now, state=trOperating.mode || (trOperating.mode={
+        style:"explorer",until:0,defendUntil:0,peak:0,progress:now,consolidate:false
+    });
+    const rigs=view.structs.filter(s=>trStructureRole(s)==="derrick" && trBorn(s)).length;
+    if (rigs>state.peak) {state.peak=rigs;state.progress=now;}
+    const alarm=(view.alarms || []).some(a=>now-a.time<8000 && trDistance(view.home,a)<17);
+    const losses=(view.truckLosses || []).filter(p=>now-p.time<=30000).length;
+    if (alarm || losses>=2 || strategy.needs.defense>=0.7) state.defendUntil=now+18000;
+    const consolidate=now<state.defendUntil;
+    let style=state.style;
+    if (consolidate) style="controller";
+    else if (now>=state.until || state.consolidate) {
+        const mobile=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=65 && d.canHitGround!==false).length;
+        const stalled=now>=360000 && now-state.progress>=90000;
+        const rival=(view.contestedOil || []).some(p=>now-p.last<60000);
+        const surplus=rigs>=10 && mobile>=12;
+        style="explorer";
+        if (mobile>=8 && (surplus || (stalled && (rival || mobile>=10)))) style="disruptor";
+        else if (mobile>=5 && rigs>=5 && (state.peak>rigs || view.oil.length>=rigs+2)) style="controller";
+    }
+    if (style!==state.style || consolidate!==state.consolidate) {
+        state.style=style;
+        state.consolidate=consolidate;
+        state.until=now+30000;
+        dump("TRMODE "+JSON.stringify({t:now,style:style,consolidate:consolidate,rigs:rigs,losses:losses}));
+    }
+    strategy.style=style;
+    strategy.consolidate=consolidate;
+    // An absolute readiness check. The opponent's income and army are unknown.
+    if (["finish","late","opening","growth"].includes(TR_STYLE) && now>=600000) {
+        const mobile=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=65 && d.canHitGround!==false).length;
+        // Let productive expansion continue. Once committed, a newly completed
+        // derrick alone must not interrupt the group's existing destination.
+        const stalled=now>=720000 && now-state.progress>=120000;
+        const ready=(state.finish || TR_STYLE==="finish" || stalled) &&
+            !consolidate && rigs>=(state.finish?8:10) && mobile>=(state.finish?9:14);
+        if (ready!==!!state.finish) {
+            state.finish=ready;
+            dump("TRFINISH "+JSON.stringify({t:now,event:ready?"start":"stop",rigs:rigs,mobile:mobile}));
+            trSchedule.tactics=0;
+        }
+        strategy.finish=ready;
+    }
+    // Let production replenish defense before replacing every lost surveyor.
+    if (consolidate) strategy.needs.defense=Math.max(strategy.needs.defense || 0,0.72);
+}
+
 function trTick() {
     if (gameTime < trOperating.sleepUntil) return;
     const view = trUpdateWorld(trObserve());
@@ -37,6 +89,7 @@ function trTick() {
             ? {profiles: {}, fronts: [], needs: {antiAir: 0, antiTank: 0, antiCyborg: 0,
                                                 siege: 0, mobility: 0, defense: 0, expand: 0}}
             : trPolicy(model);
+        trSelectStyle(view,trPlanCache.strategy);
         trSchedule.strategy = view.now + 500;
     }
     if (view.now >= trSchedule.economy) {
@@ -44,9 +97,13 @@ function trTick() {
         trPlanCache.offers = proposal ? proposal.fronts : [];
         trSchedule.economy = view.now + 1000;
     }
-    if (view.now >= trSchedule.tactics) {
+    const tacticsDue = view.now >= trSchedule.tactics;
+    // Resolve a paid camera observation before the motor can move the camera again.
+    if (tacticsDue || (!TR_FIXED && typeof trReconWatchDue === "function" && trReconWatchDue(view.now))) {
         view.offers = trPlanCache.offers;
         if (!TR_FIXED && typeof trRecon === "function") trRecon(view, trPlanCache.strategy);
+    }
+    if (tacticsDue) {
         trTactics(view, trPlanCache.strategy);
         trSchedule.tactics = view.now + 500;
     }

@@ -36,6 +36,19 @@ function trCanIssue(intent, view) {
         return actors.length === 1 && a.stattype === RESEARCH_LAB && trIdle(a) && view.techs.some(t => t.id === intent.stat);
     }
     if (!actors.every(o => o.type === DROID)) return false;
+    // A route may have become unsafe during selection or a camera gesture.
+    if (view.risks && view.risks.length && intent.key.startsWith("economy/") &&
+            ["move","build","help"].includes(intent.kind)) {
+        const coreWork=intent.kind==="help" || (intent.kind==="build" && intent.stat!=="A0ResourceExtractor") ||
+            intent.key.startsWith("economy/wing/") || intent.key.startsWith("economy/yard/");
+        if (actors.some(d=>!trEconRouteOpen(view,d,intent,coreWork))) {
+            dump("TRRISK "+JSON.stringify({t:view.now,event:"blocked",key:intent.key}));
+            return false;
+        }
+    }
+    // A fresh alert while assembling a selection invalidates a long march.
+    // Leave the choice of a new order and its full input cost to the planner.
+    if (intent.advance && intent.kind==="move" && trMarchAlert(view,actors)) return false;
     if (intent.kind === "hold") return true;
     if (intent.kind === "build") {
         if (actors.length !== 1 || a.droidType !== DROID_CONSTRUCT || !trInside(intent.x, intent.y) || !trHasStructure(intent.stat)) return false;
@@ -77,6 +90,7 @@ function trSendGesture(intent, view) {
     }
     if (intent.kind === "build") {
         if (!trIsModule(intent.stat) && !structureCanFit(intent.stat, intent.x, intent.y)) {
+            intent.placementRejected=true;
             trBlockSite(intent.stat,intent.x,intent.y);
             return false;
         }

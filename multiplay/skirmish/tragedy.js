@@ -1,5 +1,6 @@
 // Warzone loads this entry point once per AI player.
 const TR_FIXED = false;
+const TR_STYLE = "growth";
 include("/multiplay/skirmish/tragedy/rules.js");
 include("/multiplay/skirmish/tragedy/world.js");
 include("/multiplay/skirmish/tragedy/observe.js");
@@ -45,7 +46,9 @@ function eventStructureBuilt(structure) {
 }
 
 function eventDestroyed(object) {
-    if (object && object.player === me) trSchedule.economy = 0;
+    if (!object || object.player !== me) return;
+    if (object.type === DROID && object.droidType === DROID_CONSTRUCT) trTruckLoss(object);
+    trSchedule.economy = 0;
 }
 
 function eventObjectTransfer(object, from) {

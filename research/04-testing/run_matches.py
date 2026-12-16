@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from audit_inputs import audit_inputs
+from audit_inputs import audit_direct, audit_inputs
 
 
 HERE = Path(__file__).resolve().parent
@@ -53,6 +53,13 @@ def bot_script(value):
     if path.is_absolute() or ".." in path.parts or "\\" in name or path.suffix != ".js":
         raise argparse.ArgumentTypeError("expected an AI.js path relative to multiplay/skirmish/")
     return str(path)
+
+
+def scenario_ai(script):
+    # 4.7.0 resolveAIForPlayer compares the basename or the complete string
+    # with the descriptor's js field. A prefixed subdirectory matches neither.
+    script = bot_script(script)
+    return script if "/" in script else "multiplay/skirmish/" + script
 
 
 def read_result(profile, config, packages):
@@ -117,7 +124,7 @@ def read_result(profile, config, packages):
             difficulty = {"Easy": 1, "Medium": 2, "Hard": 3, "Insane": 4}[spec["difficulty"]]
             if player.get("ai") != {"scriptName": script, "difficulty": difficulty}:
                 raise ValueError(f"Expected {script} at difficulty {difficulty} in slot {slot}, got {player.get('ai')}")
-            context = f"Destroying [{slot}]:{spec['ai'][:-3]}"
+            context = f"Destroying [{slot}]:multiplay/skirmish/{script[:-3]}"
             journal = f"{script[:-3]}.{slot}.log"
         if player["position"] != spec["position"] or player["team"] != spec["team"]:
             raise ValueError(f"Unexpected position/team in slot {slot}")
@@ -129,6 +136,8 @@ def read_result(profile, config, packages):
                         "research": player["researchComplete"], "oil": player["oilRigs"]})
         if script in {"tragedy.js", "tragedy_base.js", "tragedy_previous.js"}:
             players[-1]["audit"] = audit_inputs(profile / "logs" / journal)
+        if script == "tragedy_unleashed.js":
+            players[-1]["direct"] = audit_direct(profile / "logs" / journal, slot)
     outcomes = {p["outcome"] for p in players}
     winners = {p["team"] for p in players if p["outcome"] == "winner"}
     if game["timeout"]:
@@ -157,6 +166,10 @@ def play(number, batch, engine, scenario, packages, map_file, wall_timeout, batc
     try:
         config = deepcopy(scenario)
         host_script = config.get("localHostBot")
+        for slot in range(1, config["challenge"]["maxPlayers"]):
+            spec = config[f"player_{slot}"]
+            if not spec.get("closed") and "ai" in spec:
+                spec["ai"] = scenario_ai(spec["ai"])
         if number % 2 == 0:
             a, b = (config["player_0"], config["player_1"]) if host_script else (config["player_1"], config["player_2"])
             a["position"], b["position"] = b["position"], a["position"]
@@ -229,7 +242,7 @@ def main():
             spec["difficulty"] = args.difficulty
         override_bot = ({1: args.bot_b} if host_script else {1: args.bot_a, 2: args.bot_b}).get(slot)
         if override_bot:
-            spec.update(ai=f"multiplay/skirmish/{override_bot}", name=PurePosixPath(override_bot).stem)
+            spec.update(ai=scenario_ai(override_bot), name=PurePosixPath(override_bot).stem)
     engine = resolve_engine(parser, args.engine)
     if any(not p.is_file() or p.suffix.lower() not in (".wz", ".zip") for p in args.mod):
         parser.error("--mod requires an existing .wz or .zip file")

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="336" viewBox="0 0 1040 336" font-family="Arial,sans-serif">
+<title>TRAGEDY: UNLEASHED gegen TRAGEDY · je 16 Partien</title>
+<rect width="1040" height="336" fill="#101d2b"/>
+<text x="28" y="42" text-anchor="start" font-weight="700" font-size="28" fill="#f4f8fc">UNLEASHED gegen die normale TRAGEDY</text>
+<text x="28" y="73" text-anchor="start" font-weight="400" font-size="17" fill="#b7ccdf">Warzone 2100  4.7.0    /    Medium    /    Gamma + Monocot    /    16.12.2026</text>
+<rect x="212" y="104" width="14" height="14" rx="3" fill="#67dbb6"/>
+<text x="234" y="117" text-anchor="start" font-weight="400" font-size="17" fill="#f4f8fc">Siege</text>
+<rect x="333" y="104" width="14" height="14" rx="3" fill="#aec4dc"/>
+<text x="355" y="117" text-anchor="start" font-weight="400" font-size="17" fill="#f4f8fc">Remis</text>
+<rect x="465" y="104" width="14" height="14" rx="3" fill="#fb938d"/>
+<text x="487" y="117" text-anchor="start" font-weight="400" font-size="17" fill="#f4f8fc">Niederlagen</text>
+<text x="1008" y="117" text-anchor="end" font-weight="400" font-size="17" fill="#b7ccdf">Punkte</text>
+<text x="28" y="170" text-anchor="start" font-weight="700" font-size="22" fill="#edf6fe">Original</text>
+<rect x="210" y="136" width="76" height="52" rx="5" fill="#67dbb6"/>
+<text x="248.0" y="170" text-anchor="middle" font-weight="700" font-size="23" fill="#0b1c29">2</text>
+<rect x="290" y="136" width="196" height="52" rx="5" fill="#aec4dc"/>
+<text x="388.0" y="170" text-anchor="middle" font-weight="700" font-size="23" fill="#0b1c29">5</text>
+<rect x="490" y="136" width="356" height="52" rx="5" fill="#fb938d"/>
+<text x="668.0" y="170" text-anchor="middle" font-weight="700" font-size="23" fill="#0b1c29">9</text>
+<text x="1008" y="170" text-anchor="end" font-weight="700" font-size="24" fill="#edf6fe">4,5 / 16</text>
+<text x="28" y="243" text-anchor="start" font-weight="700" font-size="22" fill="#ffcb71">Optimiert</text>
+<rect x="210" y="209" width="356" height="52" rx="5" fill="#67dbb6"/>
+<text x="388.0" y="243" text-anchor="middle" font-weight="700" font-size="23" fill="#0b1c29">9</text>
+<rect x="570" y="209" width="276" height="52" rx="5" fill="#aec4dc"/>
+<text x="708.0" y="243" text-anchor="middle" font-weight="700" font-size="23" fill="#0b1c29">7</text>
+<text x="1008" y="243" text-anchor="end" font-weight="700" font-size="24" fill="#ffcb71">12,5 / 16</text>
+<text x="28" y="310" text-anchor="start" font-weight="400" font-size="17" fill="#b7ccdf">Je 8 Partien pro Karte mit Seitenwechsel. Ein Remis nach 30 Spielminuten zählt einen halben Punkt.</text>
+</svg>

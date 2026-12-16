@@ -38,6 +38,143 @@ function stock() {
     return {engine,own,buildings,abroad,blips,completed,audits,calls,logs,unit,building,tick,intent,gestures};
 }
 
+function unleashed() {
+    const s=stock();
+    s.engine.REPAIR_FACILITY=100;
+    for (const name of ["world","opponents","economy","tactics","planner"]) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname,"../multiplay/skirmish/tragedy",name+".js"),"utf8"),s.engine);
+    }
+    // Keep the mock's completion journal. The live planner owns this hook in game.
+    s.engine.trOnOrder=(i,ok)=>s.completed.push([i.key,ok]);
+    vm.runInContext(fs.readFileSync(path.join(__dirname,"../variants/unleashed.js"),"utf8"),s.engine);
+    return s;
+}
+
+test("UNLEASHED can dispatch across a stack and exceed the human input budget",()=>{
+    const s=unleashed(), a=s.engine;
+    for(let id=1;id<=12;++id) s.own.push(s.unit(id));
+    assert.equal(a.trEconStacked(s.tick(0),s.own[0]),false);
+    for(let t=0;t<3000;t+=100){
+        a.gameTime=t;
+        for(const actor of s.own) a.trSubmit(s.intent("go-"+actor.id,"move",[actor.id],{x:42,y:33}));
+        s.tick(t,true);
+    }
+    assert.equal(s.calls.length,360);
+    assert.equal(s.calls.filter(c=>c[0]===0).length,12);
+    assert.equal(s.gestures().length,0);
+    assert.equal(s.completed.length,360);
+});
+
+test("UNLEASHED resolves conflicting orders once, then accepts new orders after load",()=>{
+    const s=unleashed(), a=s.engine;
+    s.own.push(s.unit(10));
+    a.trSubmit(s.intent("march","move",[10]));
+    a.trSubmit(s.intent("rescue","move",[10],{priority:1,x:4}));
+    s.tick(0,true);
+    assert.deepEqual(s.completed,[["rescue",true],["march",false]]);
+    assert.equal(s.calls.length,1);
+    a.trMotorLoad();
+    a.trSubmit(s.intent("next","move",[10]));
+    s.tick(100,true);
+    assert.equal(s.calls.length,2);
+});
+
+test("UNLEASHED uses current seen-only contacts anywhere and revokes lost targets",()=>{
+    const s=unleashed(), a=s.engine;
+    s.own.push(s.unit(1,39,30));
+    const enemy={...s.unit(2,40,30),player:1};
+    s.abroad.push(enemy);
+    const view=s.tick(0), ticket=view.contacts[0].id;
+    assert.equal(a.trContactObject(ticket,view),enemy);
+    assert.ok(a.trKnownTile(39,30));
+    s.abroad.length=0;
+    a.trSubmit(s.intent("obsolete","attack",[1],{target:ticket}));
+    assert.equal(s.tick(100,true).contacts.length,0);
+    assert.equal(a.trContactObject(ticket,view),null);
+    assert.equal(s.calls.length,0);
+    s.abroad.push(enemy);
+    assert.notEqual(s.tick(200).contacts[0].id,ticket);
+    const normal=stock();
+    normal.own.push(normal.unit(1,39,30));
+    normal.abroad.push(enemy);
+    assert.equal(normal.tick(0).contacts.length,0);
+});
+
+test("UNLEASHED focuses wounded nearby threats, keeps an attack and ignores distant oil",()=>{
+    const s=unleashed(), a=s.engine;
+    const tank=(id,x,health)=>({...s.unit(id,x,15),health,droidType:a.DROID_WEAPON,
+        weapons:[{name:"MG1Mk1"}],range:768,player:id>1?1:0});
+    s.own.push(tank(1,15,100));
+    s.abroad.push(tank(2,18,100),tank(3,19,25),{...s.building(4,a.RESOURCE_EXTRACTOR,44,30),player:1});
+    for (const t of [0,500]) {
+        const view=s.tick(t);
+        a.trTacticalMemory.now=t;
+        const groups=a.trFormGroups(view,s.own);
+        assert.deepEqual(Object.keys(groups),[]);
+        if (t===0) {
+            const intent=a.trMotor.queue[0].intent;
+            assert.equal(a.trContactObject(intent.target,view).id,3);
+            a.trTacticsOrder(intent,true);
+            a.trMotorTick(view);
+        }
+    }
+    assert.equal(s.calls.length,1);
+    assert.equal(a.trMotor.queue.length,0);
+    s.abroad.splice(0,2);
+    assert.ok(Object.keys(a.trFormGroups(s.tick(1000),s.own)).length>0);
+});
+
+test("UNLEASHED preserves a scout trip but can respond immediately to a home alarm",()=>{
+    const s=unleashed(), a=s.engine;
+    const d={...s.unit(10,36,32),order:a.DORDER_SCOUT};
+    s.own.push(d);
+    const view=s.tick(5100), m=a.trTacticalMemory;
+    Object.assign(view,{alarms:[],maxPlayers:3,blips:[{x:29,y:28}]});
+    m.orders["tac/unit/10"]={time:4000,signature:"scout|10|25,25",cooldown:12000};
+    a.trUnleashedAdvance(view,[d]);
+    assert.equal(a.trMotor.queue.length,0);
+    view.contacts.push({role:"combat",kind:"droid",x:14,y:16});
+    a.trUnleashedAdvance(view,[d]);
+    assert.equal(a.trMotor.queue.length,1);
+    const intent=a.trMotor.queue[0].intent;
+    assert.deepEqual([intent.kind,intent.x,intent.y],["scout",14,16]);
+});
+
+test("UNLEASHED never searches unknown terrain when a placement fails",()=>{
+    const s=unleashed(),a=s.engine;
+    s.own.push(s.unit(10,14,15),s.unit(11,17,15));
+    const view=s.tick(100),checked=[];
+    a.structureCanFit=(name,x,y)=>{
+        assert.ok(a.trKnownTile(x,y));
+        checked.push([x,y]);
+        return checked.length===2;
+    };
+    const choice=a.trSite(view,"A0LightFactory",14,15);
+    assert.equal(checked.length,2);
+    assert.notDeepEqual(checked[0],checked[1]);
+    assert.deepEqual([choice.x,choice.y],checked[1]);
+});
+
+test("UNLEASHED reserves a single long survey and remembers visited locations",()=>{
+    const s=unleashed(),a=s.engine;
+    for(let i=1;i<=4;i++) {
+        s.own.push(s.unit(i,15+i,15));
+        s.buildings.push(s.building(10+i,a.RESOURCE_EXTRACTOR,10+i,14));
+    }
+    const view=s.tick(60000);
+    view.alarms=[];
+    a.trEconScout(view,s.own[0],false);
+    a.trEconScout(view,s.own[1],false);
+    const expeditions=a.trEconOrders().filter(o=>o.expedition);
+    assert.equal(expeditions.length,1);
+    const first=expeditions[0];
+    a.trEconomyOrder(first,true);
+    assert.equal(a.trLedger.explored[a.trTileKey(first)],view.now);
+    a.trEconRelease(first,view.now,false);
+    a.trEconScout(view,s.own[0],false);
+    assert.notEqual(a.trTileKey(a.trEconOrders().find(o=>o.expedition)),a.trTileKey(first));
+});
+
 test("an identified foreign derrick teaches its location, not remote ownership changes",()=>{
     const s=stock(); s.own.push(s.unit(10));
     s.abroad.push({...s.building(22,s.engine.RESOURCE_EXTRACTOR,16,15),player:1});
@@ -119,10 +256,28 @@ test("group movement costs selection and one homogeneous command",()=>{
     const s=stock();s.own.push(s.unit(1),s.unit(2,16,15));
     s.engine.trSubmit(s.intent("group","move",[1,2],{x:17,y:15}));
     for(let t=0;t<1800;t+=100)s.tick(t,true);
-    assert.deepEqual(s.gestures().map(x=>x.step),["camera","box-start","box-end","ctrl","bind","command"]);
+    assert.deepEqual(s.gestures().map(x=>x.step),["box-start","box-end","ctrl","bind","command"]);
     assert.equal(s.calls.length,2);assert.equal(s.calls[0][0],s.calls[1][0]);
     assert.deepEqual(s.calls.map(c=>c.slice(3)),[[s.engine.DORDER_MOVE,17,15],[s.engine.DORDER_MOVE,17,15]]);
     assert.deepEqual(s.completed,[["group",true]]);
+});
+
+test("an on-screen drag can absorb one tile of motion without another input",()=>{
+    const s=stock();s.own.push(s.unit(1),s.unit(2,16,15));
+    s.engine.trSubmit(s.intent("moving-group","move",[1,2],{x:17,y:15}));
+    s.tick(0,true);
+    s.own[1].x=17;
+    for(let t=100;t<=500;t+=100)s.tick(t,true);
+    assert.deepEqual(s.gestures().map(g=>g.step),["box-start","box-end","ctrl","bind","command"]);
+    assert.deepEqual(s.calls.map(c=>[c[0],c[2].id]),[[400,1],[400,2]]);
+});
+
+test("drag padding cannot select a neighboring truck and an off-screen drag pays for focus",()=>{
+    const s=stock();s.own.push(s.unit(1,25,15),s.unit(2,26,15),s.unit(3,27,15));
+    s.engine.trSubmit(s.intent("distant-group","move",[1,2],{x:26,y:17}));
+    for(let t=0;t<=1000;t+=100)s.tick(t,true);
+    assert.deepEqual(s.gestures().map(g=>g.step),["camera","box-start","box-end","ctrl","bind","command"]);
+    assert.deepEqual(s.calls.map(c=>c[2].id),[1,2]);
 });
 
 test("individual target and research availability checked again before dispatch",()=>{
@@ -190,10 +345,27 @@ test("known center permits a single paid factory attempt without scanning unknow
     const site=s.engine.trSite(view,"A0LightFactory",15,15);
     assert.deepEqual(JSON.parse(JSON.stringify(site)),{x:15,y:15});
     assert.equal(queries,0);
+    const finish=s.engine.trOnOrder;
+    s.engine.trOnOrder=(intent,ok)=>{
+        assert.equal(intent.placementRejected,true);
+        finish(intent,ok);
+    };
     s.engine.trSubmit(s.intent("site","build",[10],{...site,stat:"A0LightFactory"}));
     for(let t=0;t<=400;t+=100)s.tick(t,true);
     assert.equal(queries,1);assert.equal(s.calls.length,0);
     assert.deepEqual(s.completed,[["site",false]]);
+});
+
+test("placement choices for the current view are invalidated by a paid rejection",()=>{
+    const s=stock(), stat="A0LightFactory";
+    const view=s.tick(0);
+    s.engine.trSurvey.terrain={"15,15":0,"18,15":0};
+    const original=s.engine.trSite(view,stat,15,15);
+    assert.equal(original.x,15);
+    assert.equal(s.engine.trSite(view,stat,15,15),original);
+    s.engine.trBlockSite(stat,15,15);
+    assert.equal(s.engine.trSite(view,stat,15,15).x,18);
+    assert.equal(s.engine.trSite(s.tick(30000),stat,15,15).x,15);
 });
 
 test("HQ radar returns anonymous deduplicated cells, suppresses overlaps, never resolves a target",()=>{
@@ -252,11 +424,11 @@ for(const change of ["intruder","escape"]) {
     test("cancel paid drag when rectangle changes: "+change,()=>{
         const s=stock();s.own.push(s.unit(1),s.unit(2,17,15));
         s.engine.trSubmit(s.intent("box","move",[1,2]));
-        s.tick(0,true);s.tick(100,true);
+        s.tick(0,true);
         if(change==="intruder")s.own.push(s.unit(3,16,15));
         else s.own[1].y=19;
-        s.tick(200,true);s.tick(300,true);
-        assert.deepEqual(s.gestures().map(g=>g.step),["camera","box-start","cancel-drag"]);
+        s.tick(100,true);s.tick(200,true);
+        assert.deepEqual(s.gestures().map(g=>g.step),["box-start","cancel-drag"]);
         assert.equal(s.calls.length,0);assert.deepEqual(s.completed,[["box",false]]);
         assert.equal(s.engine.trMotor.selection.length,0);assert.equal(s.engine.trMotor.groups.length,0);
     });
@@ -316,4 +488,127 @@ test("subset selection fails when an extra actor moves outside the camera before
     assert.equal(s.calls.length,0);
     assert.deepEqual(s.completed,[["extend",false]]);
     assert.deepEqual(JSON.parse(JSON.stringify(s.engine.trMotor.groups)),[[1,2]]);
+});
+
+test("two failed reinforcement clicks leave the established squad able to move with paid inputs",()=>{
+    const s=stock(), a=s.engine;
+    for (const name of ["opponents","tactics"]) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname,"..","multiplay","skirmish","tragedy",name+".js"),"utf8"),a);
+    }
+    const finish=a.trOnOrder;
+    a.trOnOrder=(intent,ok)=>{finish(intent,ok);a.trTacticsOrder(intent,ok);};
+    const fighter=(id,x)=>({...s.unit(id,x),droidType:a.DROID_WEAPON,weapons:[{id:"MG1Mk1"}]});
+    s.own.push(fighter(1,13),fighter(2,14),fighter(3,15),fighter(4,16),s.unit(99,18));
+    function move(now,x) {
+        const view=s.tick(now);
+        a.trTacticalMemory.now=now;
+        const groups=a.trFormGroups(view,s.own.filter(d=>d.id!==99));
+        assert.ok(a.trTacticalIntent(view,"group1","scout",groups.group1,{x,y:17},null,0.5,9000));
+        for(let t=now;t<now+1200;t+=100)s.tick(t,true);
+    }
+    move(0,16);
+    s.own.push(fighter(5,18));  // Shares a tile with the truck. No legal single click.
+    move(2100,17);
+    move(4200,18);
+    move(6300,19);
+    assert.deepEqual(s.completed.map(c=>c[1]),[true,false,false,true]);
+    assert.deepEqual(s.calls.map(c=>c[2].id),[1,2,3,4,1,2,3,4]);
+    assert.deepEqual(s.gestures().map(g=>g.step),["box-start","box-end","ctrl","bind","command","shift","shift","command"]);
+});
+
+test("overlapping builders leave a known well for a selectable truck and split through paid group input",()=>{
+    const s=stock(), a=s.engine;
+    for (const name of ["rules","economy","opponents","tactics"]) {
+        vm.runInContext(fs.readFileSync(path.join(__dirname,"..","multiplay","skirmish","tragedy",name+".js"),"utf8"),a);
+    }
+    a.trOnOrder=a.trEconomyOrder;
+    a.isStructureAvailable=stat=>stat==="A0ResourceExtractor";
+    a.REPAIR_FACILITY=300;
+    s.buildings.push(s.building(6,a.RESEARCH_LAB,17,17));
+    s.own.push(s.unit(1),s.unit(2),s.unit(3,14,15));
+    s.abroad.push({id:9,type:a.FEATURE,stattype:a.OIL_RESOURCE,x:13,y:14});
+    a.trEconomy(s.tick(0),{needs:{}});
+    assert.ok([1,2,3].every(id=>a.trEconHeld(id)));
+    for(let t=0;t<=1000;t+=100)s.tick(t,true);
+    assert.deepEqual(s.calls.map(c=>[c[1],c[2].id]),[["orderDroidBuild",3],["orderDroidLoc",1],["orderDroidLoc",2]]);
+    assert.deepEqual(s.gestures().filter(g=>g.key.startsWith("economy/spread/")).map(g=>g.step),
+        ["box-start","box-end","ctrl","bind","command"]);
+    assert.deepEqual(s.calls[1].slice(3),s.calls[2].slice(3));
+    s.own[1].x++;
+    a.trEconReconcile(s.tick(1100));
+    assert.ok(!a.trEconHeld(1) && !a.trEconHeld(2) && a.trEconHeld(3));
+    assert.equal(Object.keys(a.trLedger.retry).length,0);
+});
+
+test("stack recovery preserves work, individual selection and bystanders",()=>{
+    const s=stock(), a=s.engine;
+    vm.runInContext(fs.readFileSync(path.join(__dirname,"..","multiplay","skirmish","tragedy","economy.js"),"utf8"),a);
+    s.own.push(s.unit(1),s.unit(2));
+    const view=s.tick(0);
+    a.trMotor.selection=[2];
+    assert.ok(a.trEconStacked(view,s.own[0]));
+    assert.ok(!a.trEconStacked(view,s.own[1]));
+    a.trMotor.selection=[];
+    a.trLedger.orders.work={actor:2};
+    assert.ok(a.trEconStacked(view,s.own[0]));
+    delete a.trLedger.orders.work;
+    s.own[1].droidType=a.DROID_WEAPON;
+    assert.ok(a.trEconStacked(view,s.own[0]));
+    assert.equal(a.trMotor.queue.length,0);
+});
+
+test("a waiting lab gets a paid turn under sustained traffic after an urgent withdrawal",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10,14,15));
+    s.buildings.push(s.building(11,a.RESEARCH_LAB));
+    a.trSubmit(s.intent("study","research",[11],{stat:"R-A",priority:0.75,expires:8000}));
+    for (let t=0;t<=8000;t+=100) {
+        a.gameTime=t;
+        if (t===1800) a.trSubmit(s.intent("withdraw","move",[10],{priority:0.97,expires:t+5000}));
+        a.trSubmit(s.intent("look","look",[],{x:15,y:15,priority:0.81,expires:t+500}));
+        s.tick(t,true);
+    }
+    assert.deepEqual(s.calls.map(c=>c[1]),["orderDroidLoc","pursueResearch"]);
+    const gestures=s.gestures().filter(g=>g.key==="study");
+    assert.deepEqual(gestures.map(g=>g.step),["select","panel","command"]);
+    assert.ok(gestures[0].t>=2000 && gestures.at(-1).t<8000);
+});
+
+test("a march keeps its departure constraint through selection and a late change cancels dispatch",()=>{
+    const s=stock(), a=s.engine;
+    vm.runInContext(fs.readFileSync(path.join(__dirname,"..","multiplay","skirmish","tragedy","tactics.js"),"utf8"),a);
+    s.own.push(s.unit(10,14,15));
+    a.trSubmit(s.intent("tac/group1","move",[10],{advance:true,priority:0.76}));
+    s.tick(0,true);
+    a.trTacticalMemory.launchAfter[10]=900;
+    s.tick(100,true);
+    assert.deepEqual(s.gestures().map(g=>g.step),["select"]);
+    assert.deepEqual(s.completed,[["tac/group1",false]]);
+    assert.equal(s.calls.length,0);
+});
+
+test("an alarm during selection cancels only an advance and preserves its paid inputs",()=>{
+    for (const alert of ["radar","member","expired","withdraw"]) {
+        const s=stock();
+        s.engine.TR_STYLE="growth";s.engine.TR_FIXED=false;
+        s.engine.trDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+        const file=path.join(__dirname,"../multiplay/skirmish/tragedy/tactics.js");
+        vm.runInContext(fs.readFileSync(file,"utf8"),s.engine);
+        s.own.push({...s.unit(10),droidType:s.engine.DROID_WEAPON});
+        s.engine.trSubmit(s.intent("tac/group1","move",[10],{x:32,y:15,advance:alert!=="withdraw"}));
+        s.tick(0,true);
+        assert.equal(s.gestures()[0].step,"select");
+        for(let t=100;t<=1500;t+=100) {
+            const view=s.tick(t);
+            view.blips=alert==="radar"?[{x:21,y:15}]:[];
+            view.alarms=alert==="radar"?[]:[{id:10,x:15,y:15,time:alert==="expired"?t-6000:0}];
+            s.engine.trMotorTick(view);
+        }
+        const allowed=alert==="expired" || alert==="withdraw";
+        assert.equal(s.calls.length,allowed?1:0,alert);
+        if (!allowed) {
+            assert.equal(s.gestures().length,1);
+            assert.equal(s.engine.trMotor.times[0],0);
+        }
+    }
 });

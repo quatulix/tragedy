@@ -1,0 +1,16 @@
+{
+  "javascript": {
+    "passed": 162,
+    "failed": 0,
+    "command": "node --test --test-reporter=tap tests/*.test.js"
+  },
+  "python": {
+    "passed": 58,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -p test_*.py"
+  },
+  "packages": {
+    "TRAGEDY.wz": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+    "TRAGEDY-Unleashed.wz": "cf73e86c2f8d6657e85ed0764be185cc012119909f21cc740564087636b4ea6e"
+  }
+}

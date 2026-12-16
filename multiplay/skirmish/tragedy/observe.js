@@ -298,8 +298,15 @@ function trOilOccupied(view, x, y) {
         view.structs.some(s => s.x === x && s.y === y)
         || view.contacts.some(c => c.kind === "structure" && c.x === x && c.y === y);
 }
-function trBlockSite(stat, x, y) { trLens.blocked[stat + "/" + trCell(x, y)] = gameTime + 30000; }
+function trBlockSite(stat, x, y) {
+    trLens.blocked[stat + "/" + trCell(x, y)] = gameTime + 30000;
+    if (trLens.cache && trLens.cache.siteChoices) trLens.cache.siteChoices.clear();
+}
 function trSite(view, stat, nearX, nearY) {
+    // Several builders often ask about the same base site during a single view.
+    const cache=view===trLens.cache ? (view.siteChoices || (view.siteChoices=new Map())) : null;
+    const key=stat+"/"+trCell(nearX,nearY);
+    if (cache && cache.has(key)) return cache.get(key);
     // Unknown sites never trigger engine probes. A paid final placement
     // checks the exact footprint and caches a failed attempt briefly.
     let best = null, bestScore = Infinity;
@@ -326,5 +333,6 @@ function trSite(view, stat, nearX, nearY) {
         bestScore = score;
         best = {x: x, y: y};
     }
+    if (cache) cache.set(key,best);
     return best;
 }
