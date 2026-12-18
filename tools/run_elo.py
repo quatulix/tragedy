@@ -202,6 +202,8 @@ def main():
     parser.add_argument("--package", type=Path, help="Override the selected variant's archive in dist/")
     parser.add_argument("--unleashed", action="store_true",
                         help="Rate UNLEASHED separately, without changing the standard Elo history")
+    parser.add_argument("--no-history", action="store_true",
+                        help="Write the league JSON and chart without appending to the standard Elo history")
     parser.add_argument("--jobs", type=runner.positive_int, default=4)
     parser.add_argument("--wall-timeout", type=runner.positive_int, default=600)
     parser.add_argument("--order-by", type=Path, help="Start longer fixtures first using only prior game durations")
@@ -219,7 +221,7 @@ def main():
             parser.error("--unleashed cannot be used with a standard league batch")
         args.unleashed = unleashed
     if args.score:
-        return publish(batch, args.output)
+        return publish(batch, args.output, record=not args.no_history)
     engine = runner.resolve_engine(parser, args.engine)
     bots = roster(args.unleashed)
     fixtures = dict(schedule(bots))
@@ -249,12 +251,12 @@ def main():
             "stock_source_sha256": runner.checksum(args.reuse_stock) if args.reuse_stock else None})
     print(batch, flush=True)
     run_games(batch, engine, fixtures, cached, args.jobs, args.wall_timeout, previous)
-    publish(batch, args.output)
+    publish(batch, args.output, record=not args.no_history)
 
 
-def publish(batch, output):
+def publish(batch, output, *, record=True):
     data = finish(batch, output)
-    if "UNLEASHED" not in data["settings"]["bots"]:
+    if record and "UNLEASHED" not in data["settings"]["bots"]:
         record_league(data, batch)
 
 

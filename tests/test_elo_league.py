@@ -100,6 +100,33 @@ class LeagueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             league.check_game(key, row)
 
+    @patch("builtins.print")
+    @patch.object(league, "record_league")
+    def test_isolated_league_runs_and_resumes_without_recording(self, history, _print):
+        def invoke(*args):
+            with patch.object(sys, "argv", ["run_elo.py", "--no-history", *map(str, args)]):
+                league.main()
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)
+            engine, package = path / "engine", path / "candidate.wz"
+            engine.write_bytes(b"engine")
+            package.write_bytes(b"candidate")
+            (path / "observer.js").write_bytes(b"observer")
+            cached = {key: drawn(key) for key in self.fixtures}
+            run = league.run_games
+
+            def use_fixture(batch, _engine, fixtures, *_args):
+                run(batch, None, fixtures, cached, 1, 600)
+
+            with patch.object(league.runner, "HERE", path), patch.object(league, "run_games", use_fixture):
+                invoke("--engine", engine, "--package", package)
+                batch, = (path / "runs").iterdir()
+                original = (batch / "ratings.json").read_bytes()
+                invoke("--engine", engine, "--resume", batch)
+                self.assertEqual((batch / "ratings.json").read_bytes(), original)
+                history.assert_not_called()
+
     def test_complete_league_and_export_need_no_new_games(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)
@@ -127,6 +154,18 @@ class LeagueTests(unittest.TestCase):
             bars = svg.findall(".//{*}rect[@rx]")
             self.assertEqual(len(bars), 8)
             self.assertEqual(len({b.get("width") for b in bars}), 1)
+
+            argv = ["run_elo.py", "--score", str(path), "--output", str(path / "isolated.json")]
+            with patch.object(league, "record_league") as history, patch("builtins.print"):
+                with patch.object(sys, "argv", [*argv, "--no-history"]):
+                    league.main()
+                history.assert_not_called()
+                for suffix in ("json", "svg"):
+                    self.assertEqual((path / f"isolated.{suffix}").read_bytes(),
+                                     (path / f"ratings.{suffix}").read_bytes())
+                with patch.object(sys, "argv", argv):
+                    league.main()
+                history.assert_called_once_with(data, path.resolve())
 
 
 if __name__ == "__main__":
