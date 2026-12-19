@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-19T11:09:09.054644+00:00",
+  "stage": "Balanced same-engine direct matches under the exact controls from tabs146. G and M on the main maps, three additional stock maps excluded from tuning and ratings.",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "origin3": "ed4c111d32e17aecc58f4598243074966975a4c992fdc75497bedb31969ad1fc",
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+  },
+  "extra": [
+    "Sk-Rush",
+    "Sk-Mountain",
+    "Sk-FishNets"
+  ],
+  "ordinary": [
+    "Gamma",
+    "Monocot"
+  ],
+  "rounds": 2,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": {
+    "extra": 24,
+    "ordinary": 16
+  },
+  "settings": "Unmodified 4.7.0 Medium headless. Both seats and engine slots exchanged independently, no score selection, strict purchase audit for both. Spectator 0 and slot 3 closed on the four player maps. No rating."
+}

@@ -1,0 +1,96 @@
+--- a/multiplay/skirmish/tragedy/tactics.js
++++ b/multiplay/skirmish/tragedy/tactics.js
+@@ -708,6 +708,24 @@
+     return result;
+ }
+
++// Estimate a shot from our own weapon table. A live visual ticket
++// supplies the class and tile. Radar, health guesses and fog tracks
++// cannot create a target or identify an attacker.
++function trCounterfireWindow(view,group,contact) {
++    if (typeof TR_STYLE==="undefined" || TR_STYLE!=="growth" || TR_FIXED ||
++            !view.contacts.includes(contact) || contact.kind!=="droid" ||
++            !["combat","heavy","cyborg","hover","indirect"].includes(contact.role)) return [];
++    return group.filter(u=>{
++        if (trOwnRole(u)!=="combat" || u.canHitGround===false ||
++                Math.abs(u.x-contact.x)>7 || Math.abs(u.y-contact.y)>6) return false;
++        const distance=trDistance(u,contact);
++        return (u.weapons || []).some(w=>{
++            const stats=TR_TACTICAL_WEAPONS[w.id || w.name];
++            return stats && (stats[4]&1) && distance<=stats[1] && distance>=stats[2];
++        });
++    });
++}
++
+ function trSelectEnemy(view,group,committed) {
+     const center=trCenter(group), flying=group.every(u=>trOwnRole(u)==="vtol"),hover=group.every(trIsHover);
+     let best=null, score=-Infinity;
+@@ -723,7 +741,11 @@
+         const hitPoints=(c.role==="heavy"?480:c.kind==="structure"?420:180)*(c.health==null?1:Math.max(0.1,c.health/100));
+         const overkill=Math.max(0,((committed || {})[c.id] || 0)-hitPoints)/10;
+         const protection=trFixedThreat(view,c);
+-        const value=base+1.4*nearHome+low-d*0.95+6*compatible.length/group.length-overkill-protection*0.20;
++        // A gun which can fire now can remove an incoming threat
++        // before continuing toward a distant derrick.
++        const ready=trCounterfireWindow(view,group,c).length;
++        const urgent=ready>=2 ? 56+Math.min(12,ready*2) : 0;
++        const value=base+urgent+1.4*nearHome+low-d*0.95+6*compatible.length/group.length-overkill-protection*0.20;
+         if (c.kind==="structure" && !trFlankStep(view,group,c)) continue;
+         if (value>score) {best=c;score=value;}
+     }
+@@ -1151,6 +1173,28 @@
+     if (trDistance(witness,goal)<13) trTacticalLook(view,witness,0.51);
+ }
+
++// Spend an ordinary camera request at the attacked friendly unit.
++// A hit identifies its victim only. Never pass an enemy handle or
++// turn a radar mark into an attack.
++function trAlarmCamera(view) {
++    const m=trTacticalMemory;
++    if (typeof TR_STYLE==="undefined" || TR_STYLE!=="growth" || TR_FIXED ||
++            view.now-m.cameraTime<7500 || m.pending["tac/battleLook"] ||
++            view.contacts.some(c=>c.kind==="droid" && c.role!=="truck")) return false;
++    const line=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=38);
++    if (line.length<2) return false;
++    let chosen=null, score=0;
++    for (const a of view.alarms || []) {
++        if (view.now-a.time>2600) continue;
++        const target=line.find(d=>d.id===a.id);
++        if (!target || view.camera && trDistance(view.camera,target)<5) continue;
++        const near=line.filter(d=>trDistance(target,d)<=6).length;
++        const merit=near-(view.now-a.time)/4000;
++        if (near>=2 && merit>score) {chosen=target;score=merit;}
++    }
++    return !!chosen && trTacticalIntent(view,"battleLook","look",[],chosen,null,0.885,7500);
++}
++
+ function trTactics(view,strategy) {
+     const m=trTacticalMemory, now=view.now;
+     const style=trRegionalStyle(strategy);
+@@ -1201,6 +1245,7 @@
+         if (sensor) trTacticalIntent(view,"unit/"+d.id,"support",[d],sensor,sensor.id,0.66,45000);
+         else army.push(d);
+     }
++    if (waves) trAlarmCamera(view);
+     if (wave.length) trWave(view,trWideSearch(view,wave));
+     const groups=trFormGroups(view,army), held=new Set();
+     trTrimSquadState(groups);
+@@ -1264,6 +1309,18 @@
+             trTacticalIntent(view,key,"move",group,holdAt,null,0.64,5000);
+             continue;
+         }
++        if (enemy && ratio>=0.85) {
++            // With several weapons in reach, do not advance the guns
++            // that are already firing. Issue one normal paid selection
++            // and attack. Leave distant members on their previous order.
++            const ready=trCounterfireWindow(view,group,enemy);
++            if (ready.length>=2) {
++                if (!m.pending["tac/"+key])
++                    trTacticalIntent(view,key,"attack",ready,enemy,enemy.id,0.905,8000);
++                goals[key]=enemy;
++                continue;
++            }
++        }
+         if (enemy && (!claims[key] || trDistance(enemy,claims[key])<=12)) {
+             if (danger>0 && battle.above<2 && trDistance(center,enemy)<14) continue;
+             const capable=group.filter(u=>trCanHit(u,enemy));

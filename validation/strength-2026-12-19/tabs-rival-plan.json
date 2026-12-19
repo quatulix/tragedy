@@ -1,0 +1,29 @@
+{
+  "registered": "2026-12-19T11:09:09.054644+00:00",
+  "stage": "Secondary balanced direct comparison on both league maps. No Elo. No tuning on this comparison.",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "levy3": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+  },
+  "extra": [],
+  "ordinary": [
+    "Gamma",
+    "Monocot"
+  ],
+  "rounds": 2,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": {
+    "ordinary": 16,
+    "extra": 0
+  },
+  "settings": "Unmodified 4.7.0 Medium headless. Both seats and engine slots exchanged independently, no score selection, strict purchase audit for both. Spectator 0 and slot 3 closed on the four player maps. No rating.",
+  "name": "tabs-rival"
+}

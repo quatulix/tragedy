@@ -1,9 +1,8 @@
 """Reconcile the controlled input tests with the paired log prefixes and superseded plans."""
 from collections import Counter
-import hashlib
 import json
 
-from verify import HERE, ROOT, require
+from verify import HERE, require
 
 
 def read(name):
@@ -60,9 +59,10 @@ def prefixes(sample, plan):
     require(actual == {(arm, i) for arm in plan["archives"] for i in range(1, 9)}, "Wrong sample")
     require(sums == sample["totals"], "Aggregate prefix counts")
     experiments = sample["experiments"]
-    path = ROOT / "research/04-testing/audit_inputs.py"
-    source = path.read_text(encoding="utf-8").encode()
-    require(experiments["after_sha256"] == hashlib.sha256(source).hexdigest(), "Journal reader")
+    # Reader at 752d160, before the tab audit. A checkout of the current
+    # source contains the next version, checked separately by check_pages.py.
+    require(experiments["after_sha256"] ==
+            "bc16bc6ea260d75a8639771efc5f23ae0f92dc1d205a4b9a1b36e5348c7d125f", "Reader at 752d160")
     expected = {key: sums[key] for key in ("missing", "duplicate", "changed_actor", "new_recipient",
                                            "stale", "downgrade")}
     require(experiments["attempts"] == experiments["after_rejected"] == expected, "Counterexample count")

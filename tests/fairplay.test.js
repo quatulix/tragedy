@@ -287,7 +287,7 @@ test("individual target and research availability checked again before dispatch"
     s.engine.trSubmit(s.intent("fog","attack",[1],{target:51}));
     for(let t=0;t<=1000;t+=100)s.tick(t,true);
     assert.deepEqual(s.calls.map(c=>[c[1],c[3]]),[["pursueResearch","R-A"]]);
-    assert.equal(s.gestures().filter(g=>g.key==="good").length,3);
+    assert.equal(s.gestures().filter(g=>g.key==="good").length,4);
     assert.deepEqual(s.completed.sort(),[["bad",false],["fog",false],["good",true]]);
 });
 
@@ -313,16 +313,16 @@ test("minute cap expires only on its exact left-open boundary",()=>{
     s.tick(60000,true);assert.equal(s.gestures().length,301);assert.equal(s.gestures().at(-1).n60,300);
 });
 
-test("new design pays eight inputs then production; parallel factories get separate native names",()=>{
+test("new designs pay four tab choices and the global filter before separate factory orders",()=>{
     const s=stock();s.buildings.push(s.building(10,s.engine.HQ),s.building(11,s.engine.FACTORY),s.building(12,s.engine.FACTORY));
     const design={body:"Body1REC",prop:"wheeled01",turret:"MG1Mk1",name:"MG"};
     s.engine.trSubmit(s.intent("a","produce",[11],{design}));
     s.engine.trSubmit(s.intent("b","produce",[12],{design}));
-    for(let t=0;t<=4200;t+=100)s.tick(t,true);
+    for(let t=0;t<=6500;t+=100)s.tick(t,true);
     assert.deepEqual(s.calls.map(c=>c[1]),["buildDroid","buildDroid"]);
     assert.notEqual(s.calls[0][3],s.calls[1][3]);
-    assert.equal(s.gestures().filter(g=>g.key==="a").length,11);
-    assert.equal(s.gestures().filter(g=>g.key==="b").length,3);
+    assert.equal(s.gestures().filter(g=>g.key==="a").length,17);
+    assert.equal(s.gestures().filter(g=>g.key==="b").length,4);
 });
 
 test("failed issued command remains paid and old uninitialized saves wait",()=>{
@@ -351,7 +351,7 @@ test("known center permits a single paid factory attempt without scanning unknow
         finish(intent,ok);
     };
     s.engine.trSubmit(s.intent("site","build",[10],{...site,stat:"A0LightFactory"}));
-    for(let t=0;t<=400;t+=100)s.tick(t,true);
+    for(let t=0;t<=500;t+=100)s.tick(t,true);
     assert.equal(queries,1);assert.equal(s.calls.length,0);
     assert.deepEqual(s.completed,[["site",false]]);
 });
@@ -529,13 +529,13 @@ test("overlapping builders leave a known well for a selectable truck and split t
     s.abroad.push({id:9,type:a.FEATURE,stattype:a.OIL_RESOURCE,x:13,y:14});
     a.trEconomy(s.tick(0),{needs:{}});
     assert.ok([1,2,3].every(id=>a.trEconHeld(id)));
-    for(let t=0;t<=1000;t+=100)s.tick(t,true);
+    for(let t=0;t<=1300;t+=100)s.tick(t,true);
     assert.deepEqual(s.calls.map(c=>[c[1],c[2].id]),[["orderDroidBuild",3],["orderDroidLoc",1],["orderDroidLoc",2]]);
     assert.deepEqual(s.gestures().filter(g=>g.key.startsWith("economy/spread/")).map(g=>g.step),
         ["box-start","box-end","ctrl","bind","command"]);
     assert.deepEqual(s.calls[1].slice(3),s.calls[2].slice(3));
     s.own[1].x++;
-    a.trEconReconcile(s.tick(1100));
+    a.trEconReconcile(s.tick(1400));
     assert.ok(!a.trEconHeld(1) && !a.trEconHeld(2) && a.trEconHeld(3));
     assert.equal(Object.keys(a.trLedger.retry).length,0);
 });
@@ -570,7 +570,7 @@ test("a waiting lab gets a paid turn under sustained traffic after an urgent wit
     }
     assert.deepEqual(s.calls.map(c=>c[1]),["orderDroidLoc","pursueResearch"]);
     const gestures=s.gestures().filter(g=>g.key==="study");
-    assert.deepEqual(gestures.map(g=>g.step),["select","panel","command"]);
+    assert.deepEqual(gestures.map(g=>g.step),["select","panel","page","command"]);
     assert.ok(gestures[0].t>=2000 && gestures.at(-1).t<8000);
 });
 
@@ -651,8 +651,8 @@ test("site searches follow newly surveyed ground and a restored survey with the 
 });
 
 test("every purchase pays a new menu step even with a retained selection, including rejected placements",()=>{
-    for (const [kind,panel,fresh] of [["build","construction",["panel","building-symbol","command"]],
-            ["research","research",["panel","command"]],["produce","production",["panel","command"]]]) {
+    for (const [kind,panel,fresh] of [["build","construction",["panel","page","building-symbol","command"]],
+            ["research","research",["panel","page","command"]],["produce","production",["panel","page","command"]]]) {
         const s=stock(), a=s.engine;
         if (kind==="build") s.own.push(s.unit(10));
         else s.buildings.push(s.building(10,kind==="research"?a.RESEARCH_LAB:a.FACTORY));
@@ -668,7 +668,7 @@ test("every purchase pays a new menu step even with a retained selection, includ
             for (let t=1000*attempt;t<1000*(attempt+1);t+=100) s.tick(t,true);
         }
         const events=s.gestures();
-        assert.deepEqual(events.filter(g=>g.action===1).map(g=>g.step),["select",...fresh]);
+        assert.deepEqual(events.filter(g=>g.action===1).map(g=>g.step),["select","panel",...(kind==="research"?[]:["show-all"]),...fresh.slice(1)]);
         assert.deepEqual(events.filter(g=>g.action===2).map(g=>g.step),fresh);
         assert.deepEqual(events.filter(g=>g.step==="panel").map(g=>g.panel),[panel,panel]);
         assert.equal(events.at(-1).result,true);
@@ -688,7 +688,7 @@ test("every scout destination pays Alt and a click, even with the same selection
         for (let at=t;at<=t+400;at+=100) s.tick(at,true);
     }
     assert.deepEqual(s.gestures().map(g=>g.step),["select","alt","command","alt","command"]);
-    assert.ok(s.gestures().every(g=>g.controls===2));
+    assert.ok(s.gestures().every(g=>g.controls===3));
     assert.deepEqual(s.calls.map(c=>[c[0],c[3]]),[[200,a.DORDER_SCOUT],[600,a.DORDER_SCOUT]]);
     a.trSubmit(s.intent("normal","move",[10]));
     s.tick(1000,true);
@@ -731,4 +731,33 @@ test("equal priority respects submission time and sequence even if a later order
     a.trSubmit(s.intent("third","move",[10],{expires:2000}));
     for (let t=100;t<=1000;t+=100) s.tick(t,true);
     assert.deepEqual(s.completed,[["first",true],["second",true],["third",true]]);
+});
+test("a paid page is local to the current transaction and the shared filter resets on load",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10));
+    const i=s.intent("house","build",[10],{x:15,y:15,stat:"A0LightFactory"});
+    a.trSubmit(i); s.tick(0,true);
+    a.trSurvey.terrain={"15,15":0};
+    for (let t=100;t<=700;t+=100) s.tick(t,true);
+    assert.deepEqual(s.gestures().map(v=>v.step),["select","panel","show-all","page","building-symbol","command"]);
+    const m=a.trMotor;
+    assert.equal(m.allItems,true);
+    assert.equal(m.pageAction,m.action);
+    m.action++;
+    assert.equal(a.trExecutableStep({name:"building-symbol"},i,{}),false);
+    assert.equal(a.trExecutableStep({name:"command"},i,{}),false);
+    a.trMotorLoad();
+    assert.equal(a.trMotor.allItems,false);
+    assert.equal(a.trMotor.pageAction,null);
+});
+test("an unknown design pays a tab on each list before choosing a component",()=>{
+    const s=stock(), a=s.engine;
+    s.buildings.push(s.building(10,a.HQ),s.building(11,a.FACTORY));
+    const design={body:"Body1REC",prop:"wheeled01",turret:"MG1Mk1",name:"MG"};
+    a.trSubmit(s.intent("first","produce",[11],{design,expires:13000}));
+    for(let t=0;t<=6600;t+=100)s.tick(t,true);
+    assert.deepEqual(s.gestures().map(v=>v.step),["select","design","show-all","template-page","new-design",
+        "body-page","body","propulsion-page","propulsion","turret-class","turret-page","turret",
+        "confirm-design","close-design","panel","page","command"]);
+    assert.equal(s.calls.length,1);
 });

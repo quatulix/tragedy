@@ -10,7 +10,7 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 ### Standard player results
 
-The standard player pays for a [new menu](validation/strength-2026-12-19/fresh_menus.md) on every purchase and a separate [Alt key and target click](validation/strength-2026-12-19/scout_inputs.md) for scouting. The [earlier paired leagues](validation/strength-2026-12-19/README.md) measured earlier controls. Their Elo estimates do not apply to the current release.
+The standard player pays for a [new menu](validation/strength-2026-12-19/fresh_menus.md) and a [list tab](validation/strength-2026-12-19/pages.md) on every purchase. Scouting requires a separate [Alt key and target click](validation/strength-2026-12-19/scout_inputs.md). The [earlier paired leagues](validation/strength-2026-12-19/README.md) measured earlier controls. Their Elo estimates do not apply to the current release.
 
 ### TRAGEDY: UNLEASHED
 

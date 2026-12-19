@@ -1,0 +1,1347 @@
+{
+  "method": "Functional checks in Warzone 2100 4.7.0 using the original scripts of the listed release. Script-specific checks use their original fixtures and observers. These are isolated functional tests with no league scores.",
+  "runs": [
+    {
+      "build": "harbor3",
+      "sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "version": "4.7.0",
+      "passes": 14,
+      "results": {
+        "coordination": {
+          "scenario": "coordination",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+          "evidence": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4602,
+              9002
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15603,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12602,
+            "targetTile": [
+              11,
+              16
+            ]
+          },
+          "inputs": {
+            "gestures": 65,
+            "peak_second": 10,
+            "peak_minute": 42
+          },
+          "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "service": {
+          "scenario": "service",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+          "evidence": {
+            "patient": {
+              "initialHPPercent": 29.76,
+              "gestureMs": 202,
+              "nativeOrder": 14,
+              "nativeOrderSeenMs": 602,
+              "atLeast85PercentAtFacilityMs": 5102,
+              "firstNewFieldOrderMs": 78102,
+              "newOrder": "scout"
+            },
+            "aircraft": {
+              "initialHPPercent": 40,
+              "gestureMs": 502,
+              "nativeOrder": 32,
+              "nativeOrderSeenMs": 1102,
+              "atLeast85PercentAtFacilityMs": 14102,
+              "firstNewFieldOrderMs": 15102,
+              "newOrder": "scout"
+            },
+            "groundStableFromMs": 5202
+          },
+          "inputs": {
+            "gestures": 212,
+            "peak_second": 10,
+            "peak_minute": 140
+          },
+          "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "recovery": {
+          "scenario": "recovery",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+          "evidence": {
+            "openingPower": 1300,
+            "tech": 3,
+            "initialBuildings": 1,
+            "initialVehicleFactories": 0,
+            "zeroConstructorsVerifiedFromMs": 602,
+            "design": "Cyb-ComEng",
+            "productionGestureMs": 15002,
+            "constructed": "A0LightFactory",
+            "buildKey": "economy/build/A0LightFactory/10/16",
+            "engineerCompletedMs": 24702,
+            "buildGestureMs": 25202,
+            "nativeBuildObservedMs": 25602,
+            "firstCompletionByEngineer": {
+              "t": 77602,
+              "id": 160743,
+              "builder": 160739,
+              "type": 1,
+              "x": 10,
+              "y": 16
+            }
+          },
+          "inputs": {
+            "gestures": 336,
+            "peak_second": 10,
+            "peak_minute": 208
+          },
+          "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "air-profile": {
+          "scenario": "air-profile",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+          "evidence": {
+            "initialMeasuredMs": 102,
+            "initialAntiAirNeed": 0,
+            "opticalEvidenceMs": 13402,
+            "seen": [
+              "pad",
+              "vtol",
+              "vtol"
+            ],
+            "firstPositiveNeedSampleMs": 15102,
+            "antiAirNeed": 1,
+            "airProfileActiveMs": 30402
+          },
+          "inputs": {
+            "gestures": 1,
+            "peak_second": 1,
+            "peak_minute": 1
+          },
+          "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "ground-pressure": {
+          "scenario": "ground-pressure",
+          "control": {
+            "scenario": "ground-pressure",
+            "engine": "4.7.0",
+            "map": "Gamma",
+            "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+            "evidence": {
+              "firstNativeShotMs": {
+                "enemyGround1": 12503,
+                "enemyGround2": 12603
+              },
+              "firstNativeDamageSampleMs": 13602,
+              "damagedGeneratorHealth": 99,
+              "ownerIdentified": 2,
+              "firstPairAndAlarmMs": 13402,
+              "lastPairInViewMs": 17202,
+              "pairVisibilitySpanMs": 3800,
+              "immediateDefenseSampleMs": 13802,
+              "immediateDefenseNeed": 0.7,
+              "firstHighCheckMs": null,
+              "rushActiveMs": null,
+              "defenseSampleMs": 31002,
+              "defenseNeed": 0.5989165179778215
+            },
+            "inputs": {
+              "gestures": 1,
+              "peak_second": 1,
+              "peak_minute": 1
+            },
+            "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+          },
+          "candidate": {
+            "scenario": "ground-pressure",
+            "engine": "4.7.0",
+            "map": "Gamma",
+            "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+            "evidence": {
+              "firstNativeShotMs": {
+                "enemyGround1": 12503,
+                "enemyGround2": 12603
+              },
+              "firstNativeDamageSampleMs": 13102,
+              "damagedGeneratorHealth": 99,
+              "ownerIdentified": 2,
+              "firstPairAndAlarmMs": 13402,
+              "lastPairInViewMs": 17202,
+              "pairVisibilitySpanMs": 3800,
+              "immediateDefenseSampleMs": 13402,
+              "immediateDefenseNeed": 0.72,
+              "firstHighCheckMs": 20402,
+              "rushActiveMs": 30402,
+              "defenseSampleMs": 31002,
+              "defenseNeed": 0.8471476638620496
+            },
+            "inputs": {
+              "gestures": 1,
+              "peak_second": 1,
+              "peak_minute": 1
+            },
+            "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+          }
+        },
+        "traffic": {
+          "scenario": "traffic",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "4453fb6d2fca62f8d627bf0e34bb5a21774637b1701393a22afc137f1b32e292",
+          "evidence": {
+            "vehicles": 12,
+            "initialTiles": 1,
+            "order": "scout",
+            "destination": [
+              6,
+              94
+            ],
+            "cameraInputs": 8,
+            "altInputs": 1,
+            "orderMs": 4702,
+            "selectionAndOrderInputs": 14,
+            "allEightTilesAwayMs": 21602,
+            "totalInputs": 22
+          },
+          "inputs": {
+            "gestures": 22,
+            "peak_second": 10,
+            "peak_minute": 22
+          },
+          "releasePackageSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "recon": {
+          "engine": "4.7.0",
+          "engineSHA256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "releaseSHA256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+          "map": "Gamma",
+          "scenes": [
+            {
+              "scene": "air",
+              "emitterTile": [
+                22,
+                18
+              ],
+              "initialBlipCell": {
+                "x": 22,
+                "y": 18
+              },
+              "nativePartialMs": 202,
+              "nativePartialAtAssignment": true,
+              "firstRadarMs": 802,
+              "assignedMs": 8202,
+              "initialScout": [
+                29,
+                26,
+                100
+              ],
+              "distinctReserve": [
+                5,
+                16,
+                100
+              ],
+              "moveAcceptedMs": 8902,
+              "peakInputsPerSecond": 10,
+              "peakInputsPerMinute": 43,
+              "paidSteps": [
+                {
+                  "ms": 8602,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8702,
+                  "action": "select",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8802,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8902,
+                  "action": "command",
+                  "kind": "move"
+                },
+                {
+                  "ms": 13202,
+                  "action": "command",
+                  "kind": "hold"
+                },
+                {
+                  "ms": 13702,
+                  "action": "camera",
+                  "kind": "look"
+                }
+              ],
+              "outcome": "optical-contact",
+              "actualTravelMs": 11002,
+              "holdAcceptedMs": 13202,
+              "lookAcceptedMs": 13702,
+              "nativeFullMsNearTicket": 14402,
+              "firstOpticalTicketMs": 14502,
+              "confirmedMs": 14902
+            },
+            {
+              "scene": "blocked",
+              "emitterTile": [
+                22,
+                18
+              ],
+              "initialBlipCell": {
+                "x": 22,
+                "y": 18
+              },
+              "nativePartialMs": 202,
+              "nativePartialAtAssignment": true,
+              "firstRadarMs": 802,
+              "assignedMs": 8202,
+              "initialScout": [
+                9,
+                17,
+                100
+              ],
+              "distinctReserve": [
+                5,
+                16,
+                100
+              ],
+              "moveAcceptedMs": 8902,
+              "peakInputsPerSecond": 8,
+              "peakInputsPerMinute": 18,
+              "paidSteps": [
+                {
+                  "ms": 8602,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8702,
+                  "action": "select",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8802,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8902,
+                  "action": "command",
+                  "kind": "move"
+                }
+              ],
+              "outcome": "blocked",
+              "endedMs": 18702,
+              "displacementTiles": 0,
+              "opticalTickets": 0
+            }
+          ]
+        },
+        "savegame": {
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+          "source_save": {
+            "t": 60802,
+            "f": 165089,
+            "design": [
+              "Body1REC",
+              "wheeled01",
+              []
+            ]
+          },
+          "next_native_save": {
+            "t": 63002
+          },
+          "completed": {
+            "t": 71102,
+            "f": 165089,
+            "id": 165177,
+            "design": [
+              "Body1REC",
+              "wheeled01",
+              []
+            ]
+          },
+          "factory_before": {
+            "template": 226160,
+            "timeStarted": 60802,
+            "buildPointsRemaining": 307
+          },
+          "factory_after": {
+            "template": 226160,
+            "timeStarted": 60802,
+            "buildPointsRemaining": 241
+          },
+          "trTick": {
+            "before": {
+              "calls": 608,
+              "frame": 60902,
+              "functionRestoreInfo": {
+                "function": "trTick",
+                "stringArg": ""
+              },
+              "me": 1,
+              "ms": 100,
+              "scriptName": "tragedy",
+              "timerID": 4,
+              "timerName": "trTick",
+              "type": 0
+            },
+            "after": {
+              "calls": 630,
+              "frame": 63102,
+              "functionRestoreInfo": {
+                "function": "trTick",
+                "stringArg": ""
+              },
+              "me": 1,
+              "ms": 100,
+              "scriptName": "tragedy",
+              "timerID": 4,
+              "timerName": "trTick",
+              "type": 0
+            }
+          },
+          "before_gestures": 9,
+          "after_gestures": 25,
+          "premature_repeat_orders": 0
+        },
+        "ground": {
+          "case": "ground",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 180,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 70,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "vtol": {
+          "case": "vtol",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 180,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 70,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "satellite": {
+          "case": "satellite",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 185,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 75,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "blip": {
+          "case": "blip",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": false,
+              "native_visibility": 122,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 4702,
+              "visible_enemy": false,
+              "native_visibility": 122,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 47,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 0,
+              "radar_cell": false,
+              "remembered_oil": false
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "ecm": {
+          "case": "ecm",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": false,
+              "native_visibility": 127,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": false,
+              "native_visibility": 127,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 52,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 0,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec"
+        },
+        "derrick": {
+          "case": "derrick",
+          "samples": [
+            {
+              "time": 2502,
+              "native_derrick_exists": true,
+              "native_derrick_visibility": 255,
+              "native_free_oil_exists": false,
+              "native_free_oil_visibility": null,
+              "identified_derrick": true,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 4702,
+              "native_derrick_exists": true,
+              "native_derrick_visibility": 255,
+              "native_free_oil_exists": false,
+              "native_free_oil_visibility": null,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 6902,
+              "native_derrick_exists": false,
+              "native_derrick_visibility": null,
+              "native_free_oil_exists": true,
+              "native_free_oil_visibility": 0,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 9102,
+              "native_derrick_exists": false,
+              "native_derrick_visibility": null,
+              "native_free_oil_exists": true,
+              "native_free_oil_visibility": 255,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": false,
+              "blocked": false,
+              "optically_free": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "90ca24b53929f7e64bd672c5f6921813c3443806f84934237b6c0659fcb19e63",
+          "package_sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+          "lifecycle": {
+            "first_identification_ms": 1402,
+            "last_blocked_ms": 8402,
+            "first_optically_free_ms": 8502,
+            "continuous_blocked_ticks": 71
+          }
+        }
+      }
+    },
+    {
+      "build": "levy3",
+      "sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "version": "4.7.0",
+      "passes": 14,
+      "results": {
+        "coordination": {
+          "scenario": "coordination",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+          "evidence": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4602,
+              9002
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15603,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12102,
+            "targetTile": [
+              11,
+              16
+            ]
+          },
+          "inputs": {
+            "gestures": 65,
+            "peak_second": 10,
+            "peak_minute": 42
+          },
+          "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "service": {
+          "scenario": "service",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+          "evidence": {
+            "patient": {
+              "initialHPPercent": 29.76,
+              "gestureMs": 202,
+              "nativeOrder": 14,
+              "nativeOrderSeenMs": 602,
+              "atLeast85PercentAtFacilityMs": 5102,
+              "firstNewFieldOrderMs": 78102,
+              "newOrder": "scout"
+            },
+            "aircraft": {
+              "initialHPPercent": 40,
+              "gestureMs": 502,
+              "nativeOrder": 32,
+              "nativeOrderSeenMs": 1102,
+              "atLeast85PercentAtFacilityMs": 14102,
+              "firstNewFieldOrderMs": 15102,
+              "newOrder": "scout"
+            },
+            "groundStableFromMs": 5202
+          },
+          "inputs": {
+            "gestures": 212,
+            "peak_second": 10,
+            "peak_minute": 140
+          },
+          "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "recovery": {
+          "scenario": "recovery",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+          "evidence": {
+            "openingPower": 1300,
+            "tech": 3,
+            "initialBuildings": 1,
+            "initialVehicleFactories": 0,
+            "zeroConstructorsVerifiedFromMs": 602,
+            "design": "Cyb-ComEng",
+            "productionGestureMs": 15002,
+            "constructed": "A0LightFactory",
+            "buildKey": "economy/build/A0LightFactory/10/16",
+            "engineerCompletedMs": 24702,
+            "buildGestureMs": 25202,
+            "nativeBuildObservedMs": 25602,
+            "firstCompletionByEngineer": {
+              "t": 77602,
+              "id": 160745,
+              "builder": 160741,
+              "type": 1,
+              "x": 10,
+              "y": 16
+            }
+          },
+          "inputs": {
+            "gestures": 336,
+            "peak_second": 10,
+            "peak_minute": 208
+          },
+          "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "air-profile": {
+          "scenario": "air-profile",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+          "evidence": {
+            "initialMeasuredMs": 102,
+            "initialAntiAirNeed": 0,
+            "opticalEvidenceMs": 13402,
+            "seen": [
+              "pad",
+              "vtol",
+              "vtol"
+            ],
+            "firstPositiveNeedSampleMs": 15102,
+            "antiAirNeed": 1,
+            "airProfileActiveMs": 30402
+          },
+          "inputs": {
+            "gestures": 1,
+            "peak_second": 1,
+            "peak_minute": 1
+          },
+          "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "ground-pressure": {
+          "scenario": "ground-pressure",
+          "control": {
+            "scenario": "ground-pressure",
+            "engine": "4.7.0",
+            "map": "Gamma",
+            "productionTreeSHA256": "0b04cc63a60abd107925d0cf820c7970200e3df4356f9d58bed8a2cabea2d479",
+            "evidence": {
+              "firstNativeShotMs": {
+                "enemyGround1": 12503,
+                "enemyGround2": 12603
+              },
+              "firstNativeDamageSampleMs": 13102,
+              "damagedGeneratorHealth": 99,
+              "ownerIdentified": 2,
+              "firstPairAndAlarmMs": 13402,
+              "lastPairInViewMs": 17202,
+              "pairVisibilitySpanMs": 3800,
+              "immediateDefenseSampleMs": 13802,
+              "immediateDefenseNeed": 0.7,
+              "firstHighCheckMs": null,
+              "rushActiveMs": null,
+              "defenseSampleMs": 31002,
+              "defenseNeed": 0.5989165179778215
+            },
+            "inputs": {
+              "gestures": 1,
+              "peak_second": 1,
+              "peak_minute": 1
+            },
+            "releasePackageSHA256": "492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3"
+          },
+          "candidate": {
+            "scenario": "ground-pressure",
+            "engine": "4.7.0",
+            "map": "Gamma",
+            "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+            "evidence": {
+              "firstNativeShotMs": {
+                "enemyGround1": 12503,
+                "enemyGround2": 12603
+              },
+              "firstNativeDamageSampleMs": 13102,
+              "damagedGeneratorHealth": 99,
+              "ownerIdentified": 2,
+              "firstPairAndAlarmMs": 13402,
+              "lastPairInViewMs": 17202,
+              "pairVisibilitySpanMs": 3800,
+              "immediateDefenseSampleMs": 13402,
+              "immediateDefenseNeed": 0.72,
+              "firstHighCheckMs": 20402,
+              "rushActiveMs": 30402,
+              "defenseSampleMs": 31002,
+              "defenseNeed": 0.8455951504376928
+            },
+            "inputs": {
+              "gestures": 1,
+              "peak_second": 1,
+              "peak_minute": 1
+            },
+            "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+          }
+        },
+        "traffic": {
+          "scenario": "traffic",
+          "engine": "4.7.0",
+          "map": "Gamma",
+          "productionTreeSHA256": "84714aa5bbf476fc975246b84e3990ffc2b7b6761b882fbc9f380eb21b9062d8",
+          "evidence": {
+            "vehicles": 12,
+            "initialTiles": 1,
+            "order": "scout",
+            "destination": [
+              6,
+              94
+            ],
+            "cameraInputs": 8,
+            "altInputs": 1,
+            "orderMs": 4702,
+            "selectionAndOrderInputs": 14,
+            "allEightTilesAwayMs": 21602,
+            "totalInputs": 22
+          },
+          "inputs": {
+            "gestures": 22,
+            "peak_second": 10,
+            "peak_minute": 22
+          },
+          "releasePackageSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "recon": {
+          "engine": "4.7.0",
+          "engineSHA256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "releaseSHA256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507",
+          "map": "Gamma",
+          "scenes": [
+            {
+              "scene": "air",
+              "emitterTile": [
+                22,
+                18
+              ],
+              "initialBlipCell": {
+                "x": 22,
+                "y": 18
+              },
+              "nativePartialMs": 202,
+              "nativePartialAtAssignment": true,
+              "firstRadarMs": 802,
+              "assignedMs": 8202,
+              "initialScout": [
+                29,
+                26,
+                100
+              ],
+              "distinctReserve": [
+                5,
+                16,
+                100
+              ],
+              "moveAcceptedMs": 8902,
+              "peakInputsPerSecond": 10,
+              "peakInputsPerMinute": 43,
+              "paidSteps": [
+                {
+                  "ms": 8602,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8702,
+                  "action": "select",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8802,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8902,
+                  "action": "command",
+                  "kind": "move"
+                },
+                {
+                  "ms": 13202,
+                  "action": "command",
+                  "kind": "hold"
+                },
+                {
+                  "ms": 13702,
+                  "action": "camera",
+                  "kind": "look"
+                }
+              ],
+              "outcome": "optical-contact",
+              "actualTravelMs": 11002,
+              "holdAcceptedMs": 13202,
+              "lookAcceptedMs": 13702,
+              "nativeFullMsNearTicket": 14402,
+              "firstOpticalTicketMs": 14502,
+              "confirmedMs": 14902
+            },
+            {
+              "scene": "blocked",
+              "emitterTile": [
+                22,
+                18
+              ],
+              "initialBlipCell": {
+                "x": 22,
+                "y": 18
+              },
+              "nativePartialMs": 202,
+              "nativePartialAtAssignment": true,
+              "firstRadarMs": 802,
+              "assignedMs": 8202,
+              "initialScout": [
+                9,
+                17,
+                100
+              ],
+              "distinctReserve": [
+                5,
+                16,
+                100
+              ],
+              "moveAcceptedMs": 8902,
+              "peakInputsPerSecond": 8,
+              "peakInputsPerMinute": 18,
+              "paidSteps": [
+                {
+                  "ms": 8602,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8702,
+                  "action": "select",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8802,
+                  "action": "camera",
+                  "kind": "move"
+                },
+                {
+                  "ms": 8902,
+                  "action": "command",
+                  "kind": "move"
+                }
+              ],
+              "outcome": "blocked",
+              "endedMs": 18702,
+              "displacementTiles": 0,
+              "opticalTickets": 0
+            }
+          ]
+        },
+        "savegame": {
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507",
+          "source_save": {
+            "t": 60802,
+            "f": 165089,
+            "design": [
+              "Body1REC",
+              "wheeled01",
+              []
+            ]
+          },
+          "next_native_save": {
+            "t": 63002
+          },
+          "completed": {
+            "t": 71102,
+            "f": 165089,
+            "id": 165177,
+            "design": [
+              "Body1REC",
+              "wheeled01",
+              []
+            ]
+          },
+          "factory_before": {
+            "template": 226160,
+            "timeStarted": 60802,
+            "buildPointsRemaining": 307
+          },
+          "factory_after": {
+            "template": 226160,
+            "timeStarted": 60802,
+            "buildPointsRemaining": 241
+          },
+          "trTick": {
+            "before": {
+              "calls": 608,
+              "frame": 60902,
+              "functionRestoreInfo": {
+                "function": "trTick",
+                "stringArg": ""
+              },
+              "me": 1,
+              "ms": 100,
+              "scriptName": "tragedy",
+              "timerID": 4,
+              "timerName": "trTick",
+              "type": 0
+            },
+            "after": {
+              "calls": 630,
+              "frame": 63102,
+              "functionRestoreInfo": {
+                "function": "trTick",
+                "stringArg": ""
+              },
+              "me": 1,
+              "ms": 100,
+              "scriptName": "tragedy",
+              "timerID": 4,
+              "timerName": "trTick",
+              "type": 0
+            }
+          },
+          "before_gestures": 9,
+          "after_gestures": 25,
+          "premature_repeat_orders": 0
+        },
+        "ground": {
+          "case": "ground",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 180,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 70,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "vtol": {
+          "case": "vtol",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 180,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 70,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "satellite": {
+          "case": "satellite",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": true,
+              "native_visibility": 255,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 185,
+              "radar_cell": false,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 75,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "blip": {
+          "case": "blip",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": false,
+              "native_visibility": 122,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 4702,
+              "visible_enemy": false,
+              "native_visibility": 122,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 47,
+              "radar_cell": true,
+              "remembered_oil": false
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 0,
+              "radar_cell": false,
+              "remembered_oil": false
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "ecm": {
+          "case": "ecm",
+          "samples": [
+            {
+              "time": 2502,
+              "visible_enemy": false,
+              "native_visibility": 127,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 4702,
+              "visible_enemy": false,
+              "native_visibility": 127,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 6902,
+              "visible_enemy": false,
+              "native_visibility": 52,
+              "radar_cell": true,
+              "remembered_oil": true
+            },
+            {
+              "time": 9102,
+              "visible_enemy": false,
+              "native_visibility": 0,
+              "radar_cell": false,
+              "remembered_oil": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+        },
+        "derrick": {
+          "case": "derrick",
+          "samples": [
+            {
+              "time": 2502,
+              "native_derrick_exists": true,
+              "native_derrick_visibility": 255,
+              "native_free_oil_exists": false,
+              "native_free_oil_visibility": null,
+              "identified_derrick": true,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 4702,
+              "native_derrick_exists": true,
+              "native_derrick_visibility": 255,
+              "native_free_oil_exists": false,
+              "native_free_oil_visibility": null,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 6902,
+              "native_derrick_exists": false,
+              "native_derrick_visibility": null,
+              "native_free_oil_exists": true,
+              "native_free_oil_visibility": 0,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": true,
+              "blocked": true,
+              "optically_free": false
+            },
+            {
+              "time": 9102,
+              "native_derrick_exists": false,
+              "native_derrick_visibility": null,
+              "native_free_oil_exists": true,
+              "native_free_oil_visibility": 255,
+              "identified_derrick": false,
+              "remembered_site": true,
+              "contested": false,
+              "blocked": false,
+              "optically_free": true
+            }
+          ],
+          "engine_sha256": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+          "observe_sha256": "fbf7f16cddb40a628d3575e401f6c582925ea1adbeb8135e56f2480fc9c227df",
+          "package_sha256": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507",
+          "lifecycle": {
+            "first_identification_ms": 1402,
+            "last_blocked_ms": 8402,
+            "first_optically_free_ms": 8502,
+            "continuous_blocked_ticks": 71
+          }
+        }
+      }
+    }
+  ]
+}

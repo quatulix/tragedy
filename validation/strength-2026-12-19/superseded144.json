@@ -1,0 +1,1740 @@
+{
+  "utc": "2026-12-19T11:05:16.388884+00:00",
+  "reason": "Stock 4.7.0 lists contain at most 12 research icons per page. The current controller charged fresh menus and the scout modifier but did not cover later pages. The pre-specified comparisons using this controller are all superseded, regardless of partial results. The historical control and separate diagnostic runs remain outside scoring. See sample143.json for the lower bound.",
+  "batches": {
+    "full116": {
+      "runs": {
+        "full116-levy": {
+          "planned": 84,
+          "completed": 41,
+          "plan": "601d0b6ed599e4f8fd40a845f4821f7ae5a6afdacefd12f74625746c9ca9d493",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1931956720,
+              "match": "89078b682effddc03d6bf96c2eb8c15fa462920c1a489db67fac239c1f5b8c63",
+              "sha256": "8ceedc061616a2fa28d43b23288b12b9c365cdf2041cd483b29c5798fc486c80"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "215ddd9c175d64a9f6399b46d7bc6550775883c190104fe0e5a70c428fb3d5aa",
+              "sha256": "e444015922d87d6cdd83a64d76fe029dd61c9d4b542ef3c88a35cc37a51039c7"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "d07730647f5d69dc8f05092d09fbb043476c475d49d58b38fb191b64d03d5579",
+              "sha256": "a314c307e106fd0b0a45c02a96e6e7f677e696cc05931117e7c8f4aa000a55ad"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 639411818,
+              "match": "5c5029ea011cdd9c98cdd37a1f06b600ac53f25b17c96a9bc1c45d796e8192ad",
+              "sha256": "fbafe678232834b3f66e6c00feacc1659e6bfc8505b801246dafa7b061691c1d"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "1ed27015a33ff8467b4786c152ccd4e2c8f1627f27d094537211a087cec8451a",
+              "sha256": "33bddd9f4d529b68ce8baba95ffdab91d5dd29679d50aecb41034ace46976f2d"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 639411818,
+              "match": "5de7f42fb1e354c91fd5efefc9934e7d0573e5238d593abe1229678f0073913f",
+              "sha256": "d5471f345c33b14fa4b3d0fd2fb384f9482645f83a19d064f76927f564fdf42d"
+            },
+            {
+              "game": 7,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "b8251cfdeac27b7a83fba21765483bb3b28bf5424b1e9f9a383a616b5f71ace9",
+              "sha256": "809324e2a2e1bef80c7056524d4be5ff952460b2153abcdedbc1fb6543e56811"
+            },
+            {
+              "game": 8,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1931956720,
+              "match": "3aa86f04daa32b17402118027be517b777303c5bde7d749421224deb89cf1712",
+              "sha256": "770c40f9caed412323eb23ff5bb93cb228f417612c76c8b7a3f6c770d07e97f2"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1447422988,
+              "match": "fc1a7d8b50aacf522e77c2a90acd7c5eed0f8bac26fc12196c54dc55e4a87ca8",
+              "sha256": "fee463c43715a9985e97a24d73f19d1ac6329168d5053d222d5aebf76977d49c"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 183494455,
+              "match": "ebe90e4def2695ba543c5caddfb54dcc02d23c4283272a053f286f9de19ecc19",
+              "sha256": "fbd990e34dd493f209edac3735b3dfd3b679b71e77777f421c5441dfb2b077de"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 127259806,
+              "match": "a388bd17983ac84d10e556ec651d62a45bdc1ea52b455a6458a1a7fbf63a4db2",
+              "sha256": "891172c2152ef3fcb858628c7b03082a90675f3dc77deb9a3f4df12e594f8cf5"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 619319994,
+              "match": "df4da95d919e267116b89b2dc1b6b34ed0fdcc24c8f52ec6e3327fae0990cba9",
+              "sha256": "7f1e46516f8e8cd82a7f50b4f572ea9274104a51a721bd386a2109ee23714b9f"
+            },
+            {
+              "game": 13,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 2087897727,
+              "match": "dc7fb44b241d66d2c493d2abc0f552c2ff4ad6db5ac485c62fac0885bda297e7",
+              "sha256": "6d624343dc4a44c0534b8d87c3d838a555ac56c5e0b6fe6d1a964eda74a8680e"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1935751973,
+              "match": "04fc05705cbf0369dfb2e05da030ae9e8cb526e511176196e369ba88dd082f1f",
+              "sha256": "51a7841d0086c662318c7ebc703c4685c1c46b2164be2d88eebd8eb3bdf99d5d"
+            },
+            {
+              "game": 15,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1542010820,
+              "match": "7c0bb739e05525333752fd5f8cd03af5f5ab876352fa8f214b79e02d9c365813",
+              "sha256": "cc5cf26cba0361a27c5a887792271b690cbc58b9ee01b0c1723d7980555bf344"
+            },
+            {
+              "game": 16,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1898674950,
+              "match": "d4f55c2b16a5e8a6d38b02f9de2996e7c16985a862b222bfe9c859e9240cbd2f",
+              "sha256": "cecb00dda2072284565a9df912013788da973c832b80473af80ddfb9534f191b"
+            },
+            {
+              "game": 17,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 421247789,
+              "match": "375c9e22bca3c96e11bd6821dbf8809662f1d310bd2b717921be300ce2804a0a",
+              "sha256": "d9a417660395570e618774ac7f5504fa5d26b04fde9e2c13b3a447ad696f879a"
+            },
+            {
+              "game": 18,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 596968313,
+              "match": "f2c752aa963b160b63cbddd3aa642c68e69e8d3e11b2e0a0fda5f9b997c6f25a",
+              "sha256": "51adc61cc40721afde58f8cdbfb6eaa79cf1e666e2c94d958f7aed9aeaaa57da"
+            },
+            {
+              "game": 19,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1835208928,
+              "match": "84b1cfd2b7df85c1fdf210fc451055be77b00ddd8faec23152fbd47aa0bd2756",
+              "sha256": "efabbf192858b7a3d4b894d05c8403cca71e698fc096c7b21a858bf986930b09"
+            },
+            {
+              "game": 20,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 2077829362,
+              "match": "91663dd1f270ecae10a313b739db3f33e35283a22dcc8ec0a21d698179a77ed7",
+              "sha256": "281dc20cacb8861f9ca6b9ed70692c4a77b2afb76442967738deac21656280a3"
+            },
+            {
+              "game": 21,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 760848375,
+              "match": "bf2e621143649c30b9eaf698f037f56c69d8813fd2f253800538d3748f6f510b",
+              "sha256": "79da8fdbc81301cbf59b016bcabab213c2b7375c9f8cbd9d37923c83f056c3ac"
+            },
+            {
+              "game": 22,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 415623021,
+              "match": "e580d6127fe59df38f6d605922cfbc460497760731dc81be38af3f6674b0d904",
+              "sha256": "c0b917b11d7f531c64a281c545f998b064ae9900b162cb51a2405c2508e2f623"
+            },
+            {
+              "game": 23,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1926663685,
+              "match": "3eed1c5384cc3cd6b64bf3cb0b6a78c094d9ddc01a9c2102c76733bd5fa77c0a",
+              "sha256": "d3ef9eacb59769819435c6384d658b676256e8eba0b18c8d3393b6778ba30d78"
+            },
+            {
+              "game": 24,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 910334985,
+              "match": "13020ba8f4d7dfd761bee9d8b8b16fd28cf29bb855af1868441b69578dd79414",
+              "sha256": "61cf0aff953d5bf6266bca7f7bfc166b587060bd7fdd9f4b5f9b55756de09d65"
+            },
+            {
+              "game": 26,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1531498989,
+              "match": "427c1ba886f81e90a140816e3595a891bc64c6255409871bc69cc095adf66ed3",
+              "sha256": "af6a474acd730a7a587213d00a3f65be5f67db536054e5cdb41b65a91bc8b4f4"
+            },
+            {
+              "game": 27,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1488049816,
+              "match": "82db570bbe4ae6987879dc3daf989685725ad2b195e028f2af1677f459c5e448",
+              "sha256": "67efb9710d3566ab4584fa4da96cf2db73141f8bd65b2b3102a66d099b323ce9"
+            },
+            {
+              "game": 28,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1004989614,
+              "match": "ad55329efea29a55557fee5327a3216aa37cc96fad55a3b707555ec6edf22c6b",
+              "sha256": "070509c059fe32026c2e88fe46711450789148150f507b8331cf1b4de2cb610b"
+            },
+            {
+              "game": 29,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 227546554,
+              "match": "b794398fef87e00f16cd7dcaee612dcee9d6d3954a8296c45ebb8b07c6a46fa0",
+              "sha256": "0b2e49ddc8ad8c5b028844137cb5d6719b4a5992bdda824870dd03680787d347"
+            },
+            {
+              "game": 30,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 290640783,
+              "match": "e9f73be2ce3715f4fd8d6b1bede889223232eb385115679efa3e14cc919a64e2",
+              "sha256": "e07d0aaf34ca0db5001458e5825e6b3c3583cfa3616010595cc03b10e336a596"
+            },
+            {
+              "game": 31,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 352304444,
+              "match": "e472b27d92ec9390c945604c3bdb5e763e88034a6763b7a5e93ccd778aafce82",
+              "sha256": "e245db8a5bb144d2862bcf89a6afe7810c8a817dc63022d99ed4db6b39de68f5"
+            },
+            {
+              "game": 32,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 853685798,
+              "match": "1d6ad97c8f6eb4ec894deb23259f3e29ea03d4694fe395737545c88952ed4db1",
+              "sha256": "0689b4ecdea1d5f2d3a43365f9d6691e269ac47172978c48079f5da62f6cff92"
+            },
+            {
+              "game": 33,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1444612212,
+              "match": "44a09903d1d731b3d2c4519cce8caccf4b521a9556f80389d4c950887923a3a3",
+              "sha256": "0c2bb6c29b6467ee151bcb0bde7a7be3d4cb0721cb2a90f49511c95e67c19526"
+            },
+            {
+              "game": 34,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 2039308955,
+              "match": "4ebd62df1c343d91c92085570184bfdd2cb3aa747fff3495487deb86cd8580bb",
+              "sha256": "a48cf33ca59facd644426d84b2252ff026f92e456982bad985994517c2931ed3"
+            },
+            {
+              "game": 35,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1711876310,
+              "match": "3a227f0e1330ea7895a6f2769e4117274baf1b4d11f45b33cbf678bd6c29c871",
+              "sha256": "d0e64b58d4162c19e6f733b0e3d39a0190844411eda55bdc922149a8c11b2884"
+            },
+            {
+              "game": 36,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 842997623,
+              "match": "bbd4ed4b5cc68b2af48f7cf018338a62629fa137fff6d461dcd03b0582c98f45",
+              "sha256": "b37196af5c01c653d73e2f317bc792a589fc356242314881c52931b2e42540bd"
+            },
+            {
+              "game": 37,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 732725598,
+              "match": "12572927760215669bfd788a17b8eee3c1eda9af7f15acd315946a45a89658bd",
+              "sha256": "081fb91e7c71bed3f9ec721ec6ffa14220b02f52bb0c22153cbc241640d5b9aa"
+            },
+            {
+              "game": 38,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 279806554,
+              "match": "2380f41b65ab879c709eceef536b9e89dae24654d55f21f86c4cc0f198fd84b1",
+              "sha256": "9b363383c7da4b442c08c344ecc0ebacd00679eef927efc7fad05e2f53f3f663"
+            },
+            {
+              "game": 39,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 575654297,
+              "match": "379938d1f90f86c472644a4db9468b7fc752690bece9d8adf5755d01c147b406",
+              "sha256": "d2c8cc0cc52c6fe0906d60a52c7cdd669e9cfd1714988f4b0354b00d235f09be"
+            },
+            {
+              "game": 40,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 743565687,
+              "match": "e00491251ba3f13e60b6c0962a633704367e05a6c67abb29eb3482db7d6b9480",
+              "sha256": "3a90fa3bbeac738c9852fb4ad429d11a874905a0e6d88d4f5097fd1e51dc689d"
+            },
+            {
+              "game": 41,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 748842936,
+              "match": "1fe336d39c39137b8a9b6dd0e98ca4c7ab5a015af331bbdf55277dc0e37c02f8",
+              "sha256": "65462be009317c3e36a1a923b6630c96f5eb346b8972c7440f13df218bbfea72"
+            },
+            {
+              "game": 42,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 815042637,
+              "match": "b06fb4bc5bc7af42124e07ed85b8d712257a28294c9beabd4dc2ab7cdcbffc1d",
+              "sha256": "ae7058da79af8e46d82b98c2f4fc62b35b59aca510ad6cce4739af107e0012a9"
+            }
+          ]
+        },
+        "full116-harbor": {
+          "planned": 84,
+          "completed": 40,
+          "plan": "7c6c7a1100f969feab3fe27e22dbd0098b79e5f5e4af2b09e1aac075c00dccef",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "715122c165854875ade8cb40bc68579201f1bbccb1a1da5c0d66ea63cdadb9c7",
+              "sha256": "2a8fcce049393e77919e24e5b05670eff08c0b9a00b28e624d11a2907b6d033c"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "045527cef187f9eab642da1bc60261357bfedea4aa4d46a1a646d51971a6b78a",
+              "sha256": "a442df26f0a670effa40f1853b8557162b42defbe69001333929c572e09f60e3"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "a93aa01af6eadf140711b71dda3237ffec72247be74d5bb4552ce17d8db2f084",
+              "sha256": "0442c66b055aa36f6e717a437e276fa3b830514ef6b29bd7dc82762f7eadfb9f"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "f1a3a87f13f46e2ad8ff5e278835f9bcc0c32ca624a93334bca99dc4308b4725",
+              "sha256": "677cd8a4aefaea9332f04a52ec9270763108424f86b31d637cb9b8c4416067dc"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "dcaf35ada8cacaf18578746efffe197dc2f323895b973372a95cb537a649ee76",
+              "sha256": "6b2fa3da166095f3964001e7e81b7fe435a63c836dec5629671259588b1fe29b"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "89ba239e1cf86f1cb3d55116c7b89e5fa7311eab00851560b8bf68d1f2730298",
+              "sha256": "411e72e0a8e6be5dd6d14bdb358a86eea9ac5833019f2b9f3c2e48b6c392e269"
+            },
+            {
+              "game": 7,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 639411818,
+              "match": "0d641c08d36f8ae60d88e0834503ea49b14394919920dce2e630f0497fb453e1",
+              "sha256": "719f7f05f0621eaa53d6fb8cd5e9eea712bf8fd15e1fedd7231b69a5884f73b2"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "3228c5b9775b93c63abf2dba485e0518af89e31a374b3162878dad3e1ef1fac3",
+              "sha256": "1b3c83447785133ab88a497421f846cad027e20d7e01726d23965ac9f747c230"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1447422988,
+              "match": "275595dfc6693139d0fcd8971887865da7d9ad6fa34cbf6df45d3e43f78be40e",
+              "sha256": "960c7e2d901f6ce38a0d3f2609a4cc77a21eae69b9c6c73abe51ca6311f42fc1"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 183494455,
+              "match": "31d50bf19b20d9c49cbdaddedf35ef4a4dc41396264b4da35da9ad9ce605116b",
+              "sha256": "a4dfd3e16505c75870efc58c2b1dcb0564c4ac310e643a4e95b02c62201ece95"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 127259806,
+              "match": "cf22fc55cbd194c5d6e67db1cea308eeed1febfd3425f05c51f3d4ce26359451",
+              "sha256": "ffe2723a7fa5058364f067edc6a56a0656bba7416cf7e99dc3826642cfc4df66"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 619319994,
+              "match": "caa0b36f5686901bef44faee1558add82b38a2da28d331520033edfb091c25a3",
+              "sha256": "8faffc631baf82dbbe443c512042c7a502259a48cf67455cffaf96c2c858cbc5"
+            },
+            {
+              "game": 13,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 2087897727,
+              "match": "817852be2bdd12ea40a1e4a45e4dfcb38eace48353207a8fd482f5bbb0fefaf5",
+              "sha256": "aa3394f8d6bd9a170c01d6684719ee25cf9bc452d53502f332fb6d502e85ace3"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1935751973,
+              "match": "d2295aca1984eae370521e5d3a956c330ba57a8c301fad81e70e9f1985204e3e",
+              "sha256": "073991391f59671e6d1a50aca0240a44f825a960a2a58963f307d2c8c8f0c23f"
+            },
+            {
+              "game": 15,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1542010820,
+              "match": "24332fb47074133d6138d549baae36607a11e129773cd963245c31dc0a0b7750",
+              "sha256": "7f2b5164d31d8b34a38047c3de03ed520f69497815204085382108f29d0b359f"
+            },
+            {
+              "game": 16,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1898674950,
+              "match": "0f16723cc2b531c5256050dfc4e29fd995cad7fa0726a766be61b5fd8956b167",
+              "sha256": "23f50ea0bc98de7de3cc487495c5054667dc23332b527a65c64f9a79927c1f89"
+            },
+            {
+              "game": 17,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 421247789,
+              "match": "0c124f8cff001be9e0906bf6b93743cc0712f402a8b5a150e172c964076dc5e4",
+              "sha256": "790f731e10961f547ed23741d1ea70996b7a110f37157d30177690680b2c7464"
+            },
+            {
+              "game": 18,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 973926830,
+              "match": "9df36e3fb7241df169f9c6972b4d59efc23902b469e3863ada31cb85403334d9",
+              "sha256": "9d38d74765edca23f1fa8f39d497bbc1de3e0382626a5a4e553eb6ffbc9229a0"
+            },
+            {
+              "game": 19,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 520805176,
+              "match": "5d4817cd3b48650b171656db64ad65e00463635e5146b5478b376426e4cf196f",
+              "sha256": "fe02eb6455c826375a95b7db14b0f1189a3ff936d6a33305f73010ba499588f1"
+            },
+            {
+              "game": 20,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 2135109463,
+              "match": "ad274ff51a57416c2836dc95f1d024840ea6b3e9de17e8c0d4038bec3505e6da",
+              "sha256": "6bd86ebfc7baa1c56eab6c77c44507b2448b214a047bf6dfc4292c03a84e4587"
+            },
+            {
+              "game": 21,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 2021856804,
+              "match": "1ce1fef19bd780faec77ba71a410d1fcfb425f56a67f689035023c6cbc821674",
+              "sha256": "6bd3475e9ea4dcfe63401c23d7ca11eef57d5dd87b4929440ac95d0a07b6f367"
+            },
+            {
+              "game": 22,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 415623021,
+              "match": "df75239928b616e488d044f06b96f9fe6506182734427b0bf1b3ddd00b0c4b01",
+              "sha256": "79a50963f15d812350580006ba3c6a866ed856a57625364377e9faba4a53ae90"
+            },
+            {
+              "game": 23,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1926663685,
+              "match": "ed2bea750e47a9f381d537aa9c16dd0145d3f383781a626fbcef9b14f5e45865",
+              "sha256": "14a259bc18ea4a309cf879827661dc375782dd041fd863230432881709ea8a25"
+            },
+            {
+              "game": 24,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 910334985,
+              "match": "d602d96fc4038eb1bb8d2381dce1ac76148c4684770a651c0bb0e07e07dca31a",
+              "sha256": "b5623e6f9b1aa0abb4eca74daa58bcdfeb3c4ab4c1e638bf1bc1289423296122"
+            },
+            {
+              "game": 25,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1638155365,
+              "match": "23f855c00aacc168b6a0943851620b6e271fb23d3f4b640be48c5902a9069d61",
+              "sha256": "624fff871302e2125d6486567fcbefd10e73e367ec8327632ea555ce1af83f8a"
+            },
+            {
+              "game": 26,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1531498989,
+              "match": "8a0838047e85c698582b895469d0dd294f7291587805a9660c9e37d6c2a938ba",
+              "sha256": "756d48dab35ef1aa0f04540d06bc1c03bf683e932e678fe0cce782e0dde6236f"
+            },
+            {
+              "game": 27,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 2097631801,
+              "match": "a92619a0e1fa2b299e7afcafc226b145ac49f2e58eba85202a79c1f091520fd3",
+              "sha256": "9a9ade5550661932ac05c293a9e720bd24de9d3768ddb294c7e2975e4c2cd572"
+            },
+            {
+              "game": 28,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1004989614,
+              "match": "0211e53ffd4c14f5ef65015ca4bfe0c5b1c37766b2bb9eea79b08632acf42560",
+              "sha256": "6e7c4d0dde5eaed13a3fd08d8d87ad9dcb6ea168e4ec0db7bcedf41bea03a2f4"
+            },
+            {
+              "game": 29,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 227546554,
+              "match": "b0471a0c3e55417a7a7dfb524b6bd996f5e65972e74c8aa91dfdfa239398c20c",
+              "sha256": "c99f56053d7ce36e6ed066ca6ee301c46b86f00282a115ce9ac0cad15192a3d0"
+            },
+            {
+              "game": 30,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 290640783,
+              "match": "fc6303c79faf250f1ee3a554532de0e2c393cf146cab021debf0e8e8b266c1ba",
+              "sha256": "5f7a01c9a5ebb7eb9269be12ae2dad04089082b67cc8e0ba3d73521c71d0fb3a"
+            },
+            {
+              "game": 31,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 965307365,
+              "match": "66c9255059abe79017fe196b2c0025a35c157f320c5a5d46b89f794e57f6cb53",
+              "sha256": "e1c24b269bbfa5ffd9f0ae6faf56f91315dc6bb5a33ea9f7cc4b6e9beca6d7f9"
+            },
+            {
+              "game": 32,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 853685798,
+              "match": "561f71c5f1b2d64a18abc62dd20b9378238ea738e2e27d3b99975d9a2d688cf7",
+              "sha256": "2074e876a43b9beba2b2631fe0406eec0a3e9d1908407cc18343ee334d7ae85f"
+            },
+            {
+              "game": 33,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 389310624,
+              "match": "c48197fdc1582ee72466b023f2e5bc8d3b11c6802d66a3cf8200be8a52592da1",
+              "sha256": "13303ce9208d6aeb1a2e3b658272ca608a03d83bc23fca4ca7f01db6f6157d6a"
+            },
+            {
+              "game": 34,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1789374323,
+              "match": "e438e6c82d1e98ee26651c59b904fa9811df25800e257840446db01d47b58e16",
+              "sha256": "38d3c4f3610baf8bd11c7faba33ac03b9bd1bd7edc830adad3f7636fe8b9d925"
+            },
+            {
+              "game": 35,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 445762570,
+              "match": "ab025ee25da49e4bf0a4db503b15adff2a7a51c154e50ff6a94e8feee8f4fda2",
+              "sha256": "39a04857f441d2cd7947a250feba41371b6be3d07ae8f2c3473c66a0d39bf1bc"
+            },
+            {
+              "game": 36,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 294687007,
+              "match": "82bc581aa6b81211f62712ddf09edbcbb817a8f8f6fe0d48684c1f14cc203fda",
+              "sha256": "4f353be72b1f959e2f5610ac9257ab1187b9be5abc5bf5e02c841d1bee99d603"
+            },
+            {
+              "game": 37,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 732725598,
+              "match": "ff2979884574aef863ecdc8ebbd51b6237aee71f15430b872ea6249b9d95d4c1",
+              "sha256": "de489cffa11d590da2a18bb25bf0421ee897d75a94fff8c3f8a4315ffe8d83fc"
+            },
+            {
+              "game": 38,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 279806554,
+              "match": "88c60b1f8aa3b5888d3879ec149abbd2e1f56ed378cfbcd9490d536b6c0341cf",
+              "sha256": "734391c9b454e675ce3954b7e1aa450d051bf63545383fe86473f13b53b41a5b"
+            },
+            {
+              "game": 41,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 748842936,
+              "match": "b514a60b23a954812b59c466e262fb5ad3480e8dcb7bd0bfaeb986e6716060a0",
+              "sha256": "c61960c8db3a134bd8fafea881c2b2af68736c558dd3758cda22b7fa58f5aac5"
+            },
+            {
+              "game": 42,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 815042637,
+              "match": "7e660b4bf365c506849abe131b90b77805896b4430a29a91f463951777d96c8e",
+              "sha256": "0de5d8b4ac306ec3ed36f5f567d127f9a17717b244c5ce69f1bd822898dc0668"
+            }
+          ]
+        },
+        "full116-ground": {
+          "planned": 84,
+          "completed": 39,
+          "plan": "4a7603188eee211b72c185f6ac0585a78c6cec902b04b24b2a7a9bfc01b16e01",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 639411818,
+              "match": "0b3755f37613a2155dba2a01dbb48db37d31c503fd189ec8e7eba6da91c51dd7",
+              "sha256": "b7d65bf9e9737f9f71d0690feb77b016a78635e9482d9220e42bbdb8787e3c7c"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "7e189f6229bc6e1abfc39aa3ac1407dcf2288d9e09c9fea631a430310282d1a9",
+              "sha256": "3047e57bc6c0271620dae36ee2084f848d5d6807c5ea25feae319d75c6738e68"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "b5bd92b281a6e87f3753f7605937a432a55aab6bafa74c0758cd8e9903c4d532",
+              "sha256": "37e11368a437a1825d2eb751c434d4098821921e58c7b3807fa72a7391bb35fb"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1931956720,
+              "match": "f165d14dfd065b13495161fd121645dd6ab2696607f7db96dd92a83afa326ab5",
+              "sha256": "f979da14eeca1ad834935452bc4021f0947c1d0676b76b71b492d00955b99813"
+            },
+            {
+              "game": 5,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "104ef0efaceaafcd90e9ccdb8bc19a0a302baae86465e4c1d080ad787c5ab3bd",
+              "sha256": "a513ee9fb7d1e75117ba744c7cbeeb37cc689c93304c780551dc078a1b5d0a98"
+            },
+            {
+              "game": 6,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "ffd1b312f0ad67ae8dad29a3c43128e6898c50eaf19dc499c0166f97cbf435ab",
+              "sha256": "759c5ea21a7a9bc7f6f9575c5b1d50e2ad266c4bb8836fc7259e0ed19f2fe2c6"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "6fa86ce4b9bd37763f184571bb32a4aef00e9ea523400f1614f808c57f15b192",
+              "sha256": "24ca916cd10485858100b743e7de5d69fd77671527fae0982fafd3cf0052aace"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 757190586,
+              "match": "c47fcbe0564322bb8c2c8a579dff1d6ae1327a5edf6e38f43c76c9569e8e6db5",
+              "sha256": "35678950ad1c25bf5503a7a6d08873b2be00f6c33a52afc2d609e4f0cf95f9c6"
+            },
+            {
+              "game": 9,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 1447422988,
+              "match": "4ff2b493b3fd2ba597ed8f0fbbfbebb9613bf0d19ef06361c5204261eaea880a",
+              "sha256": "e7d460d45898dba362c3f423e118c4d4a3d8a8295a3f341153f99a0d12bafdf8"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1760933958,
+              "match": "c48c37280b91adaba23365efede019681bd40084244df83aa519cf7dd846f5b8",
+              "sha256": "cebd61175f3566902ea29fc1b300d7d455f01d289e5a39426007c9cb11cde8c3"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 757474395,
+              "match": "8b8559f4f662d8892ae54133251bf2083049c5ac66ba8bcb44b5c156237e0872",
+              "sha256": "970aa8756e1ce93f5fbb5f1fad286857dc92014e92453b449587df5caa2e9dc0"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 619319994,
+              "match": "bfefb273a2063c58610eebee506f32563ae3da277a84e4b24a760b3abfb15db0",
+              "sha256": "a00bde71f7a7ad714de58cd975651134c14d8d7106ed3ee08be39d137577e995"
+            },
+            {
+              "game": 13,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 2087897727,
+              "match": "6764823eff8328ff7b12b582282630d6d590a8dc7698d39b0290dc49f0e04b63",
+              "sha256": "bd386e693503bc600a44ad0fce648699aacefa431d6bd6974311322b149051e4"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1353964629,
+              "match": "c2865d8656f2a70c51daecd0eeb33137eab8901ec5aa99a42a6a7d53fd869c11",
+              "sha256": "54b2efad97c528492a17235db54dc4152d8fa74ad8c1b81e06f227322012ab85"
+            },
+            {
+              "game": 15,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1542010820,
+              "match": "d393d51eb2e45063f6ef5c5124500ebedbbbfa5e9a0702590980a711256ff5cd",
+              "sha256": "7f0e4fd51ad5f0eacbfba3059a2e72df716e05b7d77fe96e1a838cd083117d76"
+            },
+            {
+              "game": 16,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 2126748330,
+              "match": "3c39fffbcaeca0a362e0c17acb4563eaa1540beace0504b65e41d710cf205a96",
+              "sha256": "86cd955cd65f31477868a3676d3e7eae52cf9d1b813e13756f98edefbc4eb3cc"
+            },
+            {
+              "game": 17,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 421247789,
+              "match": "cecf8aab4194aaffd28579b0f2a4590f33f74f9cb92ea5c5e9c5f65850f7ed03",
+              "sha256": "d5a8116835a24e2a26b9caedae258e0d0c9cbb024c8332a1a7f79af091d47741"
+            },
+            {
+              "game": 18,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 596968313,
+              "match": "66cfb554eecee951e679364fed5192c0c447475f37d25686084e522b49c8b302",
+              "sha256": "beafb01f07090e80bbc1fc92bdeb042b820eb1affbc959c34c14d1569dea8626"
+            },
+            {
+              "game": 19,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1835208928,
+              "match": "717a1b8729af2907e71e77a92aea5f825e26a02c79ffaaa1c80dd31b91edf4e3",
+              "sha256": "e3259684238ceb21d1bb8137fac7b3b99b0cafcb3a1332e08d8e414e53eccf83"
+            },
+            {
+              "game": 20,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 2077829362,
+              "match": "c3934f860d78e054e59e50e1e96e03053b1a1d6b7212ad63df0a19c80ab03de7",
+              "sha256": "a45722d8817aeddceb6d4b2d72baeb1f67c8e3fbb9ecc48e967a9c8996987afa"
+            },
+            {
+              "game": 21,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 2021856804,
+              "match": "c7afde2c46023b234fa784aa002b48e9137e6a275efaf3d6029bb23a2d9895c3",
+              "sha256": "339db935f98515bf2537f300da3255b6f2b8ce90666b9d28ffd9153cfa3c485d"
+            },
+            {
+              "game": 22,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 469518321,
+              "match": "f5330da879028e1cba18ac48a2e1e911f632a168d68dd3d9f2e28b870963c784",
+              "sha256": "dde4dd036364e6a950d7dc0137dd44ad71f6001b0158fb00da2c16a4cd6ce576"
+            },
+            {
+              "game": 23,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1926663685,
+              "match": "e7a812ff1d3f5fc62d4c96a2cd11e0999f1d24164e9442a647ce37f7d3dce67f",
+              "sha256": "07b7a2651c157a2a79cf4d0f270d52719df5b25643a43e4fb3b6c20a8b5c5c75"
+            },
+            {
+              "game": 24,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 1638155365,
+              "match": "cce7cf6b4862684fdf07adadbc5f6f74badae6cbb385d7bf4d95132ee2885d1a",
+              "sha256": "edece320cc6b46c78cfda07ac037e6a1cf9d3ada24d7737dbfc1a26ad8c04c26"
+            },
+            {
+              "game": 25,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 1638155365,
+              "match": "f30b881df38723dfb79ae00d054d12c9718eb88d3e15cd8037f164f4ce99bf56",
+              "sha256": "f8554ba3faef8f02a6f41af00cddfaf612cc763ae9bf44f0c428eb183445f09e"
+            },
+            {
+              "game": 26,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1531498989,
+              "match": "36fd9843dce5bda85a3872cfb97777b2340a1206a2aacbae2d83d364efb6b600",
+              "sha256": "1d609ce6d088beacba2c8ddfa0d376bf0ac4a240414974dc1b56f3ef7d6fb839"
+            },
+            {
+              "game": 27,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1488049816,
+              "match": "632a3338d0abf60bf4cb89a85a89531d9f57bd38cbb56998bd9db53158d69a9c",
+              "sha256": "e1ee81c1b117d4e9d92d0016f3d43c0a910f3e4706f58b820f49b323456f6b79"
+            },
+            {
+              "game": 28,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1004989614,
+              "match": "bb28e8afa319eaf322496556efe5d6336ad6e48792eaef8395856adb200e0894",
+              "sha256": "2caf9dacc3d8d32e6c2160852a4d87e2e520abc3b0c4b3ed7360a05e2bb30ea5"
+            },
+            {
+              "game": 29,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 227546554,
+              "match": "2c44a8cf9802d3d52844e0f3c37d99099af1da0a563d34aad641d70b044b1ffd",
+              "sha256": "2134fdd82aad3b27dca3b2a6e7ffadda7e8e7dc4baa174813032b4fb9119e46a"
+            },
+            {
+              "game": 30,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1906935673,
+              "match": "dce86c7ce4067a2a30ef8fd9d1cefca6a09ece643dc23f65b69c76f9f776fac1",
+              "sha256": "b5e87fad58c101251c5694885339a93ec9eebc9e6aedf9cd071589406dd4fcbf"
+            },
+            {
+              "game": 31,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 965307365,
+              "match": "8be45193d5e7781cecdadce6c3f8d3bef896f5125e9d90db92ab3a15c6333133",
+              "sha256": "aa625328e19cd6a3443bdc98c897895dde6923827e9fc590c41ac2e37824cac2"
+            },
+            {
+              "game": 32,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 853685798,
+              "match": "04fb4b5b4e046889143a6766287797d7ace1bb593ce3ab4a10ede19f1b72040b",
+              "sha256": "532db379a216db69426dba872159f12905432cbf5bef963579d5bb8659677fd4"
+            },
+            {
+              "game": 33,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 389310624,
+              "match": "438412cb49721b95ccd950881bd19bf7934b9f23e3b320ce7b778990abe5b334",
+              "sha256": "df85c2ad8d4ebdac021151f70a25c64ff9abaae03f9d5d9e382b539153a3f3ab"
+            },
+            {
+              "game": 34,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1789374323,
+              "match": "15b79912a791920eafea0a33ea36488732305f379e3a39409a22be655169ab60",
+              "sha256": "a7cb28be4fd080415a7b54254b5dd0b6e17811ea8290d6d41dd03238593981ca"
+            },
+            {
+              "game": 35,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1097794061,
+              "match": "3c9b826baa9e99ad0b3c45383500607a0ed17cc1d5af9a2094b5bcbda3ff9e59",
+              "sha256": "bc4f3fd3bbbc8d711b6c6ad1cd2403f64f8ab0a6a0e0fb07388df04fa38d9212"
+            },
+            {
+              "game": 36,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 294687007,
+              "match": "eb3031bf92fdd9e00bf3467d839368db295b06b741f35942ce3dffb48e161477",
+              "sha256": "ad39685c26a3fc9c2ec650319d80a886d519ae8507c9a5981f0e4be071cf1453"
+            },
+            {
+              "game": 38,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 377828588,
+              "match": "46b0e406ce8f83bfc6df837361495cf248587e0c6f7c3ede29241c77a4d35b95",
+              "sha256": "349971877901408ad478e3ef93517fb0329de3d5e45a94da4cbb255ff9afb254"
+            },
+            {
+              "game": 39,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 353939843,
+              "match": "1d7a85bc2c0d9ab39204c102faa4bf184d4825c03121f6775c6fe605d27f8d91",
+              "sha256": "c0459d0cce51248a673056bc0a0fe92ce753542293ec05fd97c1d6e078b2b9f0"
+            },
+            {
+              "game": 42,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 815042637,
+              "match": "9e08e1b2cded1680ba59d23ef81938e562efd92940faadbf889dfec9962052f1",
+              "sha256": "e2470bc2913c61c1365ed698c3dfdc1887bd8179dcaa3accf520fbc803452653"
+            }
+          ]
+        }
+      },
+      "interrupted": 15
+    },
+    "full-extra": {
+      "runs": {
+        "full-extra": {
+          "planned": 24,
+          "completed": 11,
+          "plan": "f32a4890f1595d2a0f053561e47a5cbd1f30154c654453443324a526fbb1f679",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 1161221329,
+              "match": "6b6c39657205df7f884b597154bfe5ce90068089defbedfe60e21c7e6e9d5716",
+              "sha256": "9d257e18686ef2abf1c99a0b410a40a55bb4ef579f0a163a6309635380bfc39c"
+            },
+            {
+              "game": 2,
+              "points": 0.5,
+              "candidate_slot": 1,
+              "seed": 1906415453,
+              "match": "b32e37ae62b50cb703c2191607d17bc22cd247608d8d52ab9f4633f7ae82360f",
+              "sha256": "e0fbd4a81d9d48d033da00573ef01a866887f02b17c4a08aba167e334dc317ca"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1906415453,
+              "match": "07e4bb3c4398b0775518095eebe5c32ced2bb14e688c84405a3a24e6e9b0a4b7",
+              "sha256": "5f0e54a377394612838254d5929e80522408f55b747a91cb753ba18bdfd51b4f"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1073413134,
+              "match": "cf8495b3d494d506c81af03f578e520b71e4845226256b9a2639bade60577293",
+              "sha256": "40f13e4632eeb8bf428d4c0d1b233526ab53420707a5f37fcaf46ae7c46fa9d6"
+            },
+            {
+              "game": 5,
+              "points": 0,
+              "candidate_slot": 1,
+              "seed": 919563850,
+              "match": "82a600be6c9f23cf1f11aca8a549e52e5863c983998e72f8d98abb99e02a8572",
+              "sha256": "fad79c5f2f7ac60f43799a09468a5a78087c5873b22b74e4b05bc630ed42c238"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 1962603094,
+              "match": "7f91b49719ac438b57817cc5c778438b74f31c429e5c3cd4b11503a76c657b74",
+              "sha256": "3853dd7990b24f08b6f7677ea37eb655cc695be39196bf11417897ff899174ff"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1863153689,
+              "match": "852f2594283d1d42a98dad3bcf9be53853637d4657bd83489b8ca45e40be7808",
+              "sha256": "62fb2499fa4a722a869edb903de532cab09c91d307af9b7a2d8b6c67fb7d030f"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1592496348,
+              "match": "e8167999208b6656b93bd6281110cfcc051a9a3a224fd4ba7d6e5c96d958efcc",
+              "sha256": "6d747a5a1b013d26d7e6b3524225fe164b5441b5cb8b7699dda414952776855a"
+            },
+            {
+              "game": 9,
+              "points": 0.5,
+              "candidate_slot": 1,
+              "seed": 397999853,
+              "match": "3490c564f8c9e0168d47784b504655d461bcdada2d72d1f233de9f2decfde018",
+              "sha256": "feea44d673be0311c153b5b7c1099a31a9f816f654825ce56e85d107bd5f6f55"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 305421065,
+              "match": "04596b9d108799c8254c150208eed113d0fbdcce882213f2373bc0fdd66bb275",
+              "sha256": "7ef7816f29f15c7889e2e8fc7921af72aded011c6c58317d8e9720b5cc701647"
+            },
+            {
+              "game": 11,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 639440002,
+              "match": "d7363dcbeb03b07b8d830e8c90fad8dfb03d1da535d32095dd27f0a7d18f4f59",
+              "sha256": "2a79fcfc2454f40e6c7f32d2509cbd6bbfc2ce9020cf940982d4e2f40066f876"
+            }
+          ]
+        }
+      },
+      "interrupted": 3
+    },
+    "full-direct": {
+      "runs": {
+        "full-direct": {
+          "planned": 16,
+          "completed": 12,
+          "plan": "89e138e2c0b63e63a68f733b245310f814995c601635edb4f5970bf169a1ce9f",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 785945952,
+              "match": "c000002d2aa43609fc37e5d4f18dc42bd4bae063bf85feff08e5fb8248caa8a3",
+              "sha256": "f5d3abf0d75ba84cb5b46547833251fb24959f290406ee222d3b6adf803ffe44"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 785945952,
+              "match": "f639b85f5a20312400794a09f3f983f24d75202466ef1d95bc8d3e40eee9e21f",
+              "sha256": "5f1f6d7da970726a073bd5637870c03abf8057e2e44a1ae0a0f524fc3a880d59"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 785945952,
+              "match": "5d1ff9544f2e117031bb1049cb3bb60572d92be7751f6416d7b035e3c3e4a0b6",
+              "sha256": "88c4d5fba8f363676e0da6e2a66f69e2bf7b535077c21fb6da46c3ed2e85803e"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1121079655,
+              "match": "6883e173cc6052712a512cd7671dc67a23d1116a58884527b53c59bcacfadbe0",
+              "sha256": "830a9ac47f00a08e0d461834c6a4e2c25b4a4c474f5e564d92a3956635e0b818"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 109511433,
+              "match": "b3dd1930192776355d6874ea6115d6631139903b94f59a3c4c8caa56d9517513",
+              "sha256": "6f05c884eb9c225cb6f8db38f25448c3a63dd6ea523eadd6f90626f54bb3871e"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 880023151,
+              "match": "a1aa69855c5a95701c412aac9608c863c2dcbfdcfd4371ff91eb9fed1f0585d5",
+              "sha256": "7fdeb713a3ce67f5dbc7b047cde53cbce2ef072e55f4c4655173ad41020ecc7d"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 570428112,
+              "match": "ed32743e18ee33b9a530b2acfe6c6089364173a3413b04c5d88678c82be903cf",
+              "sha256": "1a3e4f14f26593e6372f4c996aece584239e95091b5e21e944d0ff125ff0b603"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 2100833885,
+              "match": "f84de2f5f29e367a9935afea50fa0dfd942ea94fc5385fc49f91e31ebaeff5af",
+              "sha256": "2858efff9939d7f4be9a7398bb5d1b16bef6a646a1609244f8b7606393054573"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 1869206445,
+              "match": "8fc2a5c948d8435eff7924600f91f001b6329e478df857b32725e3bb69d8943b",
+              "sha256": "dc4382e2c413083ba274b58351690a47cf1d3e3e9f128d5ebf959f4c7edc09d8"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 371760753,
+              "match": "fec1525d06b0c0fb7be12a4cfa7e1722f8664e03740f7d13d79a97b5b6cc8d34",
+              "sha256": "45ada111aea93a7d9a17a3441322e2614c14e11d7c145cb956185837249e8b8e"
+            },
+            {
+              "game": 11,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1207200719,
+              "match": "2073b88b6958b72339652e20bb9182babaa5885295aaf06ad5d2933ab366a640",
+              "sha256": "47e6de8cb352730eda0554bc1ecef549efb8be03c945ae09ce20fd3dca73f06a"
+            },
+            {
+              "game": 13,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 2099486223,
+              "match": "8bb3bc8fbecd8468c31f05455a0a9090863cc935a088acb5054631176502a6cf",
+              "sha256": "04a435db88670ffeee24d6c017ac0ec7327116a365215878d5f261527ba3bac1"
+            }
+          ]
+        }
+      },
+      "interrupted": 3
+    },
+    "compass119": {
+      "runs": {
+        "compass119-atlas2": {
+          "planned": 8,
+          "completed": 5,
+          "plan": "c7b66c62c0705cfdbe91bf1354020ffdc3633a07ea98d827e695bab533cf617e",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1722399661,
+              "match": "707785868ae3c22135ef35d00b58c8ff0d9cb441e3604a8c4ab1476ecef0637b",
+              "sha256": "adbe6dac1af6dd5f1a7d51d235e24057b0e7d22a644648dcc0024eba7eeb753d"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 402728128,
+              "match": "530d10c9fed59c2587c64f6006aef05d8083c585e888c25b0a560e52fe53435c",
+              "sha256": "94784b4b1cfda7775d087a1b2fd8685aee56216957235418cadb629fafdb121d"
+            },
+            {
+              "game": 3,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1003817470,
+              "match": "46f28ff233611b83fea3b0272aaa16c0da07dcd203f0f5ab5f568da680e0f882",
+              "sha256": "98e32950e4f8182e4b0e94fc7c99ca85360a50734af2c7a72d71b7cccfefd0da"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1853900317,
+              "match": "6320fb7f56595e3335fe60d0fddf39fa576f3d4daf0573ef8acec5a85c3a8407",
+              "sha256": "30193b366b829846b1883c59fc0de02e857ab048edd7c491c7d2897c1cfcaef3"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 80483599,
+              "match": "fe0a60046e9a8fd301d2f95b1148d42938b34f4e80ff32dab36f539151e3a4c8",
+              "sha256": "0e17f60eebd54ec6e6471ddf2dc27f16f605fc64d6b89cf7e86b13347d61ab4f"
+            }
+          ]
+        },
+        "compass119-harbor": {
+          "planned": 8,
+          "completed": 5,
+          "plan": "ad3f1e8c4a7f2d6389018e725d20c832c026bcef2632e07441f8c54cf31f58ec",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 157855936,
+              "match": "ad01bd437903fe62805c67f1e6de9b8e79792e627c29bac312a75102f66a50e1",
+              "sha256": "c91d995df15007264af4825d196ecce1e822b7431e5897b484758d534abdac01"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 402728128,
+              "match": "1091cde9bc476aeb65b000b18a3d09c52ed1de758dcc65c7f0346726a1b83f93",
+              "sha256": "65b28fee743d6a130ba4cffb202a64d7fa0dd210464f3cb2fc4020bea731025b"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1733299278,
+              "match": "42017dbbb784342a76b2b0581ca4aa71744154701a12244f6909d0560bbea340",
+              "sha256": "cd1999a7ab2a2d314fc107f7440642ba84b999c5f326218d14011f50527330b2"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1461776726,
+              "match": "bfcb4dbdabe813d0e663beda4cb533aae797238855ebfe59aaf4a50dc5559347",
+              "sha256": "9c40f928dc21643599716efcf499b11a1477c2580578e281864c398f6ab31712"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 121434145,
+              "match": "9c97adb23862b6a33eb45c68a6b34849d63468411d40be0fd2837d264ec65aa4",
+              "sha256": "0fdbcb7d708fd0077beec5821ec5bfa81bd6d642e75fc0e20bcfb89747d900e7"
+            }
+          ]
+        },
+        "compass119-sieve2": {
+          "planned": 8,
+          "completed": 5,
+          "plan": "f885f422cc29f01a8b6a7bbb355aa6091a18221828fff3e7eb15aef8cf9a0846",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1722399661,
+              "match": "fbb148925f725f44131d10fdfb50035849fb3c305cf5b3b76c128959c1fb48f5",
+              "sha256": "5ffe481d20184a925ae85f875247e3f99529168d383fa06a7938a32f869a024f"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 402728128,
+              "match": "c0843e94369b6e57940a2be77932c9216d6b3db3918e94cd78848ea6b5c02e61",
+              "sha256": "cf9220159a7e7e939fb5374e026f259b7b4e1e8af5109d4636e2beb001688486"
+            },
+            {
+              "game": 3,
+              "points": 0.5,
+              "candidate_slot": null,
+              "seed": 1003817470,
+              "match": "a8d9d00445f5fb2c46455be8f42a2b26144dee8b57c177c99289cd81a16c7a92",
+              "sha256": "1cd59a5fa1a89e9eafcf905237cb6a267e6da1f268b84c0df25890c044a85fbb"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1853900317,
+              "match": "8397ef644c4839a42544f75fb103652d28dcfc721966cd631107450b9c60185c",
+              "sha256": "845f64ae91b55168b2f80e2e1e54dba10ddc6569d59626bb38885478a14e87d3"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 80483599,
+              "match": "cc91fb6aba2f09582dc30368551e30585a8ca6911b77c6eb8a8a87ab5eb8a428",
+              "sha256": "c7f6ad16cced7c554e6bdbcd48de63081a8ad45aa358dd8de8033cbc2e3e4b2c"
+            }
+          ]
+        }
+      },
+      "interrupted": 3
+    },
+    "outlets120": {
+      "runs": {
+        "outlets120-old": {
+          "planned": 28,
+          "completed": 14,
+          "plan": "6af204a86b2edb0545e77bb0294a94a8b231d66ad438680b4d19ef645b0ddd20",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 76879083,
+              "match": "8a86e238c1f12e1a09f8fefb8e013aa916cf5d173605988ce90e8667ef7c8329",
+              "sha256": "7772ada2cb0c3aabf4749428225b51223a9b990bc70bf83d0068840b417fc1fe"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1870486784,
+              "match": "68c0025169ed7d8cae1430289bac779bf20a3431f470ba81e2c47f4ac283dd7e",
+              "sha256": "016b8cd285fced8305aba4b6d90f13511ff4b21db2af19a8ca594bad53db1f85"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 76879083,
+              "match": "2452f4991bd8d2149a6d84d0d124a4942e6d33d33c90a041644ca7ea368a3e2b",
+              "sha256": "66dbaba0269c630abfd2a3a0f252b90a782e4a8e69ec5ae438c7b842654ace3d"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1170809891,
+              "match": "a73d84019388ed4ec232707b3b3437dde50333d0be7254cff15a0bb2ac8477f8",
+              "sha256": "f28f6fa0d26db3c37ab26652b13c57d94a9cfd686bf8cc655e45146e0dc0d00a"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1986677901,
+              "match": "4bc6dafad6565f6670a8bb614c070f89a43468785813c69d61eb4e92c6b7d151",
+              "sha256": "0530fbf51ce33a01cb463480f5253a5cd495000c96d117282409327ea831ad76"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1349478690,
+              "match": "8ecfb10f86a43ea485726611f840bd9f3145ad769a9b2417e9a1d9f1bddc61cc",
+              "sha256": "2fbeddaaf04f485dd0e355a51b48a781c4614a4e70b7895afb724dd1b833f021"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 486976010,
+              "match": "80606acb14f929191be7503a87c1e06f251fe4856d4feae067b1d1e31d266394",
+              "sha256": "5cdb42f08e2faa514f009a59b4fc8a02e7ac15c63a2aa9372abb701c1ef8e047"
+            },
+            {
+              "game": 8,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 785606484,
+              "match": "cdbaf51720ebfd60ef68d62991783b39e73e049744a430208497116b2eac0fd3",
+              "sha256": "7aac3f60ec5423b11c46b1945df91b94a22331388371b411b21ba43e01ff2012"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1272223385,
+              "match": "11f8f6642b8338e1c3f214f2c3ee34d132fe1616057284dd20c1a554931644ac",
+              "sha256": "0f7e11f4a75a408e59d89a3a5292a9a902234d815a80ef56034930363698db2d"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1396852046,
+              "match": "4a46d9b9bc8af59bedb18c14d9ea25467a803f158e87471123bcd43452ca9502",
+              "sha256": "7f3b32f1308bb3cc3e989f8282d38360f3dd68e9c0b3ea10ab9bd2afb9de1cb2"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 863945949,
+              "match": "a16f39e655438a05ea121c0e390af9b14b3cac89066096be9ade6f53b71bb4b3",
+              "sha256": "8baf440f5cc21c46c9715bf7ca8dedf96d224419d005c3f55991c659d1a36eb9"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 301960435,
+              "match": "2c5f0fdbe0e088547678da580e540c267aba3b4252ee6b0e4314b0d69e42176e",
+              "sha256": "3a2db827ae0b75654dcda0bcca694dfd675b1dcfd0e39d3fbbe385bfe4ce3535"
+            },
+            {
+              "game": 13,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 374481554,
+              "match": "7d28016ab1c484c97af12497ee449a5b31d6a92adb147ea8268d34b744678ed5",
+              "sha256": "a88f296bf2373bf96be9f532267c4f83e58acb7ae94d6b72c678a819514da9c6"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1558362616,
+              "match": "a3aa59069295fd7a057b14ea259936c68334ae4dbaa1bedbcaded2252fbdd5cf",
+              "sha256": "0a03755f1c6245e4b8ab609f04cd7f9d1088e026c34d40494f4fab051f0bba41"
+            }
+          ]
+        },
+        "outlets120-new": {
+          "planned": 28,
+          "completed": 13,
+          "plan": "d2f11f67441e7157355457e55096dd2815ae0aae340443bed5ff5e6a119c2c18",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 76879083,
+              "match": "e50e27f95f4916c1361d4c71b07cb57cb886e4fbf14e2e35fb14a811a9c1ea7f",
+              "sha256": "5e388373d45a8a0eaa0641a578a9b5aa73e4a9de8b6feac5734ddbf776dad965"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 76879083,
+              "match": "9055a67ff5404f2c923882e6a39a2a60d9bdd2a2800ac0ed86480b31e80ef17b",
+              "sha256": "f231fae581203833bce683ad801a8477bf37001b7eef20e9712704d610c34000"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 76879083,
+              "match": "55aa7a7af916cbf2fbd00b4260bd1b0f21c7544c5a9b2d8432b64fb6131a0f3f",
+              "sha256": "bb07dd56ef0cef0a98967a5c17214b4fb252ca88735901e64f987036f8931572"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1459831874,
+              "match": "dca46e6ac9ffda14f179ed6aef22f0709bb29d9acadf8fc7d6e63fc5db359fe9",
+              "sha256": "323b53a12ef3495a7a3313c98f17d15ad85e7a493ab21aea9877e926d27ec756"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1986677901,
+              "match": "e6e870ab7bd0f220fedafd78234b308d0e8757bed612d8769d9d9d11c28b8531",
+              "sha256": "0f07e59ca5998a5f7212e18eeee6b5c9bd456d42ae0982151d5d54e3d3a9f2c2"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1349478690,
+              "match": "72d5de910856abd5bf44b3bcf50cd931934a4d5b5cd3334e712c7fb37e28e943",
+              "sha256": "6aabe73ffb0a1239169e1822013b61d4429e7f804a4ca1fff09e469c31b8229b"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1997720002,
+              "match": "2d6efb5add3cfd51d96a1afcafaa412312cb356934b3ed5229e3102c211f6b75",
+              "sha256": "74da93414b869f3435b94098aa15626de7ef7a265f6f7ca1982dc528a27d4bab"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1464656605,
+              "match": "80a33f48b047056608ed618405696ba50df1c671e6c56a6189451f02b680b19a",
+              "sha256": "aa043090e48d32a83a488212b825338683fa9d220c6b6be549b783e72cc839ed"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1272223385,
+              "match": "b41427cd30e5abd9d51997fb44d4199514b434b4e27221648fda632d86cd93fa",
+              "sha256": "193f5b5c36117b9adcee31f616bcce14aca77cc0301239132896f83b77fa1529"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1396852046,
+              "match": "c34f59121eb9480778b74511be92db616f99a5c69ad458a6c37e4549d9bc0a1a",
+              "sha256": "68927e78719f85fcf673ab618d2e9f95aad30cfd154fc83bccf46f83c3fe0a44"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 863945949,
+              "match": "051ffb1e792a45ba4166c967b8656304c6a87be415c6013690186361776c8a5f",
+              "sha256": "6e7c99010b8615673e9115234d7475c896924e51e492d59d81389f55d94ed0c8"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 301960435,
+              "match": "9a34625b17d04fcbb15d45cbcf1c7ceaf4b13fed8b0c240d6e53a73ca0c5765d",
+              "sha256": "a97f5ea276ee2eccce38f80f0b5bbddd901bd10dbd3fa2d2d4f10482f008dae8"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "candidate_slot": null,
+              "seed": 1769470960,
+              "match": "2fc41de78c9ed44124418681e7507f902503c53d2218c79a4975905be0776cb3",
+              "sha256": "f2dd535c2e80e906ab3ab3143979c646737790264ac71124f262be194411e46f"
+            }
+          ]
+        }
+      },
+      "interrupted": 5
+    },
+    "combat124": {
+      "runs": {
+        "combat124": {
+          "planned": 40,
+          "completed": 12,
+          "plan": "9ffbbc3163e75968a53a9e6b6ca49817d5ac5040640faf6e3a80e1fcc1a90401",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 809281256,
+              "match": "ed82ae8e9e33a4d00e424500772d034ec38bc3ac715c5d551f16424e9dd9bd00",
+              "sha256": "a6b42c48802f81c797fc3d0fa277bccf89d668baa668abdc2c0b622df25604be"
+            },
+            {
+              "game": 2,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 96284275,
+              "match": "66cec293a6bac592e547d7c39226578922e4772e402727da3a206f8eb5de8f8a",
+              "sha256": "8c556b051775572d1285261884bd93fb94bff41d5bff576f2646f225ec33a9b6"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 809281256,
+              "match": "9b88ad2cbb0a6af0245c528bf348666eb6bfcedc54f8a7dbb2f1748649ae5429",
+              "sha256": "4a0e6055fc95a8bed61b11dd6ca244a696d56dbcc9129fcbf4a8409536f4076c"
+            },
+            {
+              "game": 4,
+              "points": 1,
+              "candidate_slot": 2,
+              "seed": 1966007485,
+              "match": "075fae04cea1419b31a5034fc2d7f44427363410bf5f7294572456b10a1aa487",
+              "sha256": "d953b607122e6ca279a0b5cb34577e3f3933e9fc39ddb75432dac8b69279322f"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 989589346,
+              "match": "65bbb964d4de053a4661bea30c5f68fb23698c02c915653c7dbb0c6e075e444f",
+              "sha256": "bbd89259a3eb0c4dfd93909ba1d86d5dc319800293de039b6907d37f8c74f51e"
+            },
+            {
+              "game": 6,
+              "points": 0,
+              "candidate_slot": 1,
+              "seed": 2137532388,
+              "match": "b2fc6eacfa6d457a7d5f6102cab03c1c280beed822db4afb312d4b5b19626f83",
+              "sha256": "fe41fd237387e0a5195ab079c2d2ec534b32fecec027a17740a8b6ca1d546d89"
+            },
+            {
+              "game": 7,
+              "points": 1,
+              "candidate_slot": 2,
+              "seed": 1558808600,
+              "match": "f27a2a7158ba94c9a703cb48fbb791748b996cebc50d111ccd48ddf8183c85c8",
+              "sha256": "649720ac1c96056524a01de0131687cde947f1d5934eaaeca80ed637ff807ec8"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 1483926038,
+              "match": "1888d169dc22c3b2234c045fff058eeb12e1552fcbf5e1548e9fb131afe4e657",
+              "sha256": "85bba0ef0018f8e0f6a62fe5d05e2d0b969d429320275f9d1031ae5c17d82b10"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "candidate_slot": 1,
+              "seed": 1506206874,
+              "match": "3fdfb549789aca54acea06d98b4deb227238cb4f5fa9ebdc197be0c033fe4e61",
+              "sha256": "7aebda8e88daab1e4e793a0033c8797cdfba91f394ba1661126e38d2b3d54d44"
+            },
+            {
+              "game": 10,
+              "points": 0,
+              "candidate_slot": 1,
+              "seed": 1022586508,
+              "match": "7d80b5044160b77d30d4b3a5de012fddc99e21d7ba0776fdf790689cc004f4a7",
+              "sha256": "4e8735dea2bc8b54a4fe348230031941eb753e5f8c41e56e7352f9c3809f96a1"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "candidate_slot": 2,
+              "seed": 2123539189,
+              "match": "8bdcbf3223569a14f62c13ba8280bb78b9ff5e5f18b21df12263cea2f95b1d22",
+              "sha256": "511ec5404baf1c5c00938632ab672d9fcbd796af1a3dbda5ed5972f0289b612b"
+            },
+            {
+              "game": 12,
+              "points": 0,
+              "candidate_slot": 2,
+              "seed": 2057100756,
+              "match": "00d18a7710c086b1b7f6d5848ba5527852e996c7a1a7f9e98e1bba8672fc5406",
+              "sha256": "6e86f591faed6c570497f8e3b7bf38d31ca1066d62257314443718a7018bb58d"
+            }
+          ]
+        }
+      },
+      "interrupted": 4
+    },
+    "estuary134": {
+      "runs": {
+        "estuary134-old": {
+          "planned": 28,
+          "completed": 2,
+          "plan": "6af204a86b2edb0545e77bb0294a94a8b231d66ad438680b4d19ef645b0ddd20",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 1612506639,
+              "match": "2c6655fa0e2d8848d6c347e10b3db7785708913e2ab59e0ace83b866255025fc",
+              "sha256": "b48bb10506f1a57fd35497062a04fff14148578bb31900e90a7086b544f10620"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 339460452,
+              "match": "f9d45c2a5cb99ac29caea184a802ebac4516819462de041962f824aa27ddbd4c",
+              "sha256": "c942422ae55150822bea511b618ad5ab5212b01dd5919847e233edd4006264a9"
+            }
+          ]
+        },
+        "estuary134-new": {
+          "planned": 28,
+          "completed": 2,
+          "plan": "9568b1534f7561eef317d7c20bad645a1306de2cc236bb0b6dde07e5294de045",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 339460452,
+              "match": "05108d278b835b83f7113c604d6c0a3463727bd29285aac6cf81607bdfa27abd",
+              "sha256": "9b89d29bbd263778017785794d39e6b4e040e04786868212a02e938746777c30"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "candidate_slot": null,
+              "seed": 339460452,
+              "match": "70bd3035e44720087f27655c4b831b693646113ea1a63c16ac13056f9f4052fc",
+              "sha256": "830d0e380d2269e0cdfab309b8da3a8a7c461070770b709a5a657eabbfbc30f7"
+            }
+          ]
+        }
+      },
+      "interrupted": 4
+    }
+  }
+}
