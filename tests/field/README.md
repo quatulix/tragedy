@@ -4,6 +4,7 @@ These scenarios run on Gamma in Warzone 2100 **4.7.0**. Each test profile gets a
 
 | Scenario | Behavior verified |
 |---|---|
+| [Traffic at the start](traffic.json) | Twelve friendly MG vehicles share one tile. A paid drag must include the complete group. The test checks the selection, camera travel and shared order in the player journal. The independent referee must see all twelve vehicles at least eight tiles away within 32 seconds. |
 | [Repair and VTOL pad](service.json) | After a single hit reduces the vehicles to 30% and 40% health respectively, the AI spends inputs on repair and pad orders. The checker detects native RTR and REARM orders, movement and automatic recovery to at least 85% health at the facility. Both then receive new field orders and leave the area. The ground droid must remain recovered for at least three seconds. The VTOL starts with full ammunition so the test checks its deliberate approach to the pad and repair of the damaged aircraft. |
 | [Timed group movement](coordination.json) | Three wheeled and three hover MG droids head to the same enemy factory. A completed friendly uplink provides normal vision within the camera view. Each group must spend an input to begin its approach within two game seconds **after its own** scheduled departure. The test briefly interrupts visibility. Both groups must then attack the same live object. Independent observations verify native attack orders for all six droids, actual shots from both groups and damage to the target factory. |
 | [Visible change in opponent profile](air-profile.json) | After twelve game seconds, the checker places two enemy VTOLs and a pad in view. The AI reports the three classifications, its logged need for air defense rises from zero and only then does the air profile activate. This separates immediate need from the delayed profile switch. |
@@ -29,6 +30,10 @@ The four original scenarios passed with package checksum `492822f8eb76af0ea7f4dc
 
 Each run lasts 35 game seconds. A friendly satellite uplink supplies genuine vision within the production camera limits. The referee releases two opposing machine-gun vehicles and orders an attack on the generator. The native engine resolves the shots and damage. After five game seconds the referee removes the two vehicles to end the encounter. Both builds report the pair and the corresponding friendly alarm by 13.602 s. The pair is visible for 3.800 s, and both builds initially report a defense need of 0.7. The recognition candidate records two high checks and activates the rush profile at 30.202 s. v1 stays inactive. At 31.002 s the defense need is 0.856 for the candidate and 0.599 for v1. [Native evidence and exact package checksums](ground-pressure.json)
 
+## Input checks
+
+Each field run passes its gesture journal to the [league input auditor](../../research/04-testing/audit_inputs.py). It reconstructs the one- and sixty-second windows from the timestamps, tracks fatigue after bursts and checks the spacing between successive gestures. The traffic case also reads the destination and group from the successful order receipt. The camera starts at the player's own start without radar. The checker verifies enough paid pans to cover the trip, then requires all twelve vehicles to clear the starting tile together within the scenario time limit.
+
 ## Run the tests
 
 Run from the repository root with Python 3.9 or later and the full path to the Warzone 2100 executable. On Windows you can also use `py -3`.
@@ -36,6 +41,7 @@ Run from the repository root with Python 3.9 or later and the full path to the W
 ```sh
 python tests/field/check_native.py --engine /path/to/warzone2100 --package dist/TRAGEDY.wz --case service
 python tests/field/check_native.py --engine /path/to/warzone2100 --package dist/TRAGEDY.wz --case coordination
+python tests/field/check_native.py --engine /path/to/warzone2100 --package dist/TRAGEDY.wz --case traffic
 python tests/field/check_native.py --engine /path/to/warzone2100 --package dist/TRAGEDY.wz --case air-profile
 python tests/field/check_native.py --engine /path/to/warzone2100 --package dist/TRAGEDY.wz --case recovery
 python tests/field/check_native.py --engine /path/to/warzone2100 --package /path/to/candidate.wz --control-package /path/to/v1.wz --case ground-pressure

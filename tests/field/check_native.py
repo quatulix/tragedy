@@ -6,12 +6,15 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile
 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "research/04-testing"))
+from audit_inputs import audit_inputs
 
 
 def records(path, prefix):
@@ -83,8 +86,13 @@ def read_evidence(profile, case, source_digest, release):
               if "Uncaught exception" in line or "Synch error" in line]
     if errors or records(own, "TRORDERERROR "):
         raise AssertionError(f"Native script, order or sync error: {errors}")
-    gestures = [g for g in records(own, "TRGEST ") if g["result"] is True]
-    if case == "recovery":
+    # Recompute the windows and fatigue instead of trusting reported peaks.
+    audit = audit_inputs(own)
+    inputs = records(own, "TRGEST ")
+    gestures = [g for g in inputs if g["result"] is True]
+    if case == "traffic":
+        details = traffic(ids, anchors, world, inputs, plans)
+    elif case == "recovery":
         details = recovery(ids, records(referee, "FIELD_RECOVERY_SETUP "), world, gestures,
                            records(own, "FIELD_ENGINEER "), records(own, "FIELD_COMPLETION "))
     else:
@@ -92,7 +100,8 @@ def read_evidence(profile, case, source_digest, release):
                    "ground-pressure": ground_pressure}[case](
             ids, anchors, world, plans, gestures, states)
     result = {"scenario": case, "engine": end["game"]["version"], "map": end["game"]["mapName"],
-              "productionTreeSHA256": source_digest, "evidence": details}
+              "productionTreeSHA256": source_digest, "evidence": details,
+              "inputs": {k: audit[k] for k in ("gestures", "peak_second", "peak_minute")}}
     if release:
         result["releasePackageSHA256"] = hashlib.sha256(release.read_bytes()).hexdigest()
     return result
@@ -103,6 +112,54 @@ def first(rows, predicate, description):
     if row is None:
         raise AssertionError(description)
     return row
+
+
+def traffic(ids, anchors, world, inputs, plans):
+    """A crowded tile requires a whole-group gesture and actual movement."""
+    assert len(ids) == 12 and set(ids) == set(anchors)
+    expected = sorted(item[2] for item in ids.values())
+    assert len(set(expected)) == 12
+    origin, = {(point["x"], point["y"]) for point in anchors.values()}
+    order = first(inputs, lambda g: g["result"] is True and g["kind"] in ("move", "scout")
+                  and sorted(g["actors"]) == expected, "No shared order for the full tile")
+    # Check every step of the first successful selection, including the
+    # paid camera journey, without counting cancelled attempts as progress.
+    steps = [g for g in inputs if g["key"] == order["key"] and g["t"] <= order["t"]]
+    starts = [i for i, g in enumerate(steps) if g["step"] == "box-start"]
+    assert starts, "Missing drag selection"
+    steps = steps[starts[-1]:]
+    assert [g["step"] for g in steps[:4]] == ["box-start", "box-end", "ctrl", "bind"]
+    assert all(g["step"] == "camera" for g in steps[4:-1])
+    assert steps[-1]["step"] == "command" and len(steps) >= 5
+    assert all(sorted(g["actors"]) == expected for g in steps)
+    # The fixture has no radar and starts the stack two tiles from the
+    # initial camera on each axis. Read the actual destination from the
+    # first successful receipt, not from a guessed enemy starting point.
+    receipt = first((p["orders"][order["key"]] for p in plans
+                     if p["t"] >= order["t"] and order["key"] in p["orders"]),
+                    lambda r: not r.get("attempts"), "No receipt for the shared order")
+    kind, actors, location = receipt["signature"].split("|")
+    assert kind == order["kind"] and sorted(map(int, actors.split(","))) == expected, "Wrong group receipt"
+    x, y = map(int, location.split(","))
+    dx, dy = x - (origin[0] - 2), y - (origin[1] - 2)
+    on_screen = -6 <= dx < 6 and -5 <= dy < 5
+    pans = 0 if on_screen else max(math.ceil(abs(dx) / 12), math.ceil(abs(dy) / 10))
+    paid_pans = sum(g["step"] == "camera" and g["t"] < order["t"] for g in inputs)
+    assert paid_pans >= pans, "Insufficient paid camera travel"
+
+    def displaced(row):
+        return sum(math.dist(origin, u[:2]) >= 8 for u in row["units"].values())
+
+    assert all(set(row["units"]) == set(ids) for row in world)
+    before = [row for row in world if row["t"] < order["t"]]
+    assert before and all(displaced(row) == 0 for row in before), "Missing initial stack"
+    cleared = first(world, lambda row: row["t"] > order["t"] and displaced(row) == 12,
+                    "The stack never moved eight tiles away from its starting point")
+    assert cleared["t"] <= world[0]["t"] - 500 + 32000, "Late departure"
+    return {"vehicles": len(expected), "initialTiles": 1, "order": order["kind"],
+            "destination": [x, y], "cameraInputs": paid_pans,
+            "orderMs": order["t"], "selectionAndOrderInputs": len(steps),
+            "allEightTilesAwayMs": cleared["t"], "totalInputs": len(inputs)}
 
 
 def recovery(ids, setups, world, gestures, built, completions):
@@ -288,7 +345,8 @@ def ground_pressure(ids, anchors, world, plans, gestures, states):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, required=True)
-    parser.add_argument("--case", choices=["service", "coordination", "air-profile", "ground-pressure", "recovery"], required=True)
+    parser.add_argument("--case", choices=["service", "coordination", "air-profile", "ground-pressure",
+                                          "recovery", "traffic"], required=True)
     parser.add_argument("--package", type=Path, help="Load exact production script bytes from a release .wz file.")
     parser.add_argument("--control-package", type=Path, help="Ground-pressure control archive, run before the candidate.")
     parser.add_argument("--work", type=Path, help="Keep a new run directory under this parent for inspection.")
