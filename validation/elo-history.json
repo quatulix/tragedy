@@ -89770,6 +89770,900 @@
       ],
       "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
       "platform": "Windows"
+    },
+    {
+      "id": "2f451547199f206d26e43774b464b2dc56de968ab1adcad884d5339e453a0420",
+      "timestamp": "2026-12-19T23:25:08.063+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "de7603b5e6bebd2d2444b4d2964fdc148b6d5d2960ea4f9369cdf3c7dbb59f34",
+      "games": 28,
+      "points": 14.5,
+      "ratings": {
+        "BoneCrusher!": 1728.6807072412546,
+        "Cobra": 2147.95591242095,
+        "Hover AI": 942.984334068985,
+        "Nexus": 1117.3918827959296,
+        "NullBot": 1531.436793487662,
+        "SemperFi": 2147.95591242095,
+        "TRAGEDY": 1518.790643334625,
+        "Turtle AI": 864.8038142296439
+      },
+      "se": {
+        "BoneCrusher!": 32.30408948030965,
+        "Cobra": 41.819163966695406,
+        "Hover AI": 37.70465851060605,
+        "Nexus": 34.92644755046076,
+        "NullBot": 30.720733721140334,
+        "SemperFi": 41.819163966695406,
+        "TRAGEDY": 92.15657653925254,
+        "Turtle AI": 39.33450410906937
+      },
+      "evidence": {
+        "subject_digest": "3673c6128898d840c3b153d23970ee42592f66eca9ac0eff0d0217a65beba1cc"
+      },
+      "subject_digest": "3673c6128898d840c3b153d23970ee42592f66eca9ac0eff0d0217a65beba1cc",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            0,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
+    },
+    {
+      "id": "3e4305f0e942aa14712a2b49a47d8431a8bfe32ec88cc8ccd96161faeef91222",
+      "timestamp": "2026-12-19T23:29:36.107+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "ac8c3eaa18fcc11d1dfcb8b55b7b211f07e1c9bb8fac361090359a033eea79a4",
+      "games": 28,
+      "points": 16.5,
+      "ratings": {
+        "BoneCrusher!": 1712.138044037335,
+        "Cobra": 2131.326605238705,
+        "Hover AI": 928.0542699583143,
+        "Nexus": 1103.1891401979426,
+        "NullBot": 1519.4915158845654,
+        "SemperFi": 2129.560394716157,
+        "TRAGEDY": 1628.1749780601494,
+        "Turtle AI": 848.0650519068315
+      },
+      "se": {
+        "BoneCrusher!": 31.722148409626225,
+        "Cobra": 41.02539952859128,
+        "Hover AI": 38.295803852159395,
+        "Nexus": 35.53020315891482,
+        "NullBot": 30.689957695034636,
+        "SemperFi": 40.97730557148415,
+        "TRAGEDY": 91.13600484767504,
+        "Turtle AI": 39.94540901883217
+      },
+      "evidence": {
+        "subject_digest": "805bf1263482c1ef354367b604ee0b49a0c3436df0ba7a4c6e6e1acce417b842"
+      },
+      "subject_digest": "805bf1263482c1ef354367b604ee0b49a0c3436df0ba7a4c6e6e1acce417b842",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
+    },
+    {
+      "id": "6e751dc2807e15c61afe8f35f092c7965c319cbc7cb53f5fe21bb843bff4a3ef",
+      "timestamp": "2026-12-19T23:33:25.717+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "de7603b5e6bebd2d2444b4d2964fdc148b6d5d2960ea4f9369cdf3c7dbb59f34",
+      "games": 28,
+      "points": 15.5,
+      "ratings": {
+        "BoneCrusher!": 1718.985093735735,
+        "Cobra": 2136.022382696998,
+        "Hover AI": 935.6091477032784,
+        "Nexus": 1110.7924525690878,
+        "NullBot": 1530.216153546917,
+        "SemperFi": 2137.788151041317,
+        "TRAGEDY": 1574.9832658855528,
+        "Turtle AI": 855.6033528211138
+      },
+      "se": {
+        "BoneCrusher!": 31.87718030430792,
+        "Cobra": 41.193145871902644,
+        "Hover AI": 38.09240750073243,
+        "Nexus": 35.30476542034404,
+        "NullBot": 30.627264660453253,
+        "SemperFi": 41.24097427922983,
+        "TRAGEDY": 91.33853622417566,
+        "Turtle AI": 39.752166966336205
+      },
+      "evidence": {
+        "subject_digest": "0abc802be9ac7ce37ac9d8e165fb19e2a4161c9ce58725db44023bbc80cd67e8"
+      },
+      "subject_digest": "0abc802be9ac7ce37ac9d8e165fb19e2a4161c9ce58725db44023bbc80cd67e8",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
+    },
+    {
+      "id": "7b3a751b8640d52238a6e48c4dafa5c05af2d7531656e1720bb196b87f57f059",
+      "timestamp": "2026-12-19T23:37:57.350+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "ac8c3eaa18fcc11d1dfcb8b55b7b211f07e1c9bb8fac361090359a033eea79a4",
+      "games": 28,
+      "points": 15.5,
+      "ratings": {
+        "BoneCrusher!": 1718.985093735735,
+        "Cobra": 2137.7881510413176,
+        "Hover AI": 935.6091477032783,
+        "Nexus": 1110.7924525690876,
+        "NullBot": 1530.216153546917,
+        "SemperFi": 2136.022382696998,
+        "TRAGEDY": 1574.9832658855526,
+        "Turtle AI": 855.6033528211137
+      },
+      "se": {
+        "BoneCrusher!": 31.87718030430791,
+        "Cobra": 41.2409742792298,
+        "Hover AI": 38.092407500732406,
+        "Nexus": 35.30476542034401,
+        "NullBot": 30.627264660453253,
+        "SemperFi": 41.193145871902615,
+        "TRAGEDY": 91.33853622417564,
+        "Turtle AI": 39.75216696633618
+      },
+      "evidence": {
+        "subject_digest": "772be83e7ab2bfa25edbaae0f6bfe0b86841a17bd497ae8fc06b3d3bdd07da0a"
+      },
+      "subject_digest": "772be83e7ab2bfa25edbaae0f6bfe0b86841a17bd497ae8fc06b3d3bdd07da0a",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            1,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
+    },
+    {
+      "id": "a47e9c41d2e862650695e095f6ca933be4ac339873a012c38e15121f5e7d4a3f",
+      "timestamp": "2026-12-19T23:44:15.525+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+      "games": 28,
+      "points": 13.5,
+      "ratings": {
+        "BoneCrusher!": 1735.2043282800264,
+        "Cobra": 2154.285648143462,
+        "Hover AI": 951.6695396247841,
+        "Nexus": 1129.2280381214284,
+        "NullBot": 1539.986290968923,
+        "SemperFi": 2154.285648143462,
+        "TRAGEDY": 1463.6148059211234,
+        "Turtle AI": 871.7257007967908
+      },
+      "se": {
+        "BoneCrusher!": 32.541585900421666,
+        "Cobra": 42.02116785817798,
+        "Hover AI": 37.274090254423214,
+        "Nexus": 34.40949556212603,
+        "NullBot": 30.77608108741299,
+        "SemperFi": 42.02116785817799,
+        "TRAGEDY": 92.60840906862911,
+        "Turtle AI": 38.97547102155548
+      },
+      "evidence": {
+        "subject_digest": "6d8f0b97e7e6e97d33982868a19a36be51f7baf4e5834928b33a2d51f955984f"
+      },
+      "subject_digest": "6d8f0b97e7e6e97d33982868a19a36be51f7baf4e5834928b33a2d51f955984f",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
+    },
+    {
+      "id": "bdadf4c92d0582f25295dc6e3982141e77d5c363f385650696048c711ba4ec64",
+      "timestamp": "2026-12-19T23:49:19.087+01:00",
+      "kind": "league",
+      "label": "Full league",
+      "sha256": "ac8c3eaa18fcc11d1dfcb8b55b7b211f07e1c9bb8fac361090359a033eea79a4",
+      "games": 28,
+      "points": 14.5,
+      "ratings": {
+        "BoneCrusher!": 1723.4672605880792,
+        "Cobra": 2143.842983659047,
+        "Hover AI": 948.3897356429509,
+        "Nexus": 1125.0485911423352,
+        "NullBot": 1527.8570358661655,
+        "SemperFi": 2143.842983659047,
+        "TRAGEDY": 1517.256006795815,
+        "Turtle AI": 870.29540264656
+      },
+      "se": {
+        "BoneCrusher!": 31.95405269477348,
+        "Cobra": 41.58842304167066,
+        "Hover AI": 37.184857925744105,
+        "Nexus": 34.335640559455086,
+        "NullBot": 30.38019492286976,
+        "SemperFi": 41.58842304167066,
+        "TRAGEDY": 91.56477265337449,
+        "Turtle AI": 38.8421822286636
+      },
+      "evidence": {
+        "subject_digest": "85896dc918e56838174b5f660042d3e50fa981ca46e0a4dc7e0c0c6bc6d75225"
+      },
+      "subject_digest": "85896dc918e56838174b5f660042d3e50fa981ca46e0a4dc7e0c0c6bc6d75225",
+      "pairs": [
+        {
+          "map": "Gamma",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Nexus",
+          "scores": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "NullBot",
+          "scores": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Gamma",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            0.5
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "BoneCrusher!",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Cobra",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Hover AI",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Nexus",
+          "scores": [
+            0.5,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "NullBot",
+          "scores": [
+            1,
+            1
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "SemperFi",
+          "scores": [
+            0,
+            0
+          ]
+        },
+        {
+          "map": "Monocot",
+          "opponent": "Turtle AI",
+          "scores": [
+            1,
+            1
+          ]
+        }
+      ],
+      "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+      "platform": "Windows"
     }
   ]
 }

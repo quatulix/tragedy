@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 597" role="img" aria-labelledby="title summary">
 <title id="title">Warzone 2100 4.7.0 · Local Elo</title>
-<desc id="summary">2026-12-19   ·   Medium   ·   Gamma + Monocot   ·   28 TRAGEDY games   ·   1,680 stock games. SemperFi 2125, Cobra 2123, BoneCrusher! 1703, TRAGEDY 1624, NullBot 1515, Nexus 1114, Hover AI 937, Turtle AI 859.</desc>
+<desc id="summary">2026-12-19   ·   Medium   ·   Gamma + Monocot   ·   28 TRAGEDY games   ·   1,680 stock games. Cobra 2144, SemperFi 2144, BoneCrusher! 1723, NullBot 1528, TRAGEDY 1517, Nexus 1125, Hover AI 948, Turtle AI 870.</desc>
 <style>text{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="100%" height="100%" fill="#101d2b"/>
 <text x="26" y="39" text-anchor="start" font-size="25" font-weight="700" fill="#eaf1fa">Warzone 2100   /   Local Elo</text>
@@ -22,44 +22,44 @@
 <text x="666.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">2500</text>
 <path d="M666.0 121V517" stroke="#324960"/>
 <text x="26" y="156" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">1</text>
-<text x="56" y="156" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">SemperFi</text>
-<rect x="198" y="139" width="397.74" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="156" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">2124.7</text>
+<text x="56" y="156" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Cobra</text>
+<rect x="198" y="139" width="401.33" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="156" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">2143.8</text>
 <text x="894" y="156" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">429  /  14  /  41</text>
 <text x="26" y="205" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">2</text>
-<text x="56" y="205" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Cobra</text>
-<rect x="198" y="188" width="397.41" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="205" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">2122.9</text>
-<text x="894" y="205" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">428  /  15  /  41</text>
+<text x="56" y="205" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">SemperFi</text>
+<rect x="198" y="188" width="401.33" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="205" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">2143.8</text>
+<text x="894" y="205" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">429  /  14  /  41</text>
 <text x="26" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">3</text>
 <text x="56" y="254" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">BoneCrusher!</text>
-<rect x="198" y="237" width="318.85" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="254" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1703.2</text>
-<text x="894" y="254" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">308  /  7  /  169</text>
+<rect x="198" y="237" width="322.63" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="254" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1723.5</text>
+<text x="894" y="254" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">309  /  8  /  167</text>
 <text x="26" y="303" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">4</text>
-<text x="56" y="303" text-anchor="start" font-size="18" font-weight="700" fill="#ffc45e">TRAGEDY</text>
-<rect x="198" y="286" width="304.01" height="22" rx="3" fill="#ffc45e"/>
-<text x="744" y="303" text-anchor="end" font-size="19" font-weight="700" fill="#ffc45e">1624.0</text>
-<text x="894" y="303" text-anchor="end" font-size="16" font-weight="400" fill="#ffc45e">14  /  5  /  9</text>
+<text x="56" y="303" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">NullBot</text>
+<rect x="198" y="286" width="286.01" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="303" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1527.9</text>
+<text x="894" y="303" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">242  /  25  /  217</text>
 <text x="26" y="352" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">5</text>
-<text x="56" y="352" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">NullBot</text>
-<rect x="198" y="335" width="283.59" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="352" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1514.9</text>
-<text x="894" y="352" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">242  /  25  /  217</text>
+<text x="56" y="352" text-anchor="start" font-size="18" font-weight="700" fill="#ffc45e">TRAGEDY</text>
+<rect x="198" y="335" width="284.03" height="22" rx="3" fill="#ffc45e"/>
+<text x="744" y="352" text-anchor="end" font-size="19" font-weight="700" fill="#ffc45e">1517.3</text>
+<text x="894" y="352" text-anchor="end" font-size="16" font-weight="400" fill="#ffc45e">12  /  5  /  11</text>
 <text x="26" y="401" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">6</text>
 <text x="56" y="401" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Nexus</text>
-<rect x="198" y="384" width="208.51" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="401" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1113.8</text>
+<rect x="198" y="384" width="210.61" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="401" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1125.0</text>
 <text x="894" y="401" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">93  /  81  /  310</text>
 <text x="26" y="450" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">7</text>
 <text x="56" y="450" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Hover AI</text>
-<rect x="198" y="433" width="175.46" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">937.3</text>
+<rect x="198" y="433" width="177.54" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">948.4</text>
 <text x="894" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">57  /  32  /  395</text>
 <text x="26" y="499" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">8</text>
 <text x="56" y="499" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Turtle AI</text>
-<rect x="198" y="482" width="160.84" height="22" rx="3" fill="#77b9e8"/>
-<text x="744" y="499" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">859.2</text>
+<rect x="198" y="482" width="162.92" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="499" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">870.3</text>
 <text x="894" y="499" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">0  /  95  /  389</text>
 <text x="26" y="549" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">Field mean 1500   ·   Both starts per map   ·   Active at the time limit counts as a draw</text>
 <text x="26" y="574" text-anchor="start" font-size="14" font-weight="400" fill="#afc3d6">TRAGEDY   /   SHA-256   ac8c3eaa18fc     ·     Reference   9bc6716847c8</text>
