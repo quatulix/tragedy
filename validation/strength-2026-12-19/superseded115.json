@@ -1,0 +1,586 @@
+{
+  "utc": "2026-12-19T09:58:07.034660+00:00",
+  "reason": "The intermediate motor charged the destination click but omitted Alt on scouting orders. Supersede all four active menu-only comparisons, independent of scores. Preserve all plans and completed records for diagnosis only. Start new registered comparisons with both prices and the UI behavior of the stock 4.7.0 command selector.",
+  "batches": {
+    "strict104": {
+      "runs": {
+        "strict104-old": {
+          "planned": 112,
+          "completed": 17,
+          "plan": "9e2126ad108d1f32adbea7fb40b429bfb7d2d4d8a8de434708ea64aa521f9388",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "seed": 546249664,
+              "match": "6374d241fc12e8cfba7c5bc357c944121a552599f50dff8cff71ced1c71fdcce",
+              "sha256": "5d7fc43f07d932927d74d45e9598831704854234559634d4feb26fb09d7704ce"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 546249664,
+              "match": "3b86d8e0817cc08e407376d35f271f472019bb7e66aff2b288d022ea7bb08250",
+              "sha256": "362eb67bf8f6fafcce18204a3a01154fc65da2b94cc8d25b362e041a1daa4c09"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 546249664,
+              "match": "f87c3c81278fb3483bb4098a69b0d45050cab75ea509eb6f0f9b92a84498299d",
+              "sha256": "31762fc59df6d463b1802c37c78372e7315aa9811027f2ebf9f31018167bddea"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 517007532,
+              "match": "ccd3c0349e6ae41daf4b87170c83a9ec73e370a20f2fc80ee2c98178380dadfa",
+              "sha256": "e4a8a8b2e8cc6af0c55d298a642baf1d96d9e9f227a4ff38c41068ffdcfd115d"
+            },
+            {
+              "game": 5,
+              "points": 0,
+              "seed": 546249664,
+              "match": "f12399175a0e438b06521c88acf6c3c15b30d39967f083fe52a218252b5b56d2",
+              "sha256": "45d601b6a3713c42ae9305b56b39e4ecd12cbc16a6164e2e966816eccb0ff727"
+            },
+            {
+              "game": 6,
+              "points": 0,
+              "seed": 517007532,
+              "match": "b9713a94831805de19dd8f0b6ee717095e55b68401e7440a408e7844a7466b7f",
+              "sha256": "1a52d2c43ff9139442ac197c36cc0291ccfc5e6a1573eb6796cb7f6134cd508e"
+            },
+            {
+              "game": 7,
+              "points": 0,
+              "seed": 1763911203,
+              "match": "cadb62a2e672ec580d051b1015d4aae9f6795eb9d9c2fbf430c61e40f823c262",
+              "sha256": "deeb4846ad65f23f82239249c56f2556f0017801b4abd69a559a6d05e94fdb4f"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 230024198,
+              "match": "d2254d7112f2488b723855d723903363360ec5c1bb77b866bdb75d29bf625a92",
+              "sha256": "5f4d050e8d2d368ecf084d1aaa1b1567a572cd70190b2adb519077802dd2e474"
+            },
+            {
+              "game": 9,
+              "points": 0.5,
+              "seed": 864207452,
+              "match": "c4256f4127847d48c1e39c1e4503a44cbcdd6853eacd5012b008b33703fa1b27",
+              "sha256": "4cb73fd39acb979a5791a3cca892302d9985190bb32060907d46ff787729d452"
+            },
+            {
+              "game": 10,
+              "points": 0.5,
+              "seed": 492111766,
+              "match": "73cfa1cd1d8bc29e3960b8abb14f58d32744b92041a085072d484a4b730b33f4",
+              "sha256": "5ddf571db3fa85e894ca767c5998b688ccca48edb22812f523eebfda2955bf85"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "seed": 2110568611,
+              "match": "42a8edfef3e8b9ad41b88ecc95e19d70727777b72190566ef9052f4f9d782c3b",
+              "sha256": "73406c89432df7ed9637905aa5f41fc85c19201856ecbe4d59d5087a8817faf3"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "seed": 88497643,
+              "match": "a50c7ff3dc991cd2587b7063dcc4e6f7744e20ba4cab59a77fbf8079b33a94e6",
+              "sha256": "4c41fd52781d1bede153262b9d4f32af14ee7af4488d85cb0d9667871bc350a0"
+            },
+            {
+              "game": 13,
+              "points": 0,
+              "seed": 593628137,
+              "match": "86f2b6aef1b78c1087782b2889e25560108545e6420754d5739a17c8361683e3",
+              "sha256": "ba4c1d491f7dd9194e9aeac29d01f481c06088d781b7b801a455135d5b1fdb84"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "seed": 94642719,
+              "match": "9c344778f139749de712b37cd96c2fd52891ab55e46c92299103b9c2695644f3",
+              "sha256": "650ae2eeecc3fe87c3eefdd00cf3a4a1ec7f65e9cfe94e119d3099aef1ddb5b9"
+            },
+            {
+              "game": 15,
+              "points": 0,
+              "seed": 1637976991,
+              "match": "926e0c165c27245a92d972801f584cb8aba200efb28dfeea41b612dc96cd398d",
+              "sha256": "832348491331e4a8bca821465f0bec73f3caca9ad6bbc55dc11e485f33818dac"
+            },
+            {
+              "game": 16,
+              "points": 0,
+              "seed": 691797323,
+              "match": "d45cfc4a0ae6a080cb23c9646f0e913680fdd9282f50218281ba65a8b08dfec6",
+              "sha256": "baf423dd5223980b0202664ff28d30589a76bd356c3358bac372f1495d38d5a3"
+            },
+            {
+              "game": 17,
+              "points": 0,
+              "seed": 92271049,
+              "match": "98db24e91827386121797df5a8d011f0c9cf47fc96e071ef9791b64dd98e577d",
+              "sha256": "36c24516000b367488e7e6f26d120ca5b3e731b8ba6a3062c1632a5c1b7713a5"
+            }
+          ]
+        },
+        "strict104-new": {
+          "planned": 112,
+          "completed": 19,
+          "plan": "836d85b167feaf0dc879e71a1022ab23521e52bd9c6c31b7ddc6dd911b400338",
+          "records": [
+            {
+              "game": 1,
+              "points": 0.5,
+              "seed": 517007532,
+              "match": "b7ac32c71f7029b163049c540fb496f5a7e6b913613201ef8c30c2db8ea210e5",
+              "sha256": "a12ad1dc7a49826026b25f52019d224603c449afbd71f9899bf9392f67f116f5"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 517007532,
+              "match": "413353b5e90e597d759122770367d59a77cc614b368b5c5c978f8bcd6c783497",
+              "sha256": "a5d6071cc9b29cb6dc7931f04e7c4a17290fe3383754532d1c261cacddafaa86"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 546249664,
+              "match": "eb0cc2c998daab7c48db117b869d18826f35a39981b04a2a40b0806361ac9555",
+              "sha256": "9c77bcfcd0a810962562d688849aa3071003c5a41b40c4ffd0ffaadc97d74b13"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 546249664,
+              "match": "db9ada5b47be99b08a3a6c4db4cb357c5780bb1a58e4b0a0894fb322e2b1a09b",
+              "sha256": "8dcc4c11f1f4ff36c048d360daba89ba571457f3ec6ca55d8cbbf8a6d06729eb"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "seed": 517007532,
+              "match": "1862d4d2a53933130720c41814117b88815dd6f67f034c452c2bc781df8c8cff",
+              "sha256": "3a8653528003fb725666501552df3e831bfb34402fe832499e4c521f061c63c6"
+            },
+            {
+              "game": 6,
+              "points": 0,
+              "seed": 546249664,
+              "match": "5c6a8a2bd948ecc2b7628df7590d2c8fa5256a18600ab22c1569eb55082a3835",
+              "sha256": "e39937e3aae62ee75374bd971683adf484fce36f1ddcf20595d391cfb815b8f1"
+            },
+            {
+              "game": 7,
+              "points": 1,
+              "seed": 107602547,
+              "match": "29f029a8dbe56e075ce8b859a55dbcedfe463ae258d64488d8df45f71c7771cc",
+              "sha256": "35b49cea35e5cdcd417869ec5553ba13807a820f96a7d0f87739d04d91067c18"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 230024198,
+              "match": "3e46d821cd34f60b73960a43980da1f71fed533f659a66e86f72d725acbe15e3",
+              "sha256": "42d951a4563ffdb75699653b5e32a69374f9c90571086ab4619d324a737c250c"
+            },
+            {
+              "game": 9,
+              "points": 1,
+              "seed": 864207452,
+              "match": "64aaeb5915298203e2a3fdb2d8c536038df735e150767c4589431c0613efbe26",
+              "sha256": "944dabc79767314d0c997d43d72807d12d185eae67be0b47b8fa3149337bb736"
+            },
+            {
+              "game": 10,
+              "points": 1,
+              "seed": 492111766,
+              "match": "696204f3fe207be375de8236845b752873b38f97f2aa7f076ce6e0ce05eb8b1f",
+              "sha256": "15e3302bb3fc662e5c8cd586f883f9c2baf6a13fa90d529e12b47670caf28184"
+            },
+            {
+              "game": 11,
+              "points": 1,
+              "seed": 445987558,
+              "match": "a19f9207cc744feba5670ef6fb64e7d7d68059245133cc608d21a972fa96209a",
+              "sha256": "b967330addf8c34b78e7ff67ba40e9f5d81522417fdeaa48b8ff2cd8aec8ec9d"
+            },
+            {
+              "game": 12,
+              "points": 1,
+              "seed": 88497643,
+              "match": "f4a8decda010c4c6561285139c94ebac971f345906bc5b639b2c94b3de579ed6",
+              "sha256": "3bfa8fcb7a74158f70951773ebfc6a4a2c79daf534c07599fee5e6dd5ac8344e"
+            },
+            {
+              "game": 13,
+              "points": 1,
+              "seed": 593628137,
+              "match": "ee732562ee617291cd7ff0858d78adf3ec19c710e008f91db8ca92baef7d98e0",
+              "sha256": "b13e1f6b4155c918be540d0942bef4c642874c6daca0ad536f50e4aef6241bdd"
+            },
+            {
+              "game": 14,
+              "points": 1,
+              "seed": 94642719,
+              "match": "15654d180478c57ebce8e88a059f3f28bad817d436263ab5ae0f764e1387b487",
+              "sha256": "620c3791e8d67b75cdaf1190176c71a0d8a5c39e142ccbc6fb5ea399ef5dfe11"
+            },
+            {
+              "game": 15,
+              "points": 0,
+              "seed": 1637976991,
+              "match": "da6d9b297a6309d061b6f1bb118f861fc3ad758e46784569f09fbcb28a3c4029",
+              "sha256": "7e9f94587a0d4a020d147af6ad44fc67f0fcdc381e6e409e80670751953b8d65"
+            },
+            {
+              "game": 16,
+              "points": 0,
+              "seed": 691797323,
+              "match": "fbf8fb2409c5242452e6fcdac5365515f05e9f7cfda0b935cb3d36a05d57a3b5",
+              "sha256": "a32358af3f8acd5722764fec014ab96ba513fc5ba9d9f2048a5a2c69609a3815"
+            },
+            {
+              "game": 17,
+              "points": 0,
+              "seed": 92271049,
+              "match": "a857868a68d352a58d336594a388f72f8243c5206efd3f2fd34f20bd20c3c50e",
+              "sha256": "eaa3863c7df3a793959a956867495640ae6967a361866a5e43fa30778d2f327f"
+            },
+            {
+              "game": 19,
+              "points": 1,
+              "seed": 1507246800,
+              "match": "ea1f5555ab5c3c654a5329eca76cd0fa6169f58960d48606266ea0823f24afb5",
+              "sha256": "0dceecf7452204d2e0a2984fba63241818ca4dd9163d36d047fd0c416e81c128"
+            },
+            {
+              "game": 20,
+              "points": 1,
+              "seed": 393710283,
+              "match": "ef6cf9229e5693ab1e4f93fed33a5f9d9c97cf5e8589b40176895686b089002b",
+              "sha256": "066979f1051b37c9d609b7a06602bb665cb91975aaddf6403ab2fb15e84c7d49"
+            }
+          ]
+        }
+      },
+      "interrupted": 9
+    },
+    "ledger103": {
+      "runs": {
+        "ledger103-excise": {
+          "planned": 28,
+          "completed": 8,
+          "plan": "ea2b53747c930b0d6f8775da7d1f1be56c29c80e89b1d23152f92087fb5e27cc",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "seed": 395146554,
+              "match": "f8e8a676e1389e72e5252fd5e524fe727224c604d2a0d57747dc7db4583899ff",
+              "sha256": "58ffd7f908f24b9b0037d24e4b299db4960233e4830c6b2f1333fef1c2dc928d"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 395146554,
+              "match": "cba5ae9f57a79234f8935e83f0edb2b7867ac1f78241b5a52be188125050d4cc",
+              "sha256": "a4533def31d09508d855fa9284197e65a3aa1ac4a5383c247abcaab2316e8878"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 1349519687,
+              "match": "a02a92646e2b934ca1bfd697e24910379ff6c34dca04682452bcf3d20e74b31a",
+              "sha256": "173ca8d944035d72cf6aa9e9211ca16a9720160414a82fbc3f1ffa09628e9c04"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 926102136,
+              "match": "98a048a263cdcda5ac7bb51adab91c4923cd42bfab1808b219dd6e7008809ea4",
+              "sha256": "5b3bf4f3c2880e4fc33f4564f2e478a059d26113660b1e43ecc0f1251fdd1b10"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "seed": 1692973756,
+              "match": "5b8c1ff3f239e69924f40a555189da1c4c33a75d722f7457d286c82b1fb418f0",
+              "sha256": "caf0947e109ba9486b85f60efce99eb285598215e23d84f77e0fd6bf3e0528be"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "seed": 1269226162,
+              "match": "679f01822dc7d481637b003d38d92f91c795e20063bb6b434d8a87d4c8eb92f4",
+              "sha256": "88644f0d314c92b07f9761328332c0de34150290780a76240cdd2a96dd0fe6f5"
+            },
+            {
+              "game": 7,
+              "points": 1,
+              "seed": 685539334,
+              "match": "643c1acafdd4d80e6d68ab55256bf19d805de12bb08aa51aeb804aec639a45ad",
+              "sha256": "b4987787de4a609562ddcdc15cd0b8816599e54d8d525a431e238a063297c337"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 822057132,
+              "match": "4088bf99daf4bfe4fedc5ed9c3c9d8a8a57e0e7db125fc88c3d7c20e815dc870",
+              "sha256": "1e51e6189fdd5ad43672099a526fa4d595f115155c8d7354549f22f58b59ba5a"
+            }
+          ]
+        },
+        "ledger103-profit": {
+          "planned": 28,
+          "completed": 8,
+          "plan": "7e0802aefec29e601734dd36d39e44cce9a6fee9df1030843d4e505d08777b4b",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "seed": 395146554,
+              "match": "f6e07ddd72d04710c7c7ff8eae56906d746a829d05cfd2d5f7756e943765db19",
+              "sha256": "d293367f0369bbae78a3d9e874abd6de0d1598c4498f90af92b2623572dc4d66"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 1349519687,
+              "match": "1c462919409c68488ebf080658c9a7a9e388332b49f8adf146b4358af13dcfc0",
+              "sha256": "97f5be03e6cc7d4a3d6ad5aa17a654c2bf9bb251a466dfae9a655a03ba1f82d3"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 395146554,
+              "match": "c6d494ca8761e51baf26a22c8126f16a0a44b3815d30da0a32432926f4ca0861",
+              "sha256": "7f19cfddace4434647b349165764b0f9d96800d7ea73c957a2d7b95ab0633552"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 926102136,
+              "match": "456c44fb72e3d5ace9122255b639aa96a031a8cb54008e769a03eed24ddb62b4",
+              "sha256": "db9642d05a11dea592585cfab615fc1cff8b6d2c524f2d96fb2c1ffe7d575390"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "seed": 53357052,
+              "match": "5178c4cee81ff96a4d955e5f5bd371d76d0d0ecb7197b7543363320df5121377",
+              "sha256": "21c324709e699b4bc7467bf3b6bcefe749645a06c6ea2073ae219abadaf8134b"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "seed": 1269226162,
+              "match": "5db766ed5b6be82c3bcbca063d56f0025a087534d60842c31581d093630c1787",
+              "sha256": "2845f1cd98ace73090adb6f6083058596e09e0a5066fc9a390ea01289651d526"
+            },
+            {
+              "game": 7,
+              "points": 0.5,
+              "seed": 685539334,
+              "match": "296801f7dcfc34e750da1ef60afb4e106eade2d3bd8821ceb5e4c85dfa4e583b",
+              "sha256": "839ddfc43bdca993f85f8a0f71c48590612986ba98b1d36052ce92c7a017cc43"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 822057132,
+              "match": "bf3cdc563a052e3eb7564fe799c89d961a397c51942cc47297c22a92d391e4cd",
+              "sha256": "4205cd5b10e7b3a796b77345f7785163a3d450c7270d61c7616becde132f417a"
+            }
+          ]
+        },
+        "ledger103-jetty": {
+          "planned": 28,
+          "completed": 8,
+          "plan": "ef5c6b27a9eb1cd6f2c4f453db3142fbc78088362a78b0ee028ac7def8c128dd",
+          "records": [
+            {
+              "game": 1,
+              "points": 0.5,
+              "seed": 395146554,
+              "match": "26a5e966b664636815abe8834760eb484c16c717481122de0fffc46504b123dd",
+              "sha256": "10344bef27069c9d6602bf37c0423cb5b484ceb4f2960d4e0e7d3a15852f1abc"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 1349519687,
+              "match": "ba6a45ac7ca9a53abf2f08da1e01de343de0a8e438e8d17ed972f507f62f5a01",
+              "sha256": "abc47662a00468ce095f728cf690f0cbbaadb91566a16fc84d6a6e77aa433c43"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 395146554,
+              "match": "21779e7d44065edec252361525da6eb641d88a47c3ef281b995fef665460ad46",
+              "sha256": "7b060ae2db6a376a9241570b366f88b1877a789f93117ec1e3029b72d9e535d5"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 926102136,
+              "match": "7ed04351d099b720a061ce9d574abe3d865e48d68aa9cf7aa48c0ae9198a427d",
+              "sha256": "cc9142064525c764d9d0106287f00aacec749e2fe089df2d8886a18c57fc8856"
+            },
+            {
+              "game": 5,
+              "points": 1,
+              "seed": 53357052,
+              "match": "f2b05eb60be6260f03b96a71d383fec3c2af2d3b3013b13fc76dbf87a3ebff44",
+              "sha256": "f9d8cc969212f05bf2b292ff3042644a079ed8c473828a1ea01b027dd7f6683c"
+            },
+            {
+              "game": 6,
+              "points": 0,
+              "seed": 1269226162,
+              "match": "833d0d71ce458be8c6aefc802116fc8ebd2c5df170b3f78e1464d5476c3d3c40",
+              "sha256": "4a35b6f251981d26e85fc20aec144d8074ab171b151959081630b910e9212234"
+            },
+            {
+              "game": 7,
+              "points": 1,
+              "seed": 685539334,
+              "match": "c29c4e46d5c5a95eec1ccd6ae3e7826250353214e09d3e1f9132896ba1f8c4de",
+              "sha256": "7f9d6eb9c8350d35cc4fcb5e75e20ce9e6c0e16e50d77b86c14d32043eb4bdcb"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 822057132,
+              "match": "b8f433d6098a4ea8621f94df98d10d40bc1426134f5a919ce9e3ef283db25635",
+              "sha256": "5c9b9a13416768b79b1091b86623c0f347216946f35e68e92373cf27215079c5"
+            }
+          ]
+        },
+        "ledger103-berth": {
+          "planned": 28,
+          "completed": 8,
+          "plan": "7494eb28c0036b0bb4c03cc0a51f09fb92fab375f8a3e355e10dfd15924ef88c",
+          "records": [
+            {
+              "game": 1,
+              "points": 0,
+              "seed": 395146554,
+              "match": "c231a9747ddff892fe20c8c5b352d6a25461bf6a0ba0483cee449c3eb7c9124d",
+              "sha256": "9691b6f5be43526528a678f0d59be379aeef9dc7b8b75a1da6db999920915a66"
+            },
+            {
+              "game": 2,
+              "points": 0,
+              "seed": 1349519687,
+              "match": "72e4b9d2919d6ab06fb06af9874943c071286dc4ac0f44825d9b6299b9f3b27a",
+              "sha256": "bee7e0c6e02f4395f5f1402195f67b28c1e10e3d1fcb536cdb7f1a6a4a2e9d35"
+            },
+            {
+              "game": 3,
+              "points": 0,
+              "seed": 1298279897,
+              "match": "3d0b6262b95ba4fd4066c72e2fe372fa43dfde90e6fec2c168c29c620f7978ca",
+              "sha256": "20b28f81f711fdcc85192a95ea24c14f5238cbc0ed72766e61bf0f6525a09ea1"
+            },
+            {
+              "game": 4,
+              "points": 0,
+              "seed": 926102136,
+              "match": "b72f25caa849e477532cb1f82f255331e74785fb8c3f1adf9b30f7eb101f3d16",
+              "sha256": "5f76cfa6a15e9b06b391ad571fdb7099b6d0a079ffd77aed850f80d35c48699b"
+            },
+            {
+              "game": 5,
+              "points": 0.5,
+              "seed": 1692973756,
+              "match": "cd90d3cd65792058b003429adfdb8bd3aae857b2f59820732a1b269bbb62070d",
+              "sha256": "0ae98022a87f777cc7b47faea9a67a95ac03f0e6edea31f750adc0fcbe452d35"
+            },
+            {
+              "game": 6,
+              "points": 1,
+              "seed": 1269226162,
+              "match": "85420adef30fc41a53a988a397d6f24ecbdaf279a2bf46089a8c3cadde47c47d",
+              "sha256": "6a9cc513e2fc3edfd0c58d7229dc2f948317448ac947934bf38d544dc3bb79c9"
+            },
+            {
+              "game": 7,
+              "points": 1,
+              "seed": 685539334,
+              "match": "8acc363672a8a3bcae33c1e55b34c22a384c01c3415ff11437eb62ea94626c88",
+              "sha256": "069bc8bb3f83ca80ac96f526749c7c6c41738870661e4ee13d2cc563f377ecf0"
+            },
+            {
+              "game": 8,
+              "points": 0,
+              "seed": 822057132,
+              "match": "7fe0d8bf7bb1816ad21d69a2441d16ad05dd82b8126cb60701fbb4b229cc2674",
+              "sha256": "0b4d599b5de061197149efde6d47f01632bdaa6cf87beb40ecb304691b218520"
+            }
+          ]
+        }
+      },
+      "interrupted": 12
+    },
+    "strict-extra": {
+      "runs": {
+        "strict-extra": {
+          "planned": 24,
+          "completed": 2,
+          "plan": "c090e0c56d0863193827b4746ab173de5c07c33e1e21090942ff7030c549d7fd",
+          "records": [
+            {
+              "game": 1,
+              "points": 1,
+              "seed": 892292724,
+              "match": "86be47f650032d8ec8cba67bb40e6bbdbf292786e2788b8cbbfc4b0c4272c278",
+              "sha256": "fcd54d0df30362c0ffb587f82d12e6e3673ca4d4c0fb1c6ec948bb5ffa7709b6"
+            },
+            {
+              "game": 3,
+              "points": 1,
+              "seed": 892292724,
+              "match": "5264fab9fe37a3aa546d8522946924de75c1ef4df6e9a2dc0f82bb3ca44e899a",
+              "sha256": "222873c0a4b1afdda261bee2f413f332e66f432a363f14d07a67955120f4c7a0"
+            }
+          ]
+        }
+      },
+      "interrupted": 3
+    },
+    "strict-direct": {
+      "runs": {
+        "strict-direct": {
+          "planned": 16,
+          "completed": 2,
+          "plan": "bdc415ad7a1988d76f9f963f93840596d5c6a2f986a5c2da0e4e211b2f0f84e4",
+          "records": [
+            {
+              "game": 2,
+              "points": 1,
+              "seed": 1107923098,
+              "match": "6de9527222ebccbc267ed59839a356afd078416778de0b0d7dd5f634e7f7377a",
+              "sha256": "3e2504636102da4a4636750325457a0fa09d32ca4faeb9adee01069de4a6f24c"
+            },
+            {
+              "game": 3,
+              "points": 1,
+              "seed": 720750528,
+              "match": "686629015506a779fb60fc68e30245a28a1316ecab7a546a2991e50ab474dde4",
+              "sha256": "7c95ed1e343e4272101422a6f7be457568afe28034dc15ac00f0fac7695bc8cf"
+            }
+          ]
+        }
+      },
+      "interrupted": 3
+    }
+  }
+}

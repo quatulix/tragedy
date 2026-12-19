@@ -124,13 +124,17 @@ def traffic(ids, anchors, world, inputs, plans):
                   and sorted(g["actors"]) == expected, "No shared order for the full tile")
     # Check every step of the first successful selection, including the
     # paid camera journey, without counting cancelled attempts as progress.
-    steps = [g for g in inputs if g["key"] == order["key"] and g["t"] <= order["t"]]
+    assert order.get("controls") == 2 and order.get("applied") == expected, "Wrong group recipients"
+    steps = [g for g in inputs if g["key"] == order["key"] and g["action"] == order["action"]
+             and g["t"] <= order["t"]]
     starts = [i for i, g in enumerate(steps) if g["step"] == "box-start"]
     assert starts, "Missing drag selection"
     steps = steps[starts[-1]:]
     assert [g["step"] for g in steps[:4]] == ["box-start", "box-end", "ctrl", "bind"]
-    assert all(g["step"] == "camera" for g in steps[4:-1])
-    assert steps[-1]["step"] == "command" and len(steps) >= 5
+    suffix = ["alt", "command"] if order["kind"] == "scout" else ["command"]
+    assert [g["step"] for g in steps[-len(suffix):]] == suffix, "Missing scout modifier or click"
+    assert all(g["step"] == "camera" for g in steps[4:-len(suffix)])
+    assert len(steps) >= 4 + len(suffix)
     assert all(sorted(g["actors"]) == expected for g in steps)
     # The fixture has no radar and starts the stack two tiles from the
     # initial camera on each axis. Read the actual destination from the
@@ -157,7 +161,7 @@ def traffic(ids, anchors, world, inputs, plans):
                     "The stack never moved eight tiles away from its starting point")
     assert cleared["t"] <= world[0]["t"] - 500 + 32000, "Late departure"
     return {"vehicles": len(expected), "initialTiles": 1, "order": order["kind"],
-            "destination": [x, y], "cameraInputs": paid_pans,
+            "destination": [x, y], "cameraInputs": paid_pans, "altInputs": suffix.count("alt"),
             "orderMs": order["t"], "selectionAndOrderInputs": len(steps),
             "allEightTilesAwayMs": cleared["t"], "totalInputs": len(inputs)}
 

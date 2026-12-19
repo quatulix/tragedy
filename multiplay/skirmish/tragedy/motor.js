@@ -164,6 +164,9 @@ function trPlanInputs(intent, view) {
     } else if (trInside(intent.x,intent.y)) {
         focus(intent,false);
     }
+    // Stock chooseOrderLoc uses Alt plus a location click to scout.
+    // Charge a fresh key after the camera steps, even on a retry.
+    if (intent.kind==="scout") gesture("alt");
     gesture("command",{final:true});
     return steps;
 }
@@ -262,7 +265,7 @@ function trMotorTick(view) {
         if (entry.intent.kind==="research" && age>=2000) return Math.max(base,0.895);
         return Math.max(base, Math.min(0.85, base + 0.05 * Math.floor(age / 20000)));
     }
-    m.queue.sort((a,b)=>rank(b)-rank(a) || a.intent.expires-b.intent.expires || a.seq-b.seq);
+    m.queue.sort((a,b)=>rank(b)-rank(a) || a.since-b.since || a.seq-b.seq);
     let cancelDrag=false;
     if (m.current && (!trCanIssue(m.current.intent,view) ||
         (m.queue.length && m.queue[0].intent.priority>m.current.intent.priority+0.20 &&
@@ -302,7 +305,7 @@ function trMotorTick(view) {
         if (result && i.kind==="look" && i.key.startsWith("recon/look")) m.inspectUntil=now+1200;
     }
     dump("TRGEST "+JSON.stringify({t:now,time:now,player:me,key:i.key,kind:i.kind,step:step.name,
-        action:m.action,panel:step.panel,
+        controls:2,action:m.action,panel:step.panel,applied:i.applied,
         n1:n1+1,n60:m.times.length,fatigueUntil:m.fatigueUntil,result:result,actors:i.actors,
         extendedSelection:step.extend?step.ids:undefined}));
     if (step.final || cancelDrag) trFinish(i,result);

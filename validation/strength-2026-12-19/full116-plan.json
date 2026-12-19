@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-19T09:58:42.175030+00:00",
+  "name": "full116",
+  "purpose": "Independent comparison of the originally supplied strategy, the first release strategy and the revenue strategy with both their purchase menus and their Alt-clicks charged. The second contrast with revenue is pre-specified. Earlier games remain historical diagnostics.",
+  "archives": {
+    "ground": "cf2c87517153576acacdeee1e8d0b93d3046083025b9d8fb2e21f55b61b36125",
+    "harbor": "d52c98b76401c9d8f92a8e904c617b2d87a7749e3d361ae3909236bd893cb1f6",
+    "levy": "b43199635c415132bcca16c06997ba39a138282b16a24b6a94f06426ff54b27e"
+  },
+  "source_parents": {
+    "ground": "origin",
+    "harbor": "quay",
+    "levy": "revenue"
+  },
+  "rounds": 3,
+  "games_per_arm_per_round": 28,
+  "roster": "All seven official opponents, Medium, both seats, 30 min, regularized Elo model in this tree, frozen 84 stock games from origin.json",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "primary": "Paired mean rating difference across rounds, game-point gains on the complete panel, disclose individual rounds and splits. Descriptive clustered 95% resampling by same map, opponent, and starting position. Raw difference per round, no historical merge.",
+  "comparisons": [
+    "ground to harbor",
+    "harbor to levy",
+    "ground to levy (secondary)"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms.",
+  "extra": "Refit separately on the second 84-game stock field. Check additional maps in direct matches with balanced slot and seat swaps. Three rounds with a single frozen field per round. Reject a release change from harbor to levy without fresh confirmation of an advantage over harbor. A single exploratory result is not sufficient.",
+  "motor_sha256": "d372cc80d03873112617bbaece2155e2a37490ac1c5aab984401e727ca6dafe7",
+  "orders_sha256": "a2ea00036476aa3050c8757a259d25d6c1babee929f95ae1d778bb1f1e66da34"
+}

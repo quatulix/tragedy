@@ -1,5 +1,7 @@
 # Counting purchase inputs
 
+This review covers the menu-only revision. The later [scout input review](scout_inputs.md) describes the additional control changes and the new experiment.
+
 The [control specification](../../design/fair-play-and-controls.md) sets a minimum of three inputs after selecting a builder. An identical existing selection is free. The earlier dispatcher kept the construction menu open in its virtual state. This allowed a second attempt by the same selected builder to use only an icon and a placement click. The timing checks correctly counted every recorded step but could not establish that each separate attempt had paid for a fresh menu.
 
 ## Scope of the review
@@ -22,7 +24,7 @@ One research order per build and one production order in the original build also
 
 The [dispatcher tests](../../tests/fairplay.test.js) exercise two consecutive attempts of each kind with a retained selection, including a rejected placement. The [reader tests](../../tests/test_purchase_inputs.py) include a missing icon, using a cancelled menu for a new attempt, a changed actor and a transaction identifier reused after completion.
 
-For the [new comparison](strict104-plan.json), both strategies receive exactly the same revised motor. Only that file differs between each earlier strategy and its new control. The original with fresh purchases is `entry`. The first release with fresh purchases is `berth`. The earlier Elo change does not count toward this comparison.
+For the [intermediate comparison](strict104-plan.json), both strategies receive exactly the same revised motor. Only that file differs between each earlier strategy and its new control. The original with fresh purchases is `entry`. The first release with fresh purchases is `berth`. The earlier Elo change does not count toward this comparison.
 
 ## Counterexamples from actual games
 
@@ -35,7 +37,7 @@ Each of the 784 purchase sequences was then checked with six individual changes 
 In a full Git checkout of this revision, run the following command. The script reads both historical packages from the local object database and checks their published SHA-256 digests. The only file content it replaces is the dispatcher. It also reproduces the Linux ZIP creator field in both archives. The original package used the Windows creator byte. Both outputs must match the registered packages byte for byte.
 
 ```sh
-python3 validation/strength-2026-12-19/rebuild_controls.py
+python3 validation/strength-2026-12-19/rebuild_controls.py --historical
 ```
 
 Add `--output /path/to/new/directory` to save both packages. The directory must be new to avoid overwriting existing files.

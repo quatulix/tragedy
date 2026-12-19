@@ -1,6 +1,6 @@
 # Historical comparison on Warzone 2100 4.7.0
 
-**These games used the previous dispatcher.** A follow-up [input review](fresh_menus.md) found repeated placements that reused an open menu. The current dispatcher charges a new menu on every attempt. Keep the scores below separate from measurements of the revised release.
+**These games used the previous dispatcher.** A follow-up [input review](fresh_menus.md) found repeated placements that reused an open menu. A [second review](scout_inputs.md) found an omitted Alt key on scout orders. The current dispatcher charges both costs separately. Keep the scores below separate from measurements of the revised release.
 
 The December 19 player (`quay`) gained **14 points in 84 games** against seven stock opponents, improving in all three repetitions. Mean Elo in this Linux pool rose from **1436.4 to 1607.2 (+170.8)**. Most of the gain came on Monocot. Cobra and SemperFi still won most of their games.
 

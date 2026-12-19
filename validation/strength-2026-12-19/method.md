@@ -1,8 +1,8 @@
 # Reading and reproducing the strength measurements
 
-These tests use the regular player on the unmodified Linux build of Warzone 2100 4.7.0. All rated games use the two [stock challenges](../../research/04-testing/) with Medium difficulty, normal power, bases and tech level 1, no scavengers and a 30-minute simulation limit. The [control rules](../../design/fair-play-and-controls.md) apply throughout. The unrestricted variant contributes no results.
+These tests use the regular player on the unmodified Linux build of Warzone 2100 4.7.0. All rated games use the two [stock challenges](../../research/04-testing/) with Medium difficulty, normal power, bases and tech level 1, no scavengers and a 30-minute simulation limit. See the [control rules](../../design/fair-play-and-controls.md) and the two historical exceptions below. The unrestricted variant contributes no results.
 
-The earlier archives tracked retained menus. See the [transaction review](fresh_menus.md) before interpreting the earlier results or attempting to reproduce them with the current package.
+Earlier archives allowed retained menus and omitted a separate Alt input on scout orders. The [modifier review](scout_inputs.md) defines the replacement comparison. See the [transaction review](fresh_menus.md) before interpreting the earlier results or attempting to reproduce them with the current package.
 
 ## What counts as a league
 

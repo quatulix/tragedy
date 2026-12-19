@@ -1,0 +1,522 @@
+{
+  "method": "First eight game journals per arm in full116. Read through the last newline available, never the incomplete tail. Prefix lengths and SHA-256 recorded. No outcome data. Check every transaction in order, then damage one independent copy at a time for every successful or refused final scout command. Missing, duplicated, stale Alt and changed actor, control version downgrade and a fabricated recipient in each multi-unit receipt must fail. An interrupted or still pending transaction can leave an unused Alt.",
+  "totals": {
+    "inputs": 24577,
+    "scouts": 1260,
+    "alt": 1292,
+    "groups": 559,
+    "partial": 0,
+    "purchases": 1898,
+    "missing": 1260,
+    "duplicate": 1260,
+    "stale": 1260,
+    "changed_actor": 1260,
+    "downgrade": 1260,
+    "new_recipient": 400
+  },
+  "records": [
+    {
+      "arm": "ground",
+      "fixture": 1,
+      "prefix": 213218,
+      "sha": "742e37745817133021224fd1bacb636e342021bd8bee65b115795dddf85233ac",
+      "counts": {
+        "inputs": 973,
+        "scouts": 49,
+        "alt": 51,
+        "groups": 59,
+        "partial": 0,
+        "purchases": 58,
+        "missing": 49,
+        "duplicate": 49,
+        "stale": 49,
+        "changed_actor": 49,
+        "downgrade": 49,
+        "new_recipient": 32
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 2,
+      "prefix": 216830,
+      "sha": "8ccaf9965cb834bf483294bc46e2c9b7396d1f0fe253671ba6a098a2cdf6163a",
+      "counts": {
+        "inputs": 994,
+        "scouts": 50,
+        "alt": 54,
+        "groups": 43,
+        "partial": 0,
+        "purchases": 60,
+        "missing": 50,
+        "duplicate": 50,
+        "stale": 50,
+        "changed_actor": 50,
+        "downgrade": 50,
+        "new_recipient": 32
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 3,
+      "prefix": 228006,
+      "sha": "83bd98311a85f253e5bb3d52f2456a9161e526f15ef344a4e2a22ceb5fb20937",
+      "counts": {
+        "inputs": 1037,
+        "scouts": 95,
+        "alt": 95,
+        "groups": 52,
+        "partial": 0,
+        "purchases": 84,
+        "missing": 95,
+        "duplicate": 95,
+        "stale": 95,
+        "changed_actor": 95,
+        "downgrade": 95,
+        "new_recipient": 46
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 4,
+      "prefix": 290103,
+      "sha": "79fe33d4e470a1704046bcb55d34b1eea24934056b7d081d26c862efad6f3789",
+      "counts": {
+        "inputs": 1314,
+        "scouts": 61,
+        "alt": 65,
+        "groups": 28,
+        "partial": 0,
+        "purchases": 172,
+        "missing": 61,
+        "duplicate": 61,
+        "stale": 61,
+        "changed_actor": 61,
+        "downgrade": 61,
+        "new_recipient": 27
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 5,
+      "prefix": 220242,
+      "sha": "66386271087a6c6130a93b8226f3815a92eb2c2324e95d532d188990e3edaad9",
+      "counts": {
+        "inputs": 1007,
+        "scouts": 47,
+        "alt": 51,
+        "groups": 70,
+        "partial": 0,
+        "purchases": 62,
+        "missing": 47,
+        "duplicate": 47,
+        "stale": 47,
+        "changed_actor": 47,
+        "downgrade": 47,
+        "new_recipient": 37
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 6,
+      "prefix": 241041,
+      "sha": "de5bf02738b3db5ebde649b96218b480d0775bc876696262549b1f1868b26799",
+      "counts": {
+        "inputs": 1095,
+        "scouts": 48,
+        "alt": 49,
+        "groups": 74,
+        "partial": 0,
+        "purchases": 68,
+        "missing": 48,
+        "duplicate": 48,
+        "stale": 48,
+        "changed_actor": 48,
+        "downgrade": 48,
+        "new_recipient": 40
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 7,
+      "prefix": 244689,
+      "sha": "dd05d369a434e71307dba2e042521363e3b11bf9d094c09cb8622aed3c7f2ef4",
+      "counts": {
+        "inputs": 1132,
+        "scouts": 88,
+        "alt": 93,
+        "groups": 42,
+        "partial": 0,
+        "purchases": 86,
+        "missing": 88,
+        "duplicate": 88,
+        "stale": 88,
+        "changed_actor": 88,
+        "downgrade": 88,
+        "new_recipient": 33
+      }
+    },
+    {
+      "arm": "ground",
+      "fixture": 8,
+      "prefix": 271697,
+      "sha": "b4161194be92f1d0c2776c4342b4a654a0e350bbad572addbd7de9c07b010f0f",
+      "counts": {
+        "inputs": 1206,
+        "scouts": 37,
+        "alt": 41,
+        "groups": 21,
+        "partial": 0,
+        "purchases": 173,
+        "missing": 37,
+        "duplicate": 37,
+        "stale": 37,
+        "changed_actor": 37,
+        "downgrade": 37,
+        "new_recipient": 20
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 1,
+      "prefix": 202484,
+      "sha": "eec478324b80885d04da5646397ff216be7cf06a494490a3a391ff00f639628b",
+      "counts": {
+        "inputs": 921,
+        "scouts": 50,
+        "alt": 50,
+        "groups": 8,
+        "partial": 0,
+        "purchases": 59,
+        "missing": 50,
+        "duplicate": 50,
+        "stale": 50,
+        "changed_actor": 50,
+        "downgrade": 50,
+        "new_recipient": 6
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 2,
+      "prefix": 207332,
+      "sha": "6b66569ce92dcc5e0bd3ae9a755522b9a60f2e3437c09018d53c7b4d7b8f25bf",
+      "counts": {
+        "inputs": 936,
+        "scouts": 43,
+        "alt": 43,
+        "groups": 6,
+        "partial": 0,
+        "purchases": 61,
+        "missing": 43,
+        "duplicate": 43,
+        "stale": 43,
+        "changed_actor": 43,
+        "downgrade": 43,
+        "new_recipient": 5
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 3,
+      "prefix": 194114,
+      "sha": "ef15db04c647ca4f6ca0780407f06f8ad36fa2788713993a1b96cf7afb5542ed",
+      "counts": {
+        "inputs": 873,
+        "scouts": 37,
+        "alt": 38,
+        "groups": 3,
+        "partial": 0,
+        "purchases": 75,
+        "missing": 37,
+        "duplicate": 37,
+        "stale": 37,
+        "changed_actor": 37,
+        "downgrade": 37,
+        "new_recipient": 2
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 4,
+      "prefix": 206924,
+      "sha": "a3cba2d50a0d803f0b8a80a7b7cb52a00925b0b32c882858de16b3b266ef38ce",
+      "counts": {
+        "inputs": 933,
+        "scouts": 36,
+        "alt": 36,
+        "groups": 9,
+        "partial": 0,
+        "purchases": 81,
+        "missing": 36,
+        "duplicate": 36,
+        "stale": 36,
+        "changed_actor": 36,
+        "downgrade": 36,
+        "new_recipient": 3
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 5,
+      "prefix": 234104,
+      "sha": "80eee54c561f17b68cadc1c567919385dc74972a727bf6a705f2273dfe2593c2",
+      "counts": {
+        "inputs": 1071,
+        "scouts": 64,
+        "alt": 65,
+        "groups": 16,
+        "partial": 0,
+        "purchases": 62,
+        "missing": 64,
+        "duplicate": 64,
+        "stale": 64,
+        "changed_actor": 64,
+        "downgrade": 64,
+        "new_recipient": 15
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 6,
+      "prefix": 210085,
+      "sha": "9a57cf53023e8a8008d73243f5337c8a71fd9b0a52d62a96d4b5d412dabce2db",
+      "counts": {
+        "inputs": 955,
+        "scouts": 44,
+        "alt": 45,
+        "groups": 7,
+        "partial": 0,
+        "purchases": 62,
+        "missing": 44,
+        "duplicate": 44,
+        "stale": 44,
+        "changed_actor": 44,
+        "downgrade": 44,
+        "new_recipient": 6
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 7,
+      "prefix": 228202,
+      "sha": "e03b87f71c8189a32818192b77d2ac879b433c7d7ea38708d9133379e9b2d70f",
+      "counts": {
+        "inputs": 1019,
+        "scouts": 48,
+        "alt": 49,
+        "groups": 17,
+        "partial": 0,
+        "purchases": 84,
+        "missing": 48,
+        "duplicate": 48,
+        "stale": 48,
+        "changed_actor": 48,
+        "downgrade": 48,
+        "new_recipient": 13
+      }
+    },
+    {
+      "arm": "harbor",
+      "fixture": 8,
+      "prefix": 212994,
+      "sha": "e51f4dc00602bc140fca20648d64668b3b520dde37ea279d16ffc805d6ea2646",
+      "counts": {
+        "inputs": 958,
+        "scouts": 37,
+        "alt": 38,
+        "groups": 12,
+        "partial": 0,
+        "purchases": 83,
+        "missing": 37,
+        "duplicate": 37,
+        "stale": 37,
+        "changed_actor": 37,
+        "downgrade": 37,
+        "new_recipient": 11
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 1,
+      "prefix": 223343,
+      "sha": "abc6d36aa03cae88e1c6340dec5c8367d4a7e2ca50303db69ce10718643f2c24",
+      "counts": {
+        "inputs": 1006,
+        "scouts": 57,
+        "alt": 57,
+        "groups": 13,
+        "partial": 0,
+        "purchases": 59,
+        "missing": 57,
+        "duplicate": 57,
+        "stale": 57,
+        "changed_actor": 57,
+        "downgrade": 57,
+        "new_recipient": 7
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 2,
+      "prefix": 202746,
+      "sha": "ccfaf14066d667aea124a7f0c8c6ac606b02863aec5ce46995d04896fb96c729",
+      "counts": {
+        "inputs": 921,
+        "scouts": 49,
+        "alt": 49,
+        "groups": 10,
+        "partial": 0,
+        "purchases": 58,
+        "missing": 49,
+        "duplicate": 49,
+        "stale": 49,
+        "changed_actor": 49,
+        "downgrade": 49,
+        "new_recipient": 6
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 3,
+      "prefix": 220006,
+      "sha": "56cf5684a25d28d7d174784494f4756c077207cd53d141824c7f49c44c25f21a",
+      "counts": {
+        "inputs": 1001,
+        "scouts": 62,
+        "alt": 63,
+        "groups": 17,
+        "partial": 0,
+        "purchases": 66,
+        "missing": 62,
+        "duplicate": 62,
+        "stale": 62,
+        "changed_actor": 62,
+        "downgrade": 62,
+        "new_recipient": 13
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 4,
+      "prefix": 216914,
+      "sha": "72a3af6b953eeaf0682e1f52875d0892e3a80597fbb72fb139983e77f7e6ad08",
+      "counts": {
+        "inputs": 987,
+        "scouts": 35,
+        "alt": 36,
+        "groups": 4,
+        "partial": 0,
+        "purchases": 81,
+        "missing": 35,
+        "duplicate": 35,
+        "stale": 35,
+        "changed_actor": 35,
+        "downgrade": 35,
+        "new_recipient": 4
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 5,
+      "prefix": 244265,
+      "sha": "8c06ee2d3840184d381046ed63031e7cf41ea98804b212ad531cbcda7f42c658",
+      "counts": {
+        "inputs": 1115,
+        "scouts": 68,
+        "alt": 68,
+        "groups": 16,
+        "partial": 0,
+        "purchases": 64,
+        "missing": 68,
+        "duplicate": 68,
+        "stale": 68,
+        "changed_actor": 68,
+        "downgrade": 68,
+        "new_recipient": 14
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 6,
+      "prefix": 221423,
+      "sha": "2cb2c939e8e4df9a05f92da7c407e4b953986e3574ee8f7cdfbdcbc979d8875f",
+      "counts": {
+        "inputs": 1006,
+        "scouts": 62,
+        "alt": 62,
+        "groups": 13,
+        "partial": 0,
+        "purchases": 66,
+        "missing": 62,
+        "duplicate": 62,
+        "stale": 62,
+        "changed_actor": 62,
+        "downgrade": 62,
+        "new_recipient": 11
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 7,
+      "prefix": 232797,
+      "sha": "0905dcf4332cf208a76bb3fc739be30a1b95e31d0d2ed8e5b45178a89a3489a8",
+      "counts": {
+        "inputs": 1044,
+        "scouts": 44,
+        "alt": 45,
+        "groups": 9,
+        "partial": 0,
+        "purchases": 83,
+        "missing": 44,
+        "duplicate": 44,
+        "stale": 44,
+        "changed_actor": 44,
+        "downgrade": 44,
+        "new_recipient": 8
+      }
+    },
+    {
+      "arm": "levy",
+      "fixture": 8,
+      "prefix": 237802,
+      "sha": "1685efee362a0d9e0935f40be1f43b5a02dfe7c1c13ceaf777a95a6824c8a075",
+      "counts": {
+        "inputs": 1073,
+        "scouts": 49,
+        "alt": 49,
+        "groups": 10,
+        "partial": 0,
+        "purchases": 91,
+        "missing": 49,
+        "duplicate": 49,
+        "stale": 49,
+        "changed_actor": 49,
+        "downgrade": 49,
+        "new_recipient": 9
+      }
+    }
+  ],
+  "experiments": {
+    "before_sha256": "18b7247bb5e6e14fe8ce5e827b3d25a15ab8c51f0a2d560b888404642a74a244",
+    "after_sha256": "bc16bc6ea260d75a8639771efc5f23ae0f92dc1d205a4b9a1b36e5348c7d125f",
+    "before_rejected": {
+      "changed_actor": 1260
+    },
+    "after_rejected": {
+      "missing": 1260,
+      "duplicate": 1260,
+      "stale": 1260,
+      "changed_actor": 1260,
+      "downgrade": 1260,
+      "new_recipient": 400
+    },
+    "attempts": {
+      "missing": 1260,
+      "duplicate": 1260,
+      "stale": 1260,
+      "changed_actor": 1260,
+      "downgrade": 1260,
+      "new_recipient": 400
+    }
+  }
+}

@@ -1,0 +1,6543 @@
+{
+  "method": "Same JS fixture, seven archive pairs with a frozen strategy per pair. Consecutive scout commands after selection, ground, VTOL and mixed, normal movement as a control, reversed expiry at equal priority. Every case asserts completion. UI behavior from 4.7.0 order.cpp chooseOrderLoc lines 2517-2526. This is not a game score.",
+  "results": {
+    "entry": {
+      "archive": "565b0d63282517e4205866bf17d622ac8261f9fb35503fd962a2bc3b30ff2208",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "ground": {
+      "archive": "cf2c87517153576acacdeee1e8d0b93d3046083025b9d8fb2e21f55b61b36125",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "berth": {
+      "archive": "75e48a6fb1ab632b4d0a47fa81afbffc60d43630300e458be0b2351cf3150706",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "harbor": {
+      "archive": "d52c98b76401c9d8f92a8e904c617b2d87a7749e3d361ae3909236bd893cb1f6",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "excise": {
+      "archive": "73b977b5e6c5a7591e4ced4f5f471a5788435bb4abfb402d4023454f24a852e4",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "levy": {
+      "archive": "b43199635c415132bcca16c06997ba39a138282b16a24b6a94f06426ff54b27e",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "profit": {
+      "archive": "6263eb512547c1f9ef5b230521e01fe657011f102089f7f2da3ea7dc55888772",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "yield": {
+      "archive": "47540e457a2db93c46afb792011ebd26b6daec0e2768cabda74e0900d6b1795b",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "jetty": {
+      "archive": "add6def1e177cbad92bbf93d50f920bb531c509668255783dc08e0185e808ccd",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "jetty2": {
+      "archive": "dccb8a2f37a5ce99a9b8f214024aa11f7b30f0f0033ab6423d2fd5827a94921b",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "atlas": {
+      "archive": "7327d60faea00eca82e55421392f3e7bb32e1f21d4745239ae191aeeb61dcf63",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "atlas2": {
+      "archive": "707a288f924ec4425a21bb7e40f054060a8c8f41333a6ff943b2ca4859568d18",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "sieve": {
+      "archive": "cbf5d8fe385dc1eea4b78149b699e1827f737152cd6bae2e65f4f34237c3f963",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "younger",
+            "older"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    },
+    "sieve2": {
+      "archive": "1c035e7544f4dc70f3a3c92cce5331da7d13b8ac0e0caff1b956a421ea5ba4fd",
+      "trial": {
+        "ground": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              10,
+              "SCOUT"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "air": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 2,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "PATROL"
+            ],
+            [
+              10,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "mixed": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-start",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "box-end",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "ctrl",
+              "controls": 2,
+              "action": 1,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "bind",
+              "controls": 2,
+              "action": 1,
+              "n1": 4,
+              "n60": 4,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 400,
+              "time": 400,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 1,
+              "n1": 5,
+              "n60": 5,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 500,
+              "time": 500,
+              "player": 0,
+              "key": "order0",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 6,
+              "n60": 6,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "alt",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 7,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10,
+                11
+              ]
+            },
+            {
+              "t": 2100,
+              "time": 2100,
+              "player": 0,
+              "key": "order1",
+              "kind": "scout",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "applied": [
+                10,
+                11
+              ],
+              "n1": 2,
+              "n60": 8,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10,
+                11
+              ]
+            }
+          ],
+          "repeat": 2,
+          "orders": [
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ],
+            [
+              10,
+              "SCOUT"
+            ],
+            [
+              11,
+              "PATROL"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        },
+        "priority": {
+          "gestures": [
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 200,
+              "time": 200,
+              "player": 0,
+              "key": "older",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 300,
+              "time": 300,
+              "player": 0,
+              "key": "younger",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 3,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "older",
+            "younger"
+          ]
+        },
+        "normal": {
+          "gestures": [
+            {
+              "t": 0,
+              "time": 0,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "select",
+              "controls": 2,
+              "action": 1,
+              "n1": 1,
+              "n60": 1,
+              "fatigueUntil": 0,
+              "result": null,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 100,
+              "time": 100,
+              "player": 0,
+              "key": "order0",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 1,
+              "n1": 2,
+              "n60": 2,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            },
+            {
+              "t": 2000,
+              "time": 2000,
+              "player": 0,
+              "key": "order1",
+              "kind": "move",
+              "step": "command",
+              "controls": 2,
+              "action": 2,
+              "n1": 1,
+              "n60": 3,
+              "fatigueUntil": 0,
+              "result": true,
+              "actors": [
+                10
+              ]
+            }
+          ],
+          "repeat": 1,
+          "orders": [
+            [
+              10,
+              "MOVE"
+            ],
+            [
+              10,
+              "MOVE"
+            ]
+          ],
+          "completed": [
+            "order0",
+            "order1"
+          ]
+        }
+      }
+    }
+  }
+}
