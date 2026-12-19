@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-19T10:00:35.464118+00:00",
+  "stage": "Balanced head-to-head tests with the complete cost of both purchases and scout orders. Independent of selection. No ratings and no tuning on the extra maps.",
+  "parent": "full116-plan.json",
+  "archives": {
+    "ground": "cf2c87517153576acacdeee1e8d0b93d3046083025b9d8fb2e21f55b61b36125",
+    "harbor": "d52c98b76401c9d8f92a8e904c617b2d87a7749e3d361ae3909236bd893cb1f6"
+  },
+  "extra": [
+    "Sk-Rush",
+    "Sk-Mountain",
+    "Sk-FishNets"
+  ],
+  "ordinary": [
+    "Gamma",
+    "Monocot"
+  ],
+  "rounds": 2,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": {
+    "extra": 24,
+    "ordinary": 16
+  },
+  "settings": "Unmodified 4.7.0 Medium headless. Both seats and engine slots exchanged independently, no score selection, strict purchase audit for both. Spectator 0 and slot 3 closed on the four player maps. No rating."
+}

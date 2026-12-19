@@ -84,3 +84,36 @@ class PurchaseInputs(unittest.TestCase):
         self.assertEqual(replay_file(build(1))["accepted"], {"build": 1})
         with self.assertRaisesRegex(ValueError, "Unpaid"):
             replay_file([build(1)[0], build(1)[2]])
+
+    def test_scout_needs_its_own_final_modifier(self):
+        alt = dict(controls=2, action=1, key="location", kind="scout",
+                   actors=[2], step="alt", result=None)
+        click = dict(alt, step="command", result=True)
+        self.assertEqual(self.replay([alt, click]).scouts, 1)
+        self.assertEqual(self.replay([alt, dict(click, result=False)]).scouts, 1)
+        for rows in ([click], [alt, dict(click, action=2)], [alt, alt, click],
+                     [alt, dict(alt, step="camera"), click], [dict(alt, kind="move")]):
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, "Alt"):
+                self.replay(rows)
+
+    def test_partial_group_receipt_and_distinct_members(self):
+        click = dict(controls=2, action=1, key="team", kind="move", actors=[1, 2, 3],
+                     applied=[1, 3], step="command", result=False)
+        self.assertEqual(self.replay([click]).partial, 1)
+        self.assertEqual(self.replay([dict(click, applied=[])]).partial, 0)
+        self.assertEqual(self.replay([dict(click, result=True, applied=[1, 2, 3])]).groups, 1)
+        for result, applied in [(True, [1]), (False, [1, 2, 3]), (False, [3, 1]),
+                                (False, [1, 1]), (False, [4]), (False, None)]:
+            with self.subTest(applied=applied), self.assertRaisesRegex(ValueError, "group receipt"):
+                self.replay([dict(click, result=result, applied=applied)])
+
+    def test_no_downgrading_an_alt_audit(self):
+        journal = build(1)
+        for item in journal:
+            item["controls"] = 2
+        self.replay(journal)
+        del journal[-1]["controls"]
+        with self.assertRaisesRegex(ValueError, "control version"):
+            self.replay(journal)
+        with self.assertRaisesRegex(ValueError, "control version"):
+            PurchaseAudit(require_alt=True).observe(journal[-1])

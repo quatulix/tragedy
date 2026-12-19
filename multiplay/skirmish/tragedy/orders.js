@@ -99,12 +99,15 @@ function trSendGesture(intent, view) {
     const own = trOwnTarget(intent, view);
     const enemy = intent.kind === "attack" ? trContactObject(intent.target, view) : null;
     let success = true;
+    if (actors.length>1) intent.applied=[];
     for (const actor of actors) {
         let accepted = false;
         switch (intent.kind) {
         case "hold": accepted = orderDroid(actor,DORDER_STOP); break;
         case "move": accepted = orderDroidLoc(actor,DORDER_MOVE,intent.x,intent.y); break;
-        case "scout": accepted = orderDroidLoc(actor,DORDER_SCOUT,intent.x,intent.y); break;
+        // A single Alt-click is a patrol for VTOLs and a scout order
+        // for ground units. The whole selection shares the destination.
+        case "scout": accepted = orderDroidLoc(actor,actor.isVTOL ? DORDER_PATROL : DORDER_SCOUT,intent.x,intent.y); break;
         case "attack": accepted = orderDroidObj(actor,DORDER_ATTACK,enemy); break;
         case "repair":
             // Stock 4.7.0 orderdef.h: DORDER_DROIDREPAIR = 26. The JS backend
@@ -116,6 +119,7 @@ function trSendGesture(intent, view) {
         case "support": accepted = orderDroidObj(actor,DORDER_FIRESUPPORT,own); break;
         }
         if (!accepted) success = false;
+        else if (intent.applied) intent.applied.push(actor.id);
     }
     return success;
 }

@@ -38,19 +38,62 @@ def audit_direct(path, slot):
 
 
 class PurchaseAudit:
-    """Verify menu sequences in numbered transactions, including rejected commands."""
+    """Verify purchase sequences, modifier costs and per-actor group receipts."""
 
     panels = {"build": "construction", "produce": "production", "research": "research"}
 
-    def __init__(self, require_actions=False):
-        self.numbered = True if require_actions else None
+    def __init__(self, require_actions=False, *, require_alt=False):
+        self.numbered = True if require_actions or require_alt else None
+        self.controls = 2 if require_alt else None
         self.action = 0
         self.closed = False
         self.attempts = Counter()
         self.menus = Counter()
+        self.modifiers = self.scouts = self.groups = self.partial = 0
+
+    def check_controls(self, row, kind, step):
+        # A cancelled key cannot be carried forward to the next click.
+        if self.alt and step != "command":
+            raise ValueError("Alt must immediately precede the scout click")
+        if step == "alt":
+            if kind != "scout" or row.get("result") is not None:
+                raise ValueError("Unexpected Alt key")
+            self.alt = True
+            self.modifiers += 1
+        if step != "command":
+            if "applied" in row:
+                raise ValueError("Premature group receipt")
+            return
+        if type(row.get("result")) is not bool:
+            raise ValueError("Missing command result")
+        if kind == "scout":
+            if not self.alt:
+                raise ValueError("Unpaid Alt key on scout order")
+            self.scouts += 1
+        actors = row.get("actors")
+        if not isinstance(actors, list) or not all(type(a) is int for a in actors):
+            raise ValueError("Invalid actor list")
+        if len(actors) < 2:
+            if "applied" in row:
+                raise ValueError("Unexpected group receipt")
+            return
+        applied = row.get("applied")
+        if (len(set(actors)) != len(actors) or not isinstance(applied, list) or
+                not all(type(a) is int for a in applied) or
+                [a for a in actors if a in applied] != applied or
+                row["result"] != (actors == applied)):
+            raise ValueError("Invalid group receipt")
+        self.groups += 1
+        self.partial += int(bool(applied) and not row["result"])
 
     def observe(self, row):
         numbered = "action" in row
+        controls = row.get("controls", 1)
+        if self.controls is None:
+            self.controls = controls
+        if (type(controls) is not int or controls not in (1, 2) or controls != self.controls or
+                (controls == 2 and not numbered)):
+            raise ValueError("Missing or inconsistent control version")
         if self.numbered is None:
             self.numbered = numbered
         if numbered != self.numbered:
@@ -66,9 +109,11 @@ class PurchaseAudit:
         identity = kind, row.get("key"), row.get("actors")
         if action != self.action:
             self.action, self.identity, self.closed = action, identity, False
-            self.menu, self.icon = False, False
+            self.menu, self.icon, self.alt = False, False, False
         if self.closed or identity != self.identity:
             raise ValueError(f"Changed or reused input transaction {action}")
+        if controls == 2:
+            self.check_controls(row, kind, step)
         if step == "panel":
             if kind not in self.panels or self.menu or row.get("panel") != self.panels[kind]:
                 raise ValueError(f"Invalid purchase menu in transaction {action}")
@@ -86,8 +131,8 @@ class PurchaseAudit:
             self.closed = True
 
 
-def audit_inputs(path, *, require_actions=False):
-    purchases = PurchaseAudit(require_actions)
+def audit_inputs(path, *, require_actions=False, require_alt=False):
+    purchases = PurchaseAudit(require_actions, require_alt=require_alt)
     history = deque()
     last = -60000
     fatigue_until = 0

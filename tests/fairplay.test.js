@@ -513,7 +513,7 @@ test("two failed reinforcement clicks leave the established squad able to move w
     move(6300,19);
     assert.deepEqual(s.completed.map(c=>c[1]),[true,false,false,true]);
     assert.deepEqual(s.calls.map(c=>c[2].id),[1,2,3,4,1,2,3,4]);
-    assert.deepEqual(s.gestures().map(g=>g.step),["box-start","box-end","ctrl","bind","command","shift","shift","command"]);
+    assert.deepEqual(s.gestures().map(g=>g.step),["box-start","box-end","ctrl","bind","alt","command","shift","shift","alt","command"]);
 });
 
 test("overlapping builders leave a known well for a selectable truck and split through paid group input",()=>{
@@ -678,4 +678,57 @@ test("every purchase pays a new menu step even with a retained selection, includ
             assert.equal(events.find(g=>g.step==="command").result,false);
         }
     }
+});
+
+test("every scout destination pays Alt and a click, even with the same selection",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10));
+    for (const [k,t] of [["first",0],["retry",500]]) {
+        a.trSubmit(s.intent(k,"scout",[10]));
+        for (let at=t;at<=t+400;at+=100) s.tick(at,true);
+    }
+    assert.deepEqual(s.gestures().map(g=>g.step),["select","alt","command","alt","command"]);
+    assert.ok(s.gestures().every(g=>g.controls===2));
+    assert.deepEqual(s.calls.map(c=>[c[0],c[3]]),[[200,a.DORDER_SCOUT],[600,a.DORDER_SCOUT]]);
+    a.trSubmit(s.intent("normal","move",[10]));
+    s.tick(1000,true);
+    assert.deepEqual(s.gestures().slice(-1).map(g=>g.step),["command"]);
+    assert.equal(s.calls.at(-1)[3],a.DORDER_MOVE);
+});
+
+test("interruption after Alt cannot pay the next scout action",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10));
+    a.trSubmit(s.intent("a","scout",[10],{expires:200}));
+    s.tick(0,true);s.tick(100,true);
+    a.trSubmit(s.intent("b","scout",[10]));
+    s.tick(200,true);s.tick(300,true);
+    assert.deepEqual(s.gestures().map(g=>[g.action,g.step]),[[1,"select"],[1,"alt"],[2,"alt"],[2,"command"]]);
+    assert.deepEqual(s.completed,[["a",false],["b",true]]);
+    assert.equal(s.calls.length,1);
+});
+
+test("an Alt-click on a mixed group pays once and reports each accepted recipient",()=>{
+    const s=stock(), a=s.engine, received=[];
+    a.DORDER_PATROL=101;
+    s.own.push(s.unit(10),{...s.unit(11,17,15),isVTOL:true},s.unit(12,18,15));
+    a.orderDroidLoc=(d,order,x,y)=>{received.push([d.id,order,x,y]);return d.id!==11;};
+    a.trSubmit(s.intent("team","scout",[12,10,11]));
+    for (let t=0;t<=1000;t+=100) s.tick(t,true);
+    assert.deepEqual(received,[[10,a.DORDER_SCOUT,16,15],[11,a.DORDER_PATROL,16,15],[12,a.DORDER_SCOUT,16,15]]);
+    const gestures=s.gestures();
+    assert.deepEqual(gestures.slice(-2).map(g=>g.step),["alt","command"]);
+    assert.equal(gestures.at(-1).result,false);
+    assert.deepEqual(gestures.at(-1).applied,[10,12]);
+});
+
+test("equal priority respects submission time and sequence even if a later order expires first",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10));
+    a.trSubmit(s.intent("first","move",[10],{expires:5000}));
+    s.tick(100);
+    a.trSubmit(s.intent("second","move",[10],{expires:3000}));
+    a.trSubmit(s.intent("third","move",[10],{expires:2000}));
+    for (let t=100;t<=1000;t+=100) s.tick(t,true);
+    assert.deepEqual(s.completed,[["first",true],["second",true],["third",true]]);
 });

@@ -32,7 +32,7 @@ Each run lasts 35 game seconds. A friendly satellite uplink supplies genuine vis
 
 ## Input checks
 
-Each field run passes its gesture journal to the [league input auditor](../../research/04-testing/audit_inputs.py). It reconstructs the one- and sixty-second windows from the timestamps, tracks fatigue after bursts and checks the spacing between successive gestures. The traffic case also reads the destination and group from the successful order receipt. The camera starts at the player's own start without radar. The checker verifies enough paid pans to cover the trip, then requires all twelve vehicles to clear the starting tile together within the scenario time limit.
+Each field run passes its gesture journal to the [league input auditor](../../research/04-testing/audit_inputs.py). It reconstructs the one- and sixty-second windows from the timestamps, tracks fatigue after bursts and checks the spacing between successive gestures. The traffic case checks a single numbered transaction and all twelve recipients on the order receipt. The current [measured run](traffic.json) takes 14 inputs through the first order, including eight camera steps and a fresh Alt input immediately before the scout click. The order succeeds at 4.702 seconds. The referee sees all twelve vehicles eight tiles away by 21.602 seconds. The camera starts at the player's own start without radar. The checker verifies enough paid pans to cover the trip, then requires all twelve vehicles to clear the starting tile together within the scenario time limit.
 
 ## Run the tests
 

@@ -1,0 +1,121 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -42,7 +42,19 @@
+ function trEconOrders() { return Object.values(trLedger.orders); }
+ function trEconHeld(actor) { return trEconOrders().some(o => o.actor === actor || (o.spread && o.spread.includes(actor))); }
+ function trEconBudget(view) {
+-    return Math.max(0, view.power - view.queued - trEconOrders().reduce((sum, o) => sum + o.cost, 0));
++    if (!trLedger.modernize)
++        return Math.max(0, view.power-view.queued-trEconOrders().reduce((sum,o)=>sum+o.cost,0));
++    let promised=0, submitted=0;
++    for (const o of trEconOrders()) {
++        if (o.sent) submitted+=o.cost;
++        else promised+=o.cost;
++    }
++    // A payment may be certain even when its recipient is unknown.
++    // Keep every individual claim, but reserve the full possible debt
++    // of the group only once. Unsent work has no matching receipt yet.
++    const bound=trLedger.outstanding;
++    const pending=Number.isFinite(bound) ? Math.min(submitted,bound) : submitted;
++    return Math.max(0, view.power-view.queued-promised-pending);
+ }
+ function trEconBuildingKind(stat) {
+     const kinds = {A0LightFactory: FACTORY, A0CyborgFactory: CYBORG_FACTORY, A0ResearchFacility: RESEARCH_LAB, A0CommandCentre: HQ,
+@@ -481,6 +493,27 @@
+     }
+     return jobs.sort((a,b)=>b.score-a.score);
+ }
++// A module takes its building offline. Upgrade a single line of
++// each type while the others keep producing. Spread the first level
++// across the factory fleet before tying up a second-level line.
++function trEconLineUpgrade(view,truck,stat,group,oil,funds,threat) {
++    const plant=stat==="A0FacMod1";
++    if (oil<(plant?4:5) || funds<TR_ECON_BUILD_POWER[stat] ||
++            trEconOrders().some(o=>o.stat===stat) || group.some(s=>s.modules>0 && s.status!==BUILT)) return null;
++    const live=group.filter(s=>s.status===BUILT);
++    if (live.length<2 || truck.health<55) return null;
++    const next=live.some(s=>s.modules===0)?0:1;
++    if (next>0 && (!plant || funds<260 || threat>=0.45)) return null;
++    const first=!next && live.every(s=>s.modules===0);
++    const urgent=first && threat<0.58 && view.droids.filter(d=>trEconArmed(d)&&d.health>=55).length>=5;
++    if (funds<(urgent?150:plant?190:220)) return null;
++    const candidates=live.filter(s=>s.modules===next && trEconDistance(truck,s)<=15 && s.health>=70);
++    const cost=s=>trEconDistance(truck,s)+(trIdle(s)?0:6);
++    candidates.sort((a,b)=>cost(a)-cost(b));
++    if (!candidates.length) return null;
++    return {point:candidates[0],priority:urgent?(plant?0.886:0.878):plant?0.81:0.78};
++}
++
+ function trEconBuildingList(view, strategy, truck, plans) {
+     const needs = strategy.needs || {};
+     const count = stat => trEconCount(view,stat);
+@@ -532,8 +565,17 @@
+     else if (regularLab) add("A0ResearchFacility",secondLab ? 0.855 : 0.80);
+     for (const s of view.structs.filter(s=>s.status===BUILT)) {
+         if (s.stattype===POWER_GEN && s.modules===0 && derricks>=3) add("A0PowMod1",0.89,s,true);
++        if (TR_ECON_GROWTH) continue;
+         if (s.stattype===FACTORY && s.modules<2 && derricks>=4 && funds>=190) add("A0FacMod1",0.81,s,true);
+         if (s.stattype===RESEARCH_LAB && s.modules===0 && derricks>=5 && funds>=220) add("A0ResearchModule1",0.78,s,true);
++    }
++    if (TR_ECON_GROWTH) {
++        for (const [type,id] of [[FACTORY,"A0FacMod1"],[RESEARCH_LAB,"A0ResearchModule1"]]) {
++            if (!trHasStructure(id)) continue;
++            const update=trEconLineUpgrade(view,truck,id,view.structs.filter(s=>s.stattype===type),
++                derricks,funds,needs.defense || 0);
++            if (update) add(id,update.priority,update.point,true);
++        }
+     }
+     if ((view.droids.filter(d=>d.health<75).length>=2 || derricks>=6) && count("A0RepairCentre3")===0 && funds>=160)
+         add("A0RepairCentre3",0.81);
+@@ -889,6 +931,10 @@
+
+ function trEconomy(view, strategy) {
+     trEconReconcile(view);
++    // Keep the opening cushion until an upgrade can use a fraction
++    // of the cash already paid against joint factory and lab orders.
++    trLedger.modernize=TR_ECON_GROWTH && (trHasResearch("R-Struc-Factory-Module") ||
++        trHasResearch("R-Struc-Research-Module"));
+     if (view.now<600000) trEconTrail(view);
+     if (!trLedger.oilDiscovery || trLedger.oilDiscovery.count!==view.oil.length) {
+         trLedger.oilDiscovery={count:view.oil.length,time:view.now};
+--- a/multiplay/skirmish/tragedy/observe.js
++++ b/multiplay/skirmish/tragedy/observe.js
+@@ -300,7 +300,21 @@
+         view.structs.some(s => s.x === x && s.y === y)
+         || view.contacts.some(c => c.kind === "structure" && c.x === x && c.y === y);
+ }
++function trPlannedWidth(stat) {
++    const sizes = {"A0LightFactory": 3, "A0VTolFactory1": 3, "A0ResearchFacility": 2, "A0PowerGenerator": 2,
++                   "A0CommandCentre": 2, "A0CyborgFactory": 2, "A0RepairCentre3": 3};
++    return sizes[stat] || 1;
++}
+ function trBlockSite(stat, x, y) {
++    // A paid placement failure makes a repeat less attractive, even
++    // for a different structure with exactly the same footprint. Never
++    // classify the tile or its occupants. Keep a lone site as fallback.
++    const span=trPlannedWidth(stat);
++    if (span>1 && typeof TR_STYLE!=="undefined" && TR_STYLE==="growth" && !TR_FIXED) {
++        const tried=trLens.tried || (trLens.tried={});
++        const history=tried[span] || (tried[span]={});
++        history[trCell(x,y)]=gameTime+300000;
++    }
+     trLens.blocked[stat + "/" + trCell(x, y)] = gameTime + 30000;
+     if (trLens.cache && trLens.cache.siteChoices) trLens.cache.siteChoices.clear();
+ }
+@@ -339,12 +353,12 @@
+     // Unknown sites never trigger engine probes. A paid final placement
+     // checks the exact footprint and caches a failed attempt briefly.
+     let best = null, bestScore = Infinity;
+-    const sizes = {"A0LightFactory": 3, "A0VTolFactory1": 3, "A0ResearchFacility": 2, "A0PowerGenerator": 2,
+-                   "A0CommandCentre": 2, "A0CyborgFactory": 2, "A0RepairCentre3": 3};
+-    const span = sizes[stat] || 1;
++    const span=trPlannedWidth(stat);
++    const history=span>1 && view.now>=120000 && trLens.tried && trLens.tried[span];
+     for (const cell of trSurveyedSites()) {
+         const k=cell.key, x=cell.x, y=cell.y;
+-        const score = (x - nearX) * (x - nearX) + (y - nearY) * (y - nearY);
++        const repeat=history && history[k]>view.now ? 64*(history[k]-view.now)/300000 : 0;
++        const score=(x-nearX)*(x-nearX)+(y-nearY)*(y-nearY)+repeat;
+         if (score >= bestScore || x < 3 || y < 3 || x >= view.width - 3 || y >= view.height - 3) continue;
+         if (trLens.blocked[stat + "/" + k] > view.now) continue;
+         let clear = true;
