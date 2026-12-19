@@ -10,9 +10,11 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 ### Standard player results
 
+The [December 19 Windows comparison](validation/night-2026-12-19/README.md) tested a short delay before assigning a lab after the first machine-gun damage upgrade. In six fresh full leagues per build, the updated AI scored **95 of 168 points**, up from **88.5**. Mean local Elo rose from **1532.2 to 1589.8**. The AI lost 13 fewer games and drew 13 more. It spent about four more inputs per minute and stayed within the same limits.
+
 The [December 19 comparison](validation/strength-2026-12-19/README.md) measured the new strategy against the original strategy using the same input limits and costs. On Warzone 2100 4.7.0 for Linux, the standard player scored **48 of 84 points** against seven Medium opponents, up from 22.5. Using the [shared reference](validation/elo-reference-1680.json) of **1,680 stock games**, mean local Elo over the same three rounds went from **1146.9 to 1599.1 (+452.2)**. The original Linux report retains its platform-specific ratings.
 
-The [combined history](validation/elo-history.md) covers development from the first Windows build onward. In the [post-release league](validation/elo-current.json), TRAGEDY ranked **4 of 8** with **1601.0 local Elo**, 15 wins, 2 draws and 11 losses. [Current standings](validation/elo-current.svg) · [Interactive timeline](validation/elo-history.html) · [Original and recalibrated estimates](validation/elo-recalibration/README.md)
+The [combined history](validation/elo-history.md) covers development from the first Windows build onward. The [latest full league](validation/elo-current.json) shows one 28-game sample. [Current standings](validation/elo-current.svg) · [Interactive timeline](validation/elo-history.html) · [Original and recalibrated estimates](validation/elo-recalibration/README.md)
 
 ![Local Elo for TRAGEDY and all seven stock opponents since the first benchmark](validation/elo-history.png)
 

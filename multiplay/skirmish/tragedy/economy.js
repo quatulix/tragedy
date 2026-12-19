@@ -113,6 +113,10 @@ function trEconReconcile(view) {
             continue;
         }
         if (order.kind === "research" && trHasResearch(order.stat)) {
+            // The capability list refreshes every half second. Wait one refresh
+            // before filling the newly free lab with an unrelated topic.
+            if (TR_ECON_GROWTH && order.stat==="R-Wpn-MG-Damage01" && view.now<230000)
+                trLedger.nextAmmo=view.now+500;
             trEconRelease(order, view.now, false); continue;
         }
         if (building && (order.kind === "produce" || order.kind === "research")) {
@@ -301,6 +305,7 @@ function trEconPaths(view, goals) {
 function trEconResearch(view, plans) {
     const labs = view.structs.filter(s => s.stattype === RESEARCH_LAB && trIdle(s) && !trEconHeld(s.id));
     if (!labs.length) return;
+    if (view.now<trLedger.nextAmmo && !view.techs.some(t=>t.id==="R-Wpn-MG-Damage02")) return;
     const armed=view.droids.filter(trEconArmed).length;
     const reserve=armed>0 && armed<10 && trEconCount(view,"A0LightFactory")>0;
     for (const lab of labs) {

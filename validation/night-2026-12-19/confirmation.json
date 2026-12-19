@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-19",
+  "platform": "Windows",
+  "control": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+  "reload": "ac8c3eaa18fcc11d1dfcb8b55b7b211f07e1c9bb8fac361090359a033eea79a4",
+  "reference": "9bc6716847c8ace910383ea8be575ab944676eee04afe499f2674457f1793612",
+  "primary": "Mean difference in local Elo across six new pairs of full leagues, after screening. Each league uses 28 fresh games. Keep native 30-minute draws. Retry technical failures only.",
+  "order": [
+    "control6",
+    "reload6",
+    "reload7",
+    "control7",
+    "control8",
+    "reload8",
+    "reload9",
+    "control9",
+    "control10",
+    "reload10",
+    "control11",
+    "reload11"
+  ],
+  "secondary": "Compare total points, map and start position, and mean inputs per minute. Examine the research timing in game logs and the difference across rounds. Keep separate any follow-up leagues and device checks."
+}
