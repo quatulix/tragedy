@@ -12,6 +12,8 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 The [December 19 comparison](validation/strength-2026-12-19/README.md) measured the new strategy against the original strategy using the same input limits and costs. On Warzone 2100 4.7.0 for Linux, the standard player scored **48 of 84 points** against seven Medium opponents, up from 22.5. Mean Elo across three complete rounds went from **1257.3 to 1558.0 (+300.8)**. The Windows rating history stays separate.
 
+The [Linux Elo history](validation/strength-2026-12-19/README.md#linux-elo-history) shows 230 benchmarks. In the last 28-game league, the package downloaded from GitHub finished fourth of eight players with **1565.4 Elo**.
+
 The standard player pays for a [new menu](validation/strength-2026-12-19/fresh_menus.md) and a [list tab](validation/strength-2026-12-19/pages.md) on every purchase. Scouting requires a separate [Alt key and target click](validation/strength-2026-12-19/scout_inputs.md).
 
 ### TRAGEDY: UNLEASHED

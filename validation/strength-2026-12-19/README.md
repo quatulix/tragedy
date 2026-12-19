@@ -134,3 +134,32 @@ In eight games each, switching from `phalanx` to `company` changed the number of
 - The [reproduction guide](method.md) covers the league scorer, independent stock field, round and position checks, input audits and reconstruction of fifteen packages. The [summary checker](current.py) recomputes the numbers from the published tables. The raw input journals and replay files remain in the testing workspace.
 - The [development ledger](candidates.csv) lists 321 packages, including the reference. The [stock ledger](matches.csv) covers 3,070 player games across completed batches from different phases. The separate [diagnostic inventory](diagnostics.json) covers 1,154 short runs. These observations have no game score. The [inventory check](check_inventory.py) reconciles the overlapping tables and accounts separately for twenty longer games used only to measure the opening.
 - Results using previous controllers are preserved in [historical comparisons](historical.md), [further trials](followup.md) and [the menu review](fresh_menus.md). Their Elo values are excluded here.
+
+## Linux Elo history
+
+![Eight players across 230 Linux benchmarks on December 18 and 19](elo-history-linux.png)
+
+[Full-size SVG](elo-history-linux.svg) · [CSV](elo-history-linux.csv) · [Chronological JSON with game identifiers](elo-history-linux.json) · [Released build only](elo-history-standard.png) · [Interactive chart in German](TRAGEDY-Elo-Historie.html)
+
+Download the HTML file and open it locally to select a benchmark, filter by input rules or show only complete leagues. The chart works offline.
+
+The chart orders **3,124 TRAGEDY games** by benchmark completion time in Central European Time. Filled dots mark 55 complete leagues. Open dots show 175 estimates from shorter trials with both starts against at least two opponents. The yellow curve fits all displayed TRAGEDY observations, including experiments and controls. The standings on the right show the final league. The current input rules begin at observation 197. Use the [three registered rounds](#primary-comparison) to measure the strategy change.
+
+The [match ledger](matches.csv) supplies 3,068 games. The two games in `assist` had just one opponent and are excluded. The [independent league](independent_league.json) and the [post-release league](remote211.json) each supply another 28 TRAGEDY games. Games between stock players contribute to each Elo fit but do not count toward the 3,124. This archive is separate from the Windows history.
+
+### Post-release league
+
+A fresh checkout of [94b3fa3](https://github.com/quatulix/tragedy/tree/94b3fa3ba0813d9e07cfac5d9c36fb491946d5f7) supplied the released package. It played 28 new games against the same seven opponents. The other 84 fixtures came from the [stock reference](reference.json). The input audit covered 102,145 gestures and recorded peaks of 10 per second and 300 per minute.
+
+| Same package | Games | Wins / draws / losses | Points per 28 games | Linux Elo |
+|---|---:|---:|---:|---:|
+| Registered rounds | 84 | 43 / 10 / 31 | 16 | 1558.0 |
+| Post-release round | 28 | 15 / 2 / 11 | 16 | 1565.4 |
+
+This additional round stays outside the registered mean. [Plan](remote211-plan.json) · [Standings](remote211.svg) · [Results](remote211.json) · [Input counts and replay digests](remote211-check.json)
+
+From the repository root, run the following command with Python 3.10 or later. It refits the 1,840 ratings from the match records, checks the CSV and reproduces the SVG using the archived timestamps. Omit `--svg linux-history.svg` to check the chart without writing a copy.
+
+```sh
+python3 validation/strength-2026-12-19/check_history.py --svg linux-history.svg
+```

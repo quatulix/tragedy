@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 597" role="img" aria-labelledby="title summary">
+<title id="title">Warzone 2100 4.7.0 · Local Elo</title>
+<desc id="summary">2026-12-19   ·   Medium   ·   Gamma + Monocot   ·   112 games   ·   28 per AI. SemperFi 1932, Cobra 1909, BoneCrusher! 1635, TRAGEDY 1565, NullBot 1480, Nexus 1252, Hover AI 1156, Turtle AI 1070.</desc>
+<style>text{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="#101d2b"/>
+<text x="26" y="39" text-anchor="start" font-size="25" font-weight="700" fill="#eaf1fa">Warzone 2100   /   Local Elo</text>
+<text x="894" y="38" text-anchor="end" font-size="17" font-weight="400" fill="#afc3d6">4.7.0</text>
+<text x="26" y="69" text-anchor="start" font-size="16" font-weight="400" fill="#afc3d6">2026-12-19   ·   Medium   ·   Gamma + Monocot   ·   112 games   ·   28 per AI</text>
+<text x="26" y="108" text-anchor="start" font-size="14" font-weight="400" fill="#afc3d6">AI</text>
+<text x="744" y="108" text-anchor="end" font-size="14" font-weight="400" fill="#afc3d6">ELO</text>
+<text x="894" y="108" text-anchor="end" font-size="14" font-weight="400" fill="#afc3d6">W  /  D  /  L</text>
+<text x="198.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">0</text>
+<path d="M198.0 121V517" stroke="#324960"/>
+<text x="315.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">500</text>
+<path d="M315.0 121V517" stroke="#324960"/>
+<text x="432.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">1000</text>
+<path d="M432.0 121V517" stroke="#324960"/>
+<text x="549.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">1500</text>
+<path d="M549.0 121V517" stroke="#324960"/>
+<text x="666.0" y="108" text-anchor="middle" font-size="14" font-weight="400" fill="#afc3d6">2000</text>
+<path d="M666.0 121V517" stroke="#324960"/>
+<text x="26" y="156" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">1</text>
+<text x="56" y="156" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">SemperFi</text>
+<rect x="198" y="139" width="452.18" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="156" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1932</text>
+<text x="894" y="156" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">25  /  1  /  2</text>
+<text x="26" y="205" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">2</text>
+<text x="56" y="205" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Cobra</text>
+<rect x="198" y="188" width="446.70" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="205" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1909</text>
+<text x="894" y="205" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">24  /  2  /  2</text>
+<text x="26" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">3</text>
+<text x="56" y="254" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">BoneCrusher!</text>
+<rect x="198" y="237" width="382.54" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="254" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1635</text>
+<text x="894" y="254" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">17  /  2  /  9</text>
+<text x="26" y="303" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">4</text>
+<text x="56" y="303" text-anchor="start" font-size="18" font-weight="700" fill="#ffc45e">TRAGEDY</text>
+<rect x="198" y="286" width="366.29" height="22" rx="3" fill="#ffc45e"/>
+<text x="744" y="303" text-anchor="end" font-size="19" font-weight="700" fill="#ffc45e">1565</text>
+<text x="894" y="303" text-anchor="end" font-size="16" font-weight="400" fill="#ffc45e">15  /  2  /  11</text>
+<text x="26" y="352" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">5</text>
+<text x="56" y="352" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">NullBot</text>
+<rect x="198" y="335" width="346.32" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="352" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1480</text>
+<text x="894" y="352" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">12  /  3  /  13</text>
+<text x="26" y="401" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">6</text>
+<text x="56" y="401" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Nexus</text>
+<rect x="198" y="384" width="292.98" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="401" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1252</text>
+<text x="894" y="401" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">3  /  8  /  17</text>
+<text x="26" y="450" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">7</text>
+<text x="56" y="450" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Hover AI</text>
+<rect x="198" y="433" width="270.52" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="450" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1156</text>
+<text x="894" y="450" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">4  /  1  /  23</text>
+<text x="26" y="499" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">8</text>
+<text x="56" y="499" text-anchor="start" font-size="18" font-weight="400" fill="#eaf1fa">Turtle AI</text>
+<rect x="198" y="482" width="250.45" height="22" rx="3" fill="#77b9e8"/>
+<text x="744" y="499" text-anchor="end" font-size="19" font-weight="700" fill="#eaf1fa">1070</text>
+<text x="894" y="499" text-anchor="end" font-size="16" font-weight="400" fill="#eaf1fa">0  /  5  /  23</text>
+<text x="26" y="549" text-anchor="start" font-size="15" font-weight="400" fill="#afc3d6">Field mean 1500   ·   Both starts per map   ·   Active at the time limit counts as a draw</text>
+<text x="26" y="574" text-anchor="start" font-size="14" font-weight="400" fill="#afc3d6">TRAGEDY   /   SHA-256   54e72d673d53</text>
+</svg>

@@ -1,0 +1,1142 @@
+{
+  "main": "94b3fa3ba0813d9e07cfac5d9c36fb491946d5f7",
+  "package": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+  "games": 28,
+  "stock": 84,
+  "gestures": 102145,
+  "peak_second": 10,
+  "peak_minute": 300,
+  "apm": 195.08177601924316,
+  "rating": {
+    "games": 28,
+    "wins": 15,
+    "draws": 2,
+    "losses": 11,
+    "points": 16.0,
+    "elo": 1565.358060580401,
+    "se": 77.36578281607424
+  },
+  "by_opponent": {
+    "BoneCrusher!": 0.5,
+    "Cobra": 0,
+    "Hover AI": 4,
+    "Nexus": 3.5,
+    "NullBot": 3,
+    "SemperFi": 1,
+    "Turtle AI": 4
+  },
+  "trials": [
+    {
+      "game": 1,
+      "map": "Gamma",
+      "enemy": "BoneCrusher!",
+      "start": 1,
+      "score": 0.5,
+      "seconds": 1800.002,
+      "seed": 1256563490,
+      "gap8": {
+        "droids": 6,
+        "droidsBuilt": 4,
+        "researchComplete": -3,
+        "completedOil": -3
+      },
+      "observer": "5b21ac795db4b2f342d7549ca1ca3858343bb3c21a8b3851c1467e25e7021f91",
+      "journal": "1a1a99b2a861fdcb672d64e0fe2af908e2e14e8e39c86096adb022c52f73edf4",
+      "report": "907700bd26bd1ce6b6cbc71f2de7a438688d7abc7e1ddf011d09ba1c9ea9525b",
+      "replay": "6d3e928e7dbf57a23674d71560ea869f1883c4f734101e6ba741f12a2d56287a",
+      "gestures": 6156,
+      "peak_second": 10,
+      "peak_minute": 299,
+      "accepted": {
+        "build": 85,
+        "help": 15,
+        "move": 328,
+        "produce": 102,
+        "look": 148,
+        "research": 47,
+        "scout": 393,
+        "hold": 3,
+        "repair": 112
+      },
+      "rejected": {
+        "build": 81,
+        "move": 1,
+        "scout": 5
+      },
+      "peak_droids": 39,
+      "known_oil": 19,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 2,
+      "map": "Gamma",
+      "enemy": "BoneCrusher!",
+      "start": 2,
+      "score": 0,
+      "seconds": 951.002,
+      "seed": 91403408,
+      "gap8": {
+        "droids": 8,
+        "droidsBuilt": 3,
+        "researchComplete": -3,
+        "completedOil": -3
+      },
+      "observer": "c8e5d463431fa22d6168135989ba6bf4a49a8f5ca1220b81d5b1e52795c07c36",
+      "journal": "2e9f4fa8b2acfcc6e45e16fd26c40a198ce46ee31593f77188b3c41172f8fa99",
+      "report": "7df497d7cc64c15fa455d3e5f31b31d6bfee2a5b22780a8b8521d23b48df79ea",
+      "replay": "edef27267317b24e2d9db5e46dbb144767d580d855795866bcf178be42efecab",
+      "gestures": 2557,
+      "peak_second": 10,
+      "peak_minute": 282,
+      "accepted": {
+        "move": 181,
+        "build": 47,
+        "help": 8,
+        "produce": 42,
+        "look": 64,
+        "research": 25,
+        "scout": 140,
+        "attack": 3,
+        "hold": 1
+      },
+      "rejected": {
+        "build": 52,
+        "scout": 2
+      },
+      "peak_droids": 27,
+      "known_oil": 16,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 3,
+      "map": "Gamma",
+      "enemy": "Cobra",
+      "start": 1,
+      "score": 0,
+      "seconds": 1137.002,
+      "seed": 802621462,
+      "gap8": {
+        "droids": 3,
+        "droidsBuilt": 7,
+        "researchComplete": -5,
+        "completedOil": 0
+      },
+      "observer": "90bcdffcfbd1b54373f3fc5e8195eaccef417c2e428722b8be071f8c22d7bf28",
+      "journal": "88e0482302f0bab03ce765508a6af4e4fb0a5c24dfc334e684b53ba4d488a316",
+      "report": "4c608c06b10c21f0331d0effd549dbe8261b455c83fcebea3f896797109f01d6",
+      "replay": "741954b868a542e986a6c3fde154500dc8d19364210d89ee8e385cce2484297e",
+      "gestures": 3140,
+      "peak_second": 10,
+      "peak_minute": 255,
+      "accepted": {
+        "build": 77,
+        "help": 18,
+        "move": 197,
+        "produce": 63,
+        "look": 108,
+        "research": 32,
+        "scout": 164,
+        "hold": 2,
+        "repair": 16
+      },
+      "rejected": {
+        "build": 60
+      },
+      "peak_droids": 22,
+      "known_oil": 15,
+      "peak_visible_contacts": 2
+    },
+    {
+      "game": 4,
+      "map": "Gamma",
+      "enemy": "Cobra",
+      "start": 2,
+      "score": 0,
+      "seconds": 855.002,
+      "seed": 562519200,
+      "gap8": {
+        "droids": 7,
+        "droidsBuilt": 11,
+        "researchComplete": -6,
+        "completedOil": -1
+      },
+      "observer": "696a0a44fc69c145a6ce6500bd472daaac327a9a480160b35811d4105f89dca5",
+      "journal": "e869fc57377f6c07eae9a8aa45d55c3ebdd5a61ca5b04080e6c7fcd8d4050c9f",
+      "report": "5192a9615a02e766f511c973647a5259f036cdb1c4950e1f02f8b4b1642e3fec",
+      "replay": "8bc532784d1270c336d21a4ef09329d55c80b6c6a58c84a3731834ec42728f38",
+      "gestures": 2000,
+      "peak_second": 10,
+      "peak_minute": 247,
+      "accepted": {
+        "move": 178,
+        "build": 41,
+        "help": 9,
+        "produce": 43,
+        "look": 55,
+        "research": 23,
+        "scout": 100
+      },
+      "rejected": {
+        "build": 22,
+        "move": 1
+      },
+      "peak_droids": 24,
+      "known_oil": 14,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 5,
+      "map": "Gamma",
+      "enemy": "NullBot",
+      "start": 1,
+      "score": 1,
+      "seconds": 840.002,
+      "seed": 2111726425,
+      "gap8": {
+        "droids": 23,
+        "droidsBuilt": 14,
+        "researchComplete": -2,
+        "completedOil": 10
+      },
+      "observer": "b710320568acd8ea6afc6d844b5dc1a97e71280bb2d093f9bf5d3f9241c99f4f",
+      "journal": "dc3e6816c3e8b8a1007f9d0c30e4d2481169fdc4ba03132b7e13d33132dc79cb",
+      "report": "6e48011410b552d4c234b6e00af4a20f922104766c7c813fe6b8a3ff18ef4392",
+      "replay": "0ce0ed76169816ac25c48336d23060536589fa2bbd3ce8bf46083df287062a62",
+      "gestures": 3104,
+      "peak_second": 10,
+      "peak_minute": 291,
+      "accepted": {
+        "build": 81,
+        "help": 5,
+        "move": 130,
+        "produce": 47,
+        "look": 60,
+        "research": 27,
+        "scout": 217,
+        "hold": 10,
+        "attack": 9
+      },
+      "rejected": {
+        "scout": 3,
+        "build": 18
+      },
+      "peak_droids": 40,
+      "known_oil": 22,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 6,
+      "map": "Gamma",
+      "enemy": "NullBot",
+      "start": 2,
+      "score": 0,
+      "seconds": 1356.002,
+      "seed": 153541664,
+      "gap8": {
+        "droids": -4,
+        "droidsBuilt": -5,
+        "researchComplete": 1,
+        "completedOil": -1
+      },
+      "observer": "e8ca23fb20f1ae6898ad117e5f3f0a3a67089cc6ebfa151db80d18dd364121d2",
+      "journal": "e516e8db6e47d925804548ff8311177460ad9b2013589a5e51107f5bb83a8167",
+      "report": "c1d56a9277432998241f9cf6477c797db8bb79f4a2b8c2456aa78f42b055a3bf",
+      "replay": "81d04c5561542d09839d9becd78927643324d1959f36fc2ac234a50d6b2f23d4",
+      "gestures": 3570,
+      "peak_second": 10,
+      "peak_minute": 286,
+      "accepted": {
+        "move": 221,
+        "build": 56,
+        "help": 10,
+        "produce": 87,
+        "look": 114,
+        "research": 30,
+        "scout": 248,
+        "hold": 1,
+        "attack": 3
+      },
+      "rejected": {
+        "build": 50,
+        "scout": 2
+      },
+      "peak_droids": 34,
+      "known_oil": 16,
+      "peak_visible_contacts": 2
+    },
+    {
+      "game": 7,
+      "map": "Gamma",
+      "enemy": "Hover AI",
+      "start": 1,
+      "score": 1,
+      "seconds": 651.002,
+      "seed": 1159228327,
+      "gap8": {
+        "droids": 26,
+        "droidsBuilt": 24,
+        "researchComplete": -6,
+        "completedOil": 15
+      },
+      "observer": "49f82fc47e4ae5417c3c3f0e042dd0876f01fd8d154371b1fd4e51cb0dd97bab",
+      "journal": "1277942322b6e50aea9bb25a3f70a7019d7c13c23713c0e4a6b8d2bd8605ddd5",
+      "report": "d9a7f53ecbcbf81d31b7495fecb0e94e71006883c435d866feb51eede47cf55c",
+      "replay": "c393faf110f39bf271ac4f84407b015fb11e0bf47b10ea3b197d3ec856edb611",
+      "gestures": 2313,
+      "peak_second": 10,
+      "peak_minute": 295,
+      "accepted": {
+        "build": 59,
+        "help": 9,
+        "move": 106,
+        "produce": 42,
+        "look": 37,
+        "research": 19,
+        "scout": 170,
+        "hold": 5
+      },
+      "rejected": {
+        "build": 19,
+        "move": 1,
+        "scout": 1
+      },
+      "peak_droids": 37,
+      "known_oil": 22,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 8,
+      "map": "Gamma",
+      "enemy": "Hover AI",
+      "start": 2,
+      "score": 1,
+      "seconds": 570.002,
+      "seed": 1012055004,
+      "gap8": {
+        "droids": 26,
+        "droidsBuilt": 21,
+        "researchComplete": -7,
+        "completedOil": 16
+      },
+      "observer": "6fbd65b5e24a757c5bf3d7ec816f23d2503d71ac7cbc9567c449e6d49cd75d26",
+      "journal": "ee07470cbb3504e75a0b2f67e50eef93ec37ac8704d75d4c48b9ab5972dfb6ba",
+      "report": "1f0c603ee0daaac47dbe9294982ba0e46a67df2c03d5f2b38ca9b5139cbdc104",
+      "replay": "1b79aa2a2378d22948be11d305d6c7fdc58c27e4b9ff9ecb9b399c974a4c3596",
+      "gestures": 1727,
+      "peak_second": 10,
+      "peak_minute": 291,
+      "accepted": {
+        "move": 115,
+        "build": 54,
+        "help": 3,
+        "produce": 31,
+        "look": 43,
+        "research": 13,
+        "scout": 93,
+        "hold": 8
+      },
+      "rejected": {
+        "build": 10,
+        "scout": 1
+      },
+      "peak_droids": 30,
+      "known_oil": 21,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 9,
+      "map": "Gamma",
+      "enemy": "Turtle AI",
+      "start": 1,
+      "score": 1,
+      "seconds": 1500.002,
+      "seed": 1999353156,
+      "gap8": {
+        "droids": 23,
+        "droidsBuilt": 21,
+        "researchComplete": -3,
+        "completedOil": 11
+      },
+      "observer": "d3e477d683569947e60c624950b73565ba1b0bf2cdd0c81a5f04b73966e9430d",
+      "journal": "79f0b13a730422156c36d8977caa62259c618a077abca8621a11ee459a231e2a",
+      "report": "14456a481fc8e396d1bab40f30f78285e9ba59d75cd8dc79bfc628db581ab61e",
+      "replay": "049fbbdb235ef66ddd54e0dc2b03d95e4f12843ff78314a2ddf509b0eb183d4e",
+      "gestures": 5909,
+      "peak_second": 10,
+      "peak_minute": 298,
+      "accepted": {
+        "build": 95,
+        "help": 14,
+        "move": 235,
+        "produce": 133,
+        "look": 81,
+        "research": 47,
+        "scout": 495,
+        "hold": 4,
+        "repair": 31
+      },
+      "rejected": {
+        "build": 12,
+        "scout": 1
+      },
+      "peak_droids": 93,
+      "known_oil": 22,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 10,
+      "map": "Gamma",
+      "enemy": "Turtle AI",
+      "start": 2,
+      "score": 1,
+      "seconds": 861.002,
+      "seed": 1335943425,
+      "gap8": {
+        "droids": 18,
+        "droidsBuilt": 20,
+        "researchComplete": -3,
+        "completedOil": 8
+      },
+      "observer": "3b7f469df13a797a9db1ec7e8a4a3ede40e0b2ffdb91804b96a12ab7109db2bb",
+      "journal": "b473a58d7596645cf0da5009888df048346209b0d6e655312d89442ffaecf717",
+      "report": "8357b37884a4edb48a2d39c1b0ea8b9fc7403443e313b09a0296fe4772595cd4",
+      "replay": "b955ffc0debf161426ec42029e6c50333da043ac11a0b86bd186ef70414d926d",
+      "gestures": 2650,
+      "peak_second": 10,
+      "peak_minute": 266,
+      "accepted": {
+        "move": 152,
+        "build": 58,
+        "help": 8,
+        "produce": 57,
+        "look": 75,
+        "research": 25,
+        "scout": 212,
+        "hold": 7
+      },
+      "rejected": {
+        "build": 6,
+        "scout": 1,
+        "move": 1
+      },
+      "peak_droids": 34,
+      "known_oil": 21,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 11,
+      "map": "Gamma",
+      "enemy": "Nexus",
+      "start": 1,
+      "score": 1,
+      "seconds": 1368.002,
+      "seed": 2057458423,
+      "gap8": {
+        "droids": 13,
+        "droidsBuilt": 11,
+        "researchComplete": -2,
+        "completedOil": 5
+      },
+      "observer": "5572eed0724956e672adacceb4dda4961654530d8009d60618ab763fbd6fabb5",
+      "journal": "f394eb96cff164519037f291cd46d6d1a562604e108e46cd6c45b6376e387484",
+      "report": "56f255efa4503676d057b31d1478888397685d7c74f38f80f5e130c15db1b412",
+      "replay": "04be2e18da440b3026e6dfbfffa3f34057fa2664e0126b272217e760c8e6a44c",
+      "gestures": 5751,
+      "peak_second": 10,
+      "peak_minute": 298,
+      "accepted": {
+        "build": 101,
+        "help": 7,
+        "move": 146,
+        "produce": 111,
+        "look": 55,
+        "research": 42,
+        "scout": 520,
+        "hold": 10,
+        "repair": 21,
+        "attack": 2
+      },
+      "rejected": {
+        "build": 21,
+        "scout": 7
+      },
+      "peak_droids": 98,
+      "known_oil": 23,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 12,
+      "map": "Gamma",
+      "enemy": "Nexus",
+      "start": 2,
+      "score": 0.5,
+      "seconds": 1800.002,
+      "seed": 615313150,
+      "gap8": {
+        "droids": 9,
+        "droidsBuilt": 6,
+        "researchComplete": -3,
+        "completedOil": 1
+      },
+      "observer": "1d84923e61422c1a12087b453ce0e7aadaef1d99c9d06eb9cf12160efa15f60c",
+      "journal": "ef4595561fca5f978ca90c4694989772fc235b573387c4af1527b0780a162b36",
+      "report": "6640625c3ccd1b0b984b0e36824341b4532e890f3a651b728b3935072c4be889",
+      "replay": "877100e85ed75643285d9a8b3c51b98b20a2848a297feaa6b437918c79d1f4ca",
+      "gestures": 7485,
+      "peak_second": 10,
+      "peak_minute": 298,
+      "accepted": {
+        "move": 236,
+        "build": 122,
+        "help": 8,
+        "produce": 133,
+        "look": 68,
+        "research": 48,
+        "scout": 771,
+        "hold": 4,
+        "repair": 10
+      },
+      "rejected": {
+        "build": 43,
+        "scout": 5
+      },
+      "peak_droids": 111,
+      "known_oil": 23,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 13,
+      "map": "Gamma",
+      "enemy": "SemperFi",
+      "start": 1,
+      "score": 0,
+      "seconds": 1146.002,
+      "seed": 970048614,
+      "gap8": {
+        "droids": -5,
+        "droidsBuilt": 3,
+        "researchComplete": -6,
+        "completedOil": -3
+      },
+      "observer": "c98e80dc4dd4d1b2a64a1497a0a279e00597374db72575df2b51a301523bf8fa",
+      "journal": "58bad1f12e8d15a07a0357070b7b192691311b5747f0a2253dccaea95be51f60",
+      "report": "60a90d916bb8dcaac6ebc711a669f63ad3526086fbb2541fa8f0adc7b3573aa0",
+      "replay": "9e3cfe992f81816fec226845b477d3fe18394913daf27e3a60a39852c87fec10",
+      "gestures": 3047,
+      "peak_second": 10,
+      "peak_minute": 280,
+      "accepted": {
+        "build": 51,
+        "help": 15,
+        "move": 188,
+        "produce": 60,
+        "look": 112,
+        "research": 33,
+        "scout": 150,
+        "hold": 4
+      },
+      "rejected": {
+        "build": 90,
+        "scout": 1
+      },
+      "peak_droids": 21,
+      "known_oil": 14,
+      "peak_visible_contacts": 4
+    },
+    {
+      "game": 14,
+      "map": "Gamma",
+      "enemy": "SemperFi",
+      "start": 2,
+      "score": 0,
+      "seconds": 1602.002,
+      "seed": 2057458423,
+      "gap8": {
+        "droids": -3,
+        "droidsBuilt": 2,
+        "researchComplete": -5,
+        "completedOil": -2
+      },
+      "observer": "63aa4315b4780d717101efdabbb80e7afd582b987941bbccaa84a836573de23d",
+      "journal": "78cbf513f2a15166dad7564537cfee3406d68f366d987701c2ef9d2d69452943",
+      "report": "c1c391e064e1c6276b432af1bf5b41cc128625e71e1d9332da96d2a67d4c8126",
+      "replay": "302f2d0e5795e95687c580bad2f4b02ac82ce383437c2c81a5944c4836792061",
+      "gestures": 4653,
+      "peak_second": 10,
+      "peak_minute": 268,
+      "accepted": {
+        "move": 305,
+        "build": 75,
+        "help": 19,
+        "produce": 99,
+        "look": 151,
+        "research": 36,
+        "scout": 280,
+        "hold": 3
+      },
+      "rejected": {
+        "build": 78,
+        "move": 1
+      },
+      "peak_droids": 29,
+      "known_oil": 15,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 57,
+      "map": "Monocot",
+      "enemy": "BoneCrusher!",
+      "start": 1,
+      "score": 0,
+      "seconds": 1167.002,
+      "seed": 2026361412,
+      "gap8": {
+        "droids": 4,
+        "droidsBuilt": 4,
+        "researchComplete": -5,
+        "completedOil": 1
+      },
+      "observer": "0b02ddc79d43f400ea1b4b09354e9fd0a7f16a41c319fe66b886b3a2874f471a",
+      "journal": "76d7af283a78e3f4e5812ab796a03845b56c2931762c8b68866a9c85a5435bdc",
+      "report": "7bc2ea38bed0847b04bf7c8259e9e2d2f0059c895ee83fc62697d2b8a589a21a",
+      "replay": "aaab4c58f7ad6bda5beeaaa5f668178ebb15de32d30fa9353d2ee029815c4c4d",
+      "gestures": 3243,
+      "peak_second": 10,
+      "peak_minute": 268,
+      "accepted": {
+        "move": 162,
+        "build": 67,
+        "look": 107,
+        "help": 13,
+        "produce": 74,
+        "research": 29,
+        "scout": 182,
+        "hold": 5
+      },
+      "rejected": {
+        "build": 45,
+        "scout": 2
+      },
+      "peak_droids": 22,
+      "known_oil": 18,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 58,
+      "map": "Monocot",
+      "enemy": "BoneCrusher!",
+      "start": 2,
+      "score": 0,
+      "seconds": 1095.002,
+      "seed": 303206324,
+      "gap8": {
+        "droids": -5,
+        "droidsBuilt": -1,
+        "researchComplete": -2,
+        "completedOil": -11
+      },
+      "observer": "113c2704d7e014e941fc7dcf9d32f679644f6d0c2fb6ff1595319565b7a76f90",
+      "journal": "68171161e083208ccdbe605d9a306fdf7c6a27896a166b5792d761905dd5ca6f",
+      "report": "042bee7c6cb91c6d34f02b256e3b3f099596ac3089a008da630b82f676c66c19",
+      "replay": "60062ae52e9ce38c64517017566f411950ebc1ac221ecb30eb5d05895cf73560",
+      "gestures": 2709,
+      "peak_second": 10,
+      "peak_minute": 259,
+      "accepted": {
+        "move": 174,
+        "build": 46,
+        "help": 7,
+        "produce": 55,
+        "look": 98,
+        "research": 26,
+        "scout": 133,
+        "hold": 14
+      },
+      "rejected": {
+        "build": 60
+      },
+      "peak_droids": 17,
+      "known_oil": 16,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 59,
+      "map": "Monocot",
+      "enemy": "Cobra",
+      "start": 1,
+      "score": 0,
+      "seconds": 1269.002,
+      "seed": 1546908252,
+      "gap8": {
+        "droids": 2,
+        "droidsBuilt": 6,
+        "researchComplete": -5,
+        "completedOil": -1
+      },
+      "observer": "ad69d328021bc68b67aada611b55de97bc2a96d7d62a980511c84a25155fbf48",
+      "journal": "18efdb09272045ca5b4a22bee9a971d892bcc0e392ccd7b2e9deb11ba50bd9b9",
+      "report": "93cc7358704daf962c673b39dedad896c10415e8c357c4c3ac4adf0b2cb97da7",
+      "replay": "66ca06b22025787c9a37d9cdf8ff9e2b3ae35f4325c53168d3e1f10ee812f47c",
+      "gestures": 3223,
+      "peak_second": 10,
+      "peak_minute": 236,
+      "accepted": {
+        "move": 168,
+        "build": 69,
+        "look": 138,
+        "help": 21,
+        "produce": 77,
+        "research": 34,
+        "scout": 162,
+        "hold": 3
+      },
+      "rejected": {
+        "build": 89,
+        "scout": 1
+      },
+      "peak_droids": 16,
+      "known_oil": 19,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 60,
+      "map": "Monocot",
+      "enemy": "Cobra",
+      "start": 2,
+      "score": 0,
+      "seconds": 861.002,
+      "seed": 1052631641,
+      "gap8": {
+        "droids": -13,
+        "droidsBuilt": -2,
+        "researchComplete": -9,
+        "completedOil": -15
+      },
+      "observer": "89862786befefe4f7bc32796f2d30f02e878e89315b45f35c424a13777d33a7c",
+      "journal": "4e6949905416e889c07f7af782078d92cc5fec52939afb4c34cc00d3e0109216",
+      "report": "af23f77cda3e429530b4bccaa2550c2f2fb400f8dd3d1fde4c051e55a69e9f25",
+      "replay": "8911fbf3b9e29b7afb03655e9c7cb7363750fbc3143cdabdd7610734850da15b",
+      "gestures": 2207,
+      "peak_second": 10,
+      "peak_minute": 267,
+      "accepted": {
+        "move": 138,
+        "build": 36,
+        "help": 9,
+        "produce": 46,
+        "look": 72,
+        "research": 15,
+        "scout": 95,
+        "hold": 7,
+        "attack": 1
+      },
+      "rejected": {
+        "build": 79
+      },
+      "peak_droids": 15,
+      "known_oil": 15,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 61,
+      "map": "Monocot",
+      "enemy": "NullBot",
+      "start": 1,
+      "score": 1,
+      "seconds": 1137.002,
+      "seed": 1988817205,
+      "gap8": {
+        "droids": -2,
+        "droidsBuilt": -4,
+        "researchComplete": 3,
+        "completedOil": -4
+      },
+      "observer": "4f66da8b0b9b33b9addeb3d985bff6772725329295503afa440e58301ccfd27c",
+      "journal": "87878f63d268f50b11db195c5d3b4d41338cb197ee601ddedebe434e1f0f9897",
+      "report": "ea95d271748e2e204c70427fc119522c7ff73d1f004f1f55b349122c6348df45",
+      "replay": "2553b8cd98d532b54c520c46144cbf968d259706d1adafca41cc1b3b94a2184f",
+      "gestures": 4310,
+      "peak_second": 10,
+      "peak_minute": 300,
+      "accepted": {
+        "move": 113,
+        "build": 69,
+        "look": 69,
+        "help": 9,
+        "produce": 83,
+        "research": 33,
+        "scout": 392,
+        "hold": 7
+      },
+      "rejected": {
+        "build": 49,
+        "scout": 7
+      },
+      "peak_droids": 59,
+      "known_oil": 27,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 62,
+      "map": "Monocot",
+      "enemy": "NullBot",
+      "start": 2,
+      "score": 1,
+      "seconds": 1347.002,
+      "seed": 413300215,
+      "gap8": {
+        "droids": -6,
+        "droidsBuilt": -3,
+        "researchComplete": 3,
+        "completedOil": -4
+      },
+      "observer": "55ba1ba5de3b6804c073470c2b41eec355070dcf62e55e51fbe683190165edd2",
+      "journal": "5538b1161a3e681e51b67161e49b91ebd8d49eec53e873dccbb2509486952106",
+      "report": "d9f120e065c4ec2e49437346a0e3b54e69cfcf96dd81aea84ac7c40fbd16e38c",
+      "replay": "906bc1f25c21cf0245d505c5b8333c9e962851ef42011be605a3c6a0cb20dd61",
+      "gestures": 4592,
+      "peak_second": 10,
+      "peak_minute": 297,
+      "accepted": {
+        "move": 191,
+        "build": 58,
+        "help": 14,
+        "produce": 110,
+        "look": 115,
+        "research": 37,
+        "scout": 395,
+        "hold": 6
+      },
+      "rejected": {
+        "build": 57,
+        "scout": 4
+      },
+      "peak_droids": 56,
+      "known_oil": 23,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 63,
+      "map": "Monocot",
+      "enemy": "Hover AI",
+      "start": 1,
+      "score": 1,
+      "seconds": 648.002,
+      "seed": 262627104,
+      "gap8": {
+        "droids": 24,
+        "droidsBuilt": 22,
+        "researchComplete": -6,
+        "completedOil": 23
+      },
+      "observer": "490bc617d31a0fd8802870be72a2c5e8f9f5e89180929d4b79a925c098cb7bd5",
+      "journal": "23d92d76c8d235437ffd01fec546ed4af42ebce939a5cb4dea642fdcb1780340",
+      "report": "6db4afcc9f56e2bed11f1ce5a46d210370ba43d4ca3595a5a7093f708b30d222",
+      "replay": "e336e85569e04df69d0abc5095fb83031575848bd5730e71650129165d65e3cf",
+      "gestures": 1845,
+      "peak_second": 10,
+      "peak_minute": 257,
+      "accepted": {
+        "move": 75,
+        "build": 59,
+        "look": 52,
+        "help": 5,
+        "produce": 35,
+        "research": 16,
+        "scout": 106,
+        "hold": 6
+      },
+      "rejected": {
+        "build": 23
+      },
+      "peak_droids": 33,
+      "known_oil": 32,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 64,
+      "map": "Monocot",
+      "enemy": "Hover AI",
+      "start": 2,
+      "score": 1,
+      "seconds": 672.002,
+      "seed": 1361716113,
+      "gap8": {
+        "droids": 24,
+        "droidsBuilt": 22,
+        "researchComplete": -8,
+        "completedOil": 18
+      },
+      "observer": "b599259f453c95182ef7f69cd2cc94070b91c866fb7cd009092dd50dffc678e8",
+      "journal": "1ba23468c86b01548ecedc9c29dd5348bf9c714c2cbcd8895cd1be6fbf73e994",
+      "report": "db4b0b8cd7b6786324fa4dc9fcdc7723585c5af7de13c9bde41e9a3f207458d9",
+      "replay": "5d34bf4aa66d05454a802b46d0981c6ac417b4cdf5d873803a6b4742457d8443",
+      "gestures": 2379,
+      "peak_second": 10,
+      "peak_minute": 296,
+      "accepted": {
+        "move": 89,
+        "build": 56,
+        "help": 2,
+        "produce": 34,
+        "look": 37,
+        "research": 15,
+        "scout": 148,
+        "hold": 5,
+        "attack": 6
+      },
+      "rejected": {
+        "build": 55,
+        "scout": 2
+      },
+      "peak_droids": 33,
+      "known_oil": 28,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 65,
+      "map": "Monocot",
+      "enemy": "Turtle AI",
+      "start": 1,
+      "score": 1,
+      "seconds": 1035.002,
+      "seed": 1256563490,
+      "gap8": {
+        "droids": 13,
+        "droidsBuilt": 19,
+        "researchComplete": -7,
+        "completedOil": 8
+      },
+      "observer": "6bb8607074247d7862d474b3d7606cb833472ebb31aa510c4264191174de7069",
+      "journal": "30ef935150a2b8a58bf0c20a21aff2d702504504b458d72cd0260d624a629b77",
+      "report": "8f15f004c0dc251507b4c9548a9e573d8441e6b6b15cb8525f881e57b94b6bd6",
+      "replay": "f8fc04c282d7013a69825b55a37cd9a7b5d903fdb6f3d27d15f2a4e4811d251c",
+      "gestures": 3447,
+      "peak_second": 10,
+      "peak_minute": 297,
+      "accepted": {
+        "move": 129,
+        "build": 87,
+        "look": 84,
+        "help": 7,
+        "produce": 81,
+        "research": 30,
+        "scout": 225,
+        "hold": 6
+      },
+      "rejected": {
+        "build": 35,
+        "scout": 4
+      },
+      "peak_droids": 57,
+      "known_oil": 25,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 66,
+      "map": "Monocot",
+      "enemy": "Turtle AI",
+      "start": 2,
+      "score": 1,
+      "seconds": 864.002,
+      "seed": 2057458423,
+      "gap8": {
+        "droids": 17,
+        "droidsBuilt": 17,
+        "researchComplete": -3,
+        "completedOil": 8
+      },
+      "observer": "55da53ea8f2e8d2536bb11ce3a5ef0a532dbf7146bef634dbe2e4f92a0a3c624",
+      "journal": "1f21001a752e303b7ae743fddad72e4f9d304dfd468b755fb88133549d73c71f",
+      "report": "2d63cefa8bf28fcb7becc4e587b41a2ef3cd7f811ce0f4fa028b915865525b3d",
+      "replay": "05611abffd4e44a3c680e2d1d18793ee2a26956a6e59efaf77f141ed2a4ae6d6",
+      "gestures": 3189,
+      "peak_second": 10,
+      "peak_minute": 289,
+      "accepted": {
+        "move": 116,
+        "build": 66,
+        "help": 3,
+        "produce": 45,
+        "look": 54,
+        "research": 24,
+        "scout": 222,
+        "hold": 8
+      },
+      "rejected": {
+        "build": 66,
+        "scout": 3
+      },
+      "peak_droids": 30,
+      "known_oil": 28,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 67,
+      "map": "Monocot",
+      "enemy": "Nexus",
+      "start": 1,
+      "score": 1,
+      "seconds": 1281.002,
+      "seed": 2057458423,
+      "gap8": {
+        "droids": 7,
+        "droidsBuilt": 4,
+        "researchComplete": -1,
+        "completedOil": 5
+      },
+      "observer": "cfa2f0a66e8952b0369268248d7604b1e51dfc70c9f69f9ded9ed082a6f1f9b3",
+      "journal": "01a5e8387770d422db78c90e889517b9b486a7acdb11f11d173e7988cae0cd27",
+      "report": "47cacfce2c0101c0b43ed76707e4125c2f603daf8a7584a3468ae52659b35cee",
+      "replay": "52527deede2a43dc944f86af9cef71936b484019cccd5229c4876ce0ce1a3cdd",
+      "gestures": 4930,
+      "peak_second": 10,
+      "peak_minute": 297,
+      "accepted": {
+        "move": 121,
+        "build": 85,
+        "look": 55,
+        "help": 6,
+        "produce": 111,
+        "research": 39,
+        "scout": 425,
+        "hold": 7,
+        "attack": 1,
+        "repair": 9
+      },
+      "rejected": {
+        "build": 61,
+        "scout": 1
+      },
+      "peak_droids": 93,
+      "known_oil": 32,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 68,
+      "map": "Monocot",
+      "enemy": "Nexus",
+      "start": 2,
+      "score": 1,
+      "seconds": 1425.002,
+      "seed": 2111726425,
+      "gap8": {
+        "droids": 6,
+        "droidsBuilt": 4,
+        "researchComplete": -2,
+        "completedOil": -11
+      },
+      "observer": "b22534b8185ffda9af8fc69182adc770977247eb5476ba3ed94d4b89743c3937",
+      "journal": "0e30c336f2ad232bad9831534dba0ea61abc005cfa03b827304bc61b4f384fa4",
+      "report": "f18bdc5ce21593d0a6439a329a5211c131b21759645ede0819b5fa1bb6696582",
+      "replay": "d6ef19c863144ba564927d27d1dd01ed983459643d13d0c5e91957826ed971de",
+      "gestures": 5942,
+      "peak_second": 10,
+      "peak_minute": 298,
+      "accepted": {
+        "move": 153,
+        "build": 65,
+        "help": 11,
+        "produce": 110,
+        "look": 68,
+        "research": 37,
+        "scout": 562,
+        "hold": 14,
+        "attack": 6
+      },
+      "rejected": {
+        "build": 69,
+        "scout": 6
+      },
+      "peak_droids": 89,
+      "known_oil": 24,
+      "peak_visible_contacts": 1
+    },
+    {
+      "game": 69,
+      "map": "Monocot",
+      "enemy": "SemperFi",
+      "start": 1,
+      "score": 1,
+      "seconds": 1038.002,
+      "seed": 1496260950,
+      "gap8": {
+        "droids": -8,
+        "droidsBuilt": 2,
+        "researchComplete": -4,
+        "completedOil": -14
+      },
+      "observer": "db1fe4932af94c993515e2db0dff59d352020a315ab93d03ff74deb2243f7a0f",
+      "journal": "53d8a67b273e5c5d8d427d0d1b065aa21f40291a1459d79f749d96102022f865",
+      "report": "488ed78b627e80ef5b60be97bf18918090fa012d9a3874e92c06dc29776fa395",
+      "replay": "d33537458a2cbd41c234289ebdd1c093280b81a3e326842840e5682c5d59bf56",
+      "gestures": 3177,
+      "peak_second": 10,
+      "peak_minute": 294,
+      "accepted": {
+        "move": 191,
+        "build": 51,
+        "look": 82,
+        "help": 13,
+        "produce": 59,
+        "research": 29,
+        "scout": 193,
+        "hold": 11,
+        "attack": 3
+      },
+      "rejected": {
+        "build": 58,
+        "scout": 2
+      },
+      "peak_droids": 31,
+      "known_oil": 24,
+      "peak_visible_contacts": 0
+    },
+    {
+      "game": 70,
+      "map": "Monocot",
+      "enemy": "SemperFi",
+      "start": 2,
+      "score": 0,
+      "seconds": 1140.002,
+      "seed": 122107516,
+      "gap8": {
+        "droids": -5,
+        "droidsBuilt": 1,
+        "researchComplete": -6,
+        "completedOil": -16
+      },
+      "observer": "2d2b91cafde0169ef460c7f501199faef519b3c46fff5050bfe6782743cbd340",
+      "journal": "e0642ed7ef00e5a367e11242ea847a0572e7e3a86f40fdc3bf06bb385d48d655",
+      "report": "d2c0d1a56b2ddcc2cdc3c01debf76e63f18ba3c8caeaaf39da4a3711293a97b2",
+      "replay": "9e8a8c8ee35ad2166adf48b079bf7b79e37dcd7f520c203b84137a52c47e1148",
+      "gestures": 2890,
+      "peak_second": 10,
+      "peak_minute": 278,
+      "accepted": {
+        "move": 167,
+        "build": 33,
+        "help": 7,
+        "produce": 62,
+        "look": 104,
+        "research": 27,
+        "scout": 170,
+        "hold": 6,
+        "attack": 3
+      },
+      "rejected": {
+        "build": 60
+      },
+      "peak_droids": 16,
+      "known_oil": 12,
+      "peak_visible_contacts": 1
+    }
+  ],
+  "cobra_and_semperfi": {
+    "games": 8,
+    "points": 1,
+    "lower_research": 8,
+    "fewer_derricks": 7,
+    "built_at_least_as_many_but_fewer_alive": 4
+  }
+}
