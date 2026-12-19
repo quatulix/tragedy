@@ -1,0 +1,24 @@
+{
+  "registered": "2026-12-19T05:32:17.625264+00:00",
+  "stage": "Independent extra-map duels for the already nominated quay build. This experiment supplies no league ratings and will not select subsequent candidates.",
+  "parent": "quay-repeat-plan.json",
+  "archives": {
+    "origin": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+    "quay": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1"
+  },
+  "maps": [
+    "Sk-Rush",
+    "Sk-Mountain"
+  ],
+  "rounds": 1,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": 8,
+  "settings": "Unmodified 4.7.0 Medium headless, spectator at 0, closed slot 3, two active players. Swap starting position and script slot separately. Both input journals audited. Report every outcome and any technical failure. A later fresh comparison of the final candidate is independent."
+}

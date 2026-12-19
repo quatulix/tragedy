@@ -8,13 +8,17 @@ Download [TRAGEDY.wz](dist/TRAGEDY.wz). In Warzone 2100 **4.7.0**, choose **Opti
 
 To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), run `python tools/package_ai.py`. The optional [fixed-strategy baseline](dist/TRAGEDY-Fixed.wz) follows the same visibility rules and input limits as TRAGEDY but keeps its strategic priorities fixed. Build it with `python tools/package_ai.py --baseline`.
 
+### Standard player results
+
+The [19 December strength report](validation/strength-2026-12-19/README.md) compares the new standard package with its predecessor in three paired Linux leagues on 4.7.0. Against the seven stock opponents, the new build scored **51.5 of 84 points** at Medium. The previous build scored **37.5**. Mean Elo in this pool rose from 1436.4 to 1607.2 (+170.8). The [game records and reproduction steps](validation/strength-2026-12-19/method.md) keep these runs separate from the historical Windows ratings.
+
 ### TRAGEDY: UNLEASHED
 
 Copy [TRAGEDY-Unleashed.wz](dist/TRAGEDY-Unleashed.wz) into the same autoload directory. Both packages can stay installed. Select the map first, then choose **TRAGEDY: UNLEASHED** for the opponent slot. Changing the map can reset the selection. Medium keeps the standard income rate.
 
 UNLEASHED uses the same growth planner and issues multiple orders in a simulation tick without virtual clicks. It coordinates travel toward shared objectives, assigns nearby targets individually, and sends a spare builder to look for more oil. It uses Warzone's visibility filter across the map, including partial or fading contacts that standard TRAGEDY would need more time and evidence to identify. It has no global reveal or extra resources.
 
-The optimized version scored **9 wins, 7 draws and 0 losses** against the standard build. Seven draws came on Gamma. It won all eight games on Monocot. The [head-to-head and league comparison](validation/unleashed-tuning-2026-12-16/README.md) is separate from the human-limited Elo history.
+On 16 December, the optimized version scored **9 wins, 7 draws and 0 losses** against the standard build of that date. Seven draws came on Gamma. It won all eight games on Monocot. The [head-to-head and league comparison](validation/unleashed-tuning-2026-12-16/README.md) is separate from the human-limited Elo history.
 
 Build the standalone package with `python tools/package_ai.py --unleashed`. The [control and observation overrides](variants/unleashed.js) load only in its own script context.
 
@@ -41,7 +45,7 @@ node --test tests/*.test.js
 
 The in-engine tests cover [visibility and radar](tests/visibility/README.md), [retreats, group orders, and air defense](tests/field/README.md), and [resuming production after loading a saved game](tests/savegame/README.md).
 
-The [early oil report](validation/early-oil-2026-12-11.md) covers the latest headless experiments and the separate measurements for finding, building and holding wells. The [escorted expansion report](validation/escorted-oil-2026-12-11.md) and [playing-strength report](validation/iteration-2026-12-11.md) record the preceding iterations. The [v1 validation report](validation/README.md) records the original release results.
+The [early oil report](validation/early-oil-2026-12-11.md) covers the 11 December headless experiments and the separate measurements for finding, building and holding wells. The [escorted expansion report](validation/escorted-oil-2026-12-11.md) and [playing-strength report](validation/iteration-2026-12-11.md) record the preceding iterations. The [v1 validation report](validation/README.md) records the original release results.
 
 ## License
 

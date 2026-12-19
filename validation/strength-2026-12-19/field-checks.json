@@ -1,0 +1,524 @@
+{
+  "method": "Headless functional scenarios from tests under Warzone 2100 4.7.0. No rating points. Checks missing from the control were not run for that control and are excluded from its denominator.",
+  "packages": {
+    "origin": {
+      "sha256": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 13,
+      "passes": 13,
+      "checks": {
+        "coordination": {
+          "passed": true,
+          "digest": "390c3e042c1b0de640145bf18f6b2fffdda9435042a7d02348cee556ef3126b5",
+          "measured": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4502,
+              8902
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15503,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12102,
+            "targetTile": [
+              11,
+              16
+            ]
+          }
+        },
+        "service": {
+          "passed": true,
+          "digest": "1e9b252d98b19933ba80020a7b3e099eb6da205dc68bf4693dc80caa6d281df9"
+        },
+        "recovery": {
+          "passed": true,
+          "digest": "b673f098d30e0e67bf6076044906ede0b7df03bcb3fa4460aa27a7778470d277"
+        },
+        "air-profile": {
+          "passed": true,
+          "digest": "fbaa53d60ab71a5aa03bb71fe36f2fe0ae9479200445ceb9a6eb57d603f00a1d"
+        },
+        "ground-pressure": {
+          "passed": true,
+          "digest": "a9673cb67f768678353310b8fe24f4fe53f8f18ba6abc044c760bd80ab8f54c7"
+        },
+        "recon": {
+          "passed": true,
+          "digest": "ac05b006d18560ab5f7959c26b22b187e61afe2ef4d4345b059b571aba98ad7b"
+        },
+        "savegame": {
+          "passed": true,
+          "digest": "ada48c172ec6ff06799299ad4476b9055f631075b7747f26b6e85738af72ee3c",
+          "early_reorders": 0
+        },
+        "ground": {
+          "passed": true,
+          "digest": "c4bda2426bfbfeaf1e7cc083ec86e583d1b91808303342a5bde35187fd990ff3",
+          "frames": 4
+        },
+        "vtol": {
+          "passed": true,
+          "digest": "5b918dabfa007fd69171c32343e00e515c5c96129f773e96f8def71740babffa",
+          "frames": 4
+        },
+        "satellite": {
+          "passed": true,
+          "digest": "19706e1770b7a5ddee678c23d8e78418d6f1cefaaa132908f20c507b475d8e33",
+          "frames": 4
+        },
+        "blip": {
+          "passed": true,
+          "digest": "3d2ea7469d019583c2a91913f8e91c3212fb815da4e812f070e125db914adc91",
+          "frames": 4
+        },
+        "ecm": {
+          "passed": true,
+          "digest": "e90fbe69e8bac0e69d40ce627063e6182c9224c36fb7ac36fa95bd0478916107",
+          "frames": 4
+        },
+        "derrick": {
+          "passed": true,
+          "digest": "aa7fd2f12058b1644a91a4daa246e81dbfcdb0e7c514ff50aaf6e88a99a0a912",
+          "frames": 4
+        }
+      }
+    },
+    "dispatch": {
+      "sha256": "1aff88a6e43950efc95f4e5447dccdc5b183f3a09c0f106e15fb97c730ebe79d",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 13,
+      "passes": 13,
+      "checks": {
+        "coordination": {
+          "passed": true,
+          "digest": "2573e45d5968a36c249eb9524fe70b3fe13b66a377b517192f21e6cd1d053f59",
+          "measured": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4502,
+              8902
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15503,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12602,
+            "targetTile": [
+              11,
+              16
+            ]
+          }
+        },
+        "service": {
+          "passed": true,
+          "digest": "29a30de87ba1a495175a7367f298fcdbf4e9889481c9c840cf2c2816857b32e3"
+        },
+        "recovery": {
+          "passed": true,
+          "digest": "b9dad0df2f7ea26eff3506e5dac3cb2104368a99937a3195cc762ccbdc0867bf"
+        },
+        "air-profile": {
+          "passed": true,
+          "digest": "8b234faba1fdc617ec850312b451a0f6f387e1d9a8b433785144f7aac149e947"
+        },
+        "ground-pressure": {
+          "passed": true,
+          "digest": "0d330390bdc15e1170da3364cdf655c897930cd8f4179962e1ae0af404c75ad7"
+        },
+        "recon": {
+          "passed": true,
+          "digest": "2fdbe663d2007c5ee7eb64495aef03e200609268f9a3a4a9e330973c8034dec4"
+        },
+        "savegame": {
+          "passed": true,
+          "digest": "b2711b123f55cd6c2d27025581ce9a482527d01454f6d433607d80af2ff1886b",
+          "early_reorders": 0
+        },
+        "ground": {
+          "passed": true,
+          "digest": "daaaaed307e00bd8872b64041640e8cc46e9c89342a5303a7a9c787010041a97",
+          "frames": 4
+        },
+        "vtol": {
+          "passed": true,
+          "digest": "2f78c0543483786d7ea19181ee1f5d38b4b6c4488ed4e346acbecf4973c9506d",
+          "frames": 4
+        },
+        "satellite": {
+          "passed": true,
+          "digest": "912b3c37fd489f45cde8a678d0f4c10b416e51eec3fdb65913a31550f8c5f844",
+          "frames": 4
+        },
+        "blip": {
+          "passed": true,
+          "digest": "d4a55516fd6977a6cd48c9d785533828901c4c83a10f458ea0841094819fd5dd",
+          "frames": 4
+        },
+        "ecm": {
+          "passed": true,
+          "digest": "0966951a74f0d7c8899bc3727468beea652ef6725e0283f8e26156e2a8afa084",
+          "frames": 4
+        },
+        "derrick": {
+          "passed": true,
+          "digest": "6046c86757afce083847e2f9b179870b0a08ad61ec66523c9ad4b0099584f323",
+          "frames": 4
+        }
+      }
+    },
+    "cadence": {
+      "sha256": "d02e4f18e4082010e2352896a674473ce6950d416403725510f9f82e7c17094f",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 1,
+      "passes": 0,
+      "checks": {
+        "coordination": {
+          "passed": false,
+          "digest": "00eb18b914230c553d22a70e55a9af3172d231627a6f9bca21e0de7f963e9dcc",
+          "diagnosis": "AssertionError: Missing staggered rendezvous"
+        }
+      }
+    },
+    "tiles": {
+      "sha256": "f46e6437db8cf832268c15be8df1814e0c5b9ae674e49f076ce4caee57a80439",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 14,
+      "passes": 13,
+      "checks": {
+        "coordination": {
+          "passed": true,
+          "digest": "ca6192a0304fc4187c1b4606baa291e7aa26da61745d5d79e5e3c769ab589b39",
+          "measured": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4502,
+              8902
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15503,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12102,
+            "targetTile": [
+              11,
+              16
+            ]
+          }
+        },
+        "service": {
+          "passed": true,
+          "digest": "4c265eaee7d987461b807c92e22aa51b9f55cd2b49a6f92c7682d001c01a063c"
+        },
+        "recovery": {
+          "passed": true,
+          "digest": "58b565be645fe9ad166630b3249b1726d55a9d67b1d792240f4dc78d5728343d"
+        },
+        "air-profile": {
+          "passed": true,
+          "digest": "789857b7dd6068a2b67ec0b66ef2f2dbb4382d7b2449df30459cb06748fe7f54"
+        },
+        "ground-pressure": {
+          "passed": true,
+          "digest": "c47b3bac5d0f3b6831022e12f224a2b358bb20d73fbaef2bd00b43c08613bd75"
+        },
+        "traffic": {
+          "passed": false,
+          "digest": "d50d0d7ddd91259157820b5efe0d55b6ad8b78ce0f71ac027d0fb55770e5642c",
+          "diagnosis": "AssertionError: The stack never moved eight tiles away from its starting point"
+        },
+        "recon": {
+          "passed": true,
+          "digest": "badba29edded8ef56159377f219f03629d784c2e22613d2dae7c1772cf6f5404"
+        },
+        "savegame": {
+          "passed": true,
+          "digest": "2fefd7fea36da76e5932893075bee92f3e66bfa432c9da107152293e4ff1304c",
+          "early_reorders": 0
+        },
+        "ground": {
+          "passed": true,
+          "digest": "e08c5382b891f57b55e0e645ca3a1f06c0b3e58a763a6b7183fb7781ccc847d1",
+          "frames": 4
+        },
+        "vtol": {
+          "passed": true,
+          "digest": "a68745490ceb5942c22f3845b9a69977b0a6ff440b64e0df3d0a03a762d08e39",
+          "frames": 4
+        },
+        "satellite": {
+          "passed": true,
+          "digest": "1cf2d37898047c2525cbb9d2da30edd920875e0844ef7e06d5aed3a6e4446610",
+          "frames": 4
+        },
+        "blip": {
+          "passed": true,
+          "digest": "e8323845260862b6e04a1e022c5a7f479d340af71fa282b0ffbed0c13668fede",
+          "frames": 4
+        },
+        "ecm": {
+          "passed": true,
+          "digest": "8a52422dbf66fd6f8ca268806f04aa2eb4608e86380874ba256555615596d513",
+          "frames": 4
+        },
+        "derrick": {
+          "passed": true,
+          "digest": "9ab4f12766c63bbe9347b09a5e69afc6fa403c69da1560a5d400c952d3c45e73",
+          "frames": 4
+        }
+      }
+    },
+    "quay": {
+      "sha256": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 14,
+      "passes": 14,
+      "checks": {
+        "coordination": {
+          "passed": true,
+          "digest": "d7639dcb98a1601af093ed4090c22ef431a09f7f376f384c66ce39718d2308d5",
+          "measured": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4502,
+              8902
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15503,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12102,
+            "targetTile": [
+              11,
+              16
+            ]
+          }
+        },
+        "service": {
+          "passed": true,
+          "digest": "7d6db663cad1aa2ce6c13fab32e579523b9b21ddba68c9a428d4523378fc8b9e"
+        },
+        "recovery": {
+          "passed": true,
+          "digest": "a669f7796edfa1ded80ffc1669cfe1023adb9d06bcc252261db22c48e31fe4c8"
+        },
+        "air-profile": {
+          "passed": true,
+          "digest": "bec571f13372c3cf3a0b606d0b14369efc7344649e1ad1a7d1204f95448c9c4f"
+        },
+        "ground-pressure": {
+          "passed": true,
+          "digest": "268b9a0504b7bd54b32e997c18a95a2c99fc479eb02ca517d69d6dbe692e518e"
+        },
+        "traffic": {
+          "passed": true,
+          "digest": "4503bfcd61dd8d418c23a5eda5e1bdc3bc8145c85decdcc1ab192175b2d899fd",
+          "measured": {
+            "vehicles": 12,
+            "initialTiles": 1,
+            "order": "scout",
+            "orderMs": 4302,
+            "selectionAndOrderInputs": 13,
+            "allEightTilesAwayMs": 21602,
+            "totalInputs": 20
+          }
+        },
+        "recon": {
+          "passed": true,
+          "digest": "ea30936f03219fae09791190b64eaf34036d4b88ed70a4f27b77e35bcd1d538d"
+        },
+        "savegame": {
+          "passed": true,
+          "digest": "d5ff3703d1be8cc6b8863fcc9a120d20bfa1a57bd674b2e04969a5f5172eb13f",
+          "early_reorders": 0
+        },
+        "ground": {
+          "passed": true,
+          "digest": "d08f479dea558ab278adc2ba15a0af3fe5295d57603e3e820bf5038fa5677342",
+          "frames": 4
+        },
+        "vtol": {
+          "passed": true,
+          "digest": "e4a6d4c8103a67f8bb2e00ea26f7d5a79b714d38cd17b78ffe25bbb4eff5801c",
+          "frames": 4
+        },
+        "satellite": {
+          "passed": true,
+          "digest": "35e8575be0f098e857bf6b6796b2a8c0d485f934af842322085c048413dd3a82",
+          "frames": 4
+        },
+        "blip": {
+          "passed": true,
+          "digest": "6716504f069005476768e224b02b63699e5949ad558991c989b453e9e9a6f2cc",
+          "frames": 4
+        },
+        "ecm": {
+          "passed": true,
+          "digest": "f5d7c586b4d6d335786d42f5617b75acb0b20112e0ec04f56d0403649a608fc4",
+          "frames": 4
+        },
+        "derrick": {
+          "passed": true,
+          "digest": "8557a623e6bbe0cc84f786bcce8193aa0342ccc906f51f7b691852983e5dbc15",
+          "frames": 4
+        }
+      }
+    },
+    "strait": {
+      "sha256": "5d0f51b4fb7b3a0d36f626f36908dbebf7898254ab135510999e2d01e6683df3",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "cases": 14,
+      "passes": 14,
+      "checks": {
+        "coordination": {
+          "passed": true,
+          "digest": "09b2315c732ad3b957407a7292786bad5538f8a303e21c81a00ea153fc7d26c4",
+          "measured": {
+            "plannedDeparturesMs": [
+              3702,
+              8461.62
+            ],
+            "paidApproachMs": [
+              4502,
+              8902
+            ],
+            "sameTargetAttackMs": [
+              14802,
+              10702
+            ],
+            "allSixInNativeAttackMs": 15602,
+            "firstMajorityWithin7_5TilesMs": {
+              "far": 15102,
+              "near": 11102
+            },
+            "firstNativeShotMs": {
+              "far": 15503,
+              "near": 11203
+            },
+            "firstTargetDamageSampleMs": 12102,
+            "targetTile": [
+              11,
+              16
+            ]
+          }
+        },
+        "service": {
+          "passed": true,
+          "digest": "486cc6219218b28406f1c0c68ff32e2b35384fcc748f126497553ad0fd03ba11"
+        },
+        "recovery": {
+          "passed": true,
+          "digest": "e9770e6a708c505688be62283a82d2a5913b57d555c6b901c5ab03dfb7fc8de3"
+        },
+        "air-profile": {
+          "passed": true,
+          "digest": "8cea2b8a067253346e72aa2a84f584becc3d1994b5f9825296d0d4a96a9ded4e"
+        },
+        "ground-pressure": {
+          "passed": true,
+          "digest": "92f42e95dd8b7105d025114e4cea57e929ed429d35fc1f067b40427bb5d86d7e"
+        },
+        "traffic": {
+          "passed": true,
+          "digest": "b9618747a7893fabfff71ae2047e5a3d9322234645b53fcde554a83436759dbe",
+          "measured": {
+            "vehicles": 12,
+            "initialTiles": 1,
+            "order": "scout",
+            "orderMs": 4302,
+            "selectionAndOrderInputs": 13,
+            "allEightTilesAwayMs": 21602,
+            "totalInputs": 20
+          }
+        },
+        "recon": {
+          "passed": true,
+          "digest": "ba8878186d67ff0459811e7006803f22dd12e55324619254c735d5a2d6a7de28"
+        },
+        "savegame": {
+          "passed": true,
+          "digest": "f47ca6c328b4e771f6aed2c6e794ccdbb94798f622a136dab27b928da72f0168",
+          "early_reorders": 0
+        },
+        "ground": {
+          "passed": true,
+          "digest": "5fa22a17a2c45335e3e91d14269f963b4e6c9a174939ddc03a06582a361055aa",
+          "frames": 4
+        },
+        "vtol": {
+          "passed": true,
+          "digest": "e6a51688473e91d8e9670f3a317fa1350a509d63abe1b3e86551ca8cc0cc807a",
+          "frames": 4
+        },
+        "satellite": {
+          "passed": true,
+          "digest": "d361a7a2374b6bd3be827a274d89b4c5c58a0c78095e244d87885e8b7f24041a",
+          "frames": 4
+        },
+        "blip": {
+          "passed": true,
+          "digest": "a9b145403bb7bfab5f69f7c4905b915b238677efe267d04f3b19a7bc8028af5c",
+          "frames": 4
+        },
+        "ecm": {
+          "passed": true,
+          "digest": "97e9ef94a83f52caac9c435c4314521043b1349b3ed5c0abb7a1bafff6136081",
+          "frames": 4
+        },
+        "derrick": {
+          "passed": true,
+          "digest": "7bd4291c3aa17e5d5bb4f89c2545a3b354a76d8e8dd81b9ed4abf78cb6db96bb",
+          "frames": 4
+        }
+      }
+    }
+  }
+}
