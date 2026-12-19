@@ -42,9 +42,17 @@ class PurchaseAudit:
 
     panels = {"build": "construction", "produce": "production", "research": "research"}
 
-    def __init__(self, require_actions=False, *, require_alt=False):
-        self.numbered = True if require_actions or require_alt else None
-        self.controls = 2 if require_alt else None
+    design_steps = ("template-page", "new-design", "body-page", "body", "propulsion-page",
+                    "propulsion", "turret-class", "turret-page", "turret",
+                    "confirm-design", "close-design")
+
+    def __init__(self, require_actions=False, *, require_alt=False, require_pages=False):
+        self.numbered = True if require_actions or require_alt or require_pages else None
+        self.minimum_controls = 3 if require_pages else 2 if require_alt else 1
+        self.controls = None
+        self.pages = Counter()
+        self.all_items = False
+        self.designs = self.filters = self.component_pages = 0
         self.action = 0
         self.closed = False
         self.attempts = Counter()
@@ -86,13 +94,44 @@ class PurchaseAudit:
         self.groups += 1
         self.partial += int(bool(applied) and not row["result"])
 
+    def check_pages(self, row, kind, step):
+        # The filter is shared. A tab belongs to one purchase only.
+        if step == "show-all":
+            if (self.all_items or self.page or kind not in ("produce", "build") or
+                    not (self.menu or self.in_design)):
+                raise ValueError("Unexpected obsolete-item filter")
+            self.all_items = True
+            self.filters += 1
+        elif step == "design":
+            if kind != "produce" or self.in_design or self.designed or self.menu:
+                raise ValueError("Unexpected design screen")
+            self.in_design = True
+        elif self.in_design:
+            if not self.all_items or step != self.design_steps[self.design_index]:
+                raise ValueError("Missing or out-of-order design step")
+            self.design_index += 1
+            self.component_pages += int(step.endswith("-page"))
+            if step == "close-design":
+                self.in_design, self.designed = False, True
+                self.designs += 1
+        elif step in self.design_steps:
+            raise ValueError("Design step outside design screen")
+        elif step == "page":
+            if (not self.menu or self.page or row.get("panel") != self.panels.get(kind) or
+                    (kind != "research" and not self.all_items)):
+                raise ValueError("Missing menu, filter or wrong purchase page")
+            self.page = True
+            self.pages[kind] += 1
+        elif step in ("command", "building-symbol") and kind in self.panels and not self.page:
+            raise ValueError("Unpaid purchase page")
+
     def observe(self, row):
         numbered = "action" in row
         controls = row.get("controls", 1)
         if self.controls is None:
             self.controls = controls
-        if (type(controls) is not int or controls not in (1, 2) or controls != self.controls or
-                (controls == 2 and not numbered)):
+        if (type(controls) is not int or controls not in (1, 2, 3) or controls != self.controls or
+                controls < self.minimum_controls or (controls >= 2 and not numbered)):
             raise ValueError("Missing or inconsistent control version")
         if self.numbered is None:
             self.numbered = numbered
@@ -110,10 +149,14 @@ class PurchaseAudit:
         if action != self.action:
             self.action, self.identity, self.closed = action, identity, False
             self.menu, self.icon, self.alt = False, False, False
+            self.page, self.in_design, self.designed = False, False, False
+            self.design_index = 0
         if self.closed or identity != self.identity:
             raise ValueError(f"Changed or reused input transaction {action}")
-        if controls == 2:
+        if controls >= 2:
             self.check_controls(row, kind, step)
+        if controls == 3:
+            self.check_pages(row, kind, step)
         if step == "panel":
             if kind not in self.panels or self.menu or row.get("panel") != self.panels[kind]:
                 raise ValueError(f"Invalid purchase menu in transaction {action}")
@@ -131,8 +174,8 @@ class PurchaseAudit:
             self.closed = True
 
 
-def audit_inputs(path, *, require_actions=False, require_alt=False):
-    purchases = PurchaseAudit(require_actions, require_alt=require_alt)
+def audit_inputs(path, *, require_actions=False, require_alt=False, require_pages=False):
+    purchases = PurchaseAudit(require_actions, require_alt=require_alt, require_pages=require_pages)
     history = deque()
     last = -60000
     fatigue_until = 0

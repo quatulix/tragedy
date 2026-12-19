@@ -124,7 +124,7 @@ def traffic(ids, anchors, world, inputs, plans):
                   and sorted(g["actors"]) == expected, "No shared order for the full tile")
     # Check every step of the first successful selection, including the
     # paid camera journey, without counting cancelled attempts as progress.
-    assert order.get("controls") == 2 and order.get("applied") == expected, "Wrong group recipients"
+    assert order.get("controls") == 3 and order.get("applied") == expected, "Wrong group recipients"
     steps = [g for g in inputs if g["key"] == order["key"] and g["action"] == order["action"]
              and g["t"] <= order["t"]]
     starts = [i for i, g in enumerate(steps) if g["step"] == "box-start"]

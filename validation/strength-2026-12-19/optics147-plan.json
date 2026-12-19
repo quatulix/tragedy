@@ -1,0 +1,11 @@
+{
+  "registered": "2026-12-19T11:14:21.698111+00:00",
+  "name": "optics147",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "glint3": "d4d27e86c38b544f5a96fe0896a87ecc23e94891c322c85b8901f7303f2181f3"
+  },
+  "games": 8,
+  "fixtures": "One round with both starting positions on Gamma against Cobra and NullBot and on Monocot against SemperFi and BoneCrusher! Pay to look towards a recently attacked friendly, and focus nearby groups on a confirmed target. Exploratory, no Elo or promotion from this panel alone."
+}

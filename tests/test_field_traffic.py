@@ -18,7 +18,7 @@ class TrafficTests(unittest.TestCase):
         self.world = [{"t": 602, "units": {k: [8, 18] for k in names}},
                       {"t": 21602, "units": {k: [8, 26] for k in names}}]
         steps = ["box-start", "box-end", "ctrl", "bind"] + ["camera"] * 8 + ["alt", "command"]
-        self.inputs = [{"key": "group", "actors": actors, "kind": "scout", "step": name, "controls": 2, "action": 1,
+        self.inputs = [{"key": "group", "actors": actors, "kind": "scout", "step": name, "controls": 3, "action": 1,
                         "t": 1002 + 400 * i, "result": True if name == "command" else None}
                        for i, name in enumerate(steps)]
         self.inputs[-1]["applied"] = actors.copy()

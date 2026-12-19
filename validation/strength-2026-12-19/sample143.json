@@ -1,0 +1,1954 @@
+{
+  "method": "Lower bound for pinned 4.7.0. Read final player-1 research completion events and accepted TRAGEDY research commands. Count only non-initial topics sorted earlier in the stock interface whose prerequisites all finished before the first gesture of the command, and which have never been started. Exclude all topics with required structures or disabledWhen. At most 12 icons fit on the first page. Does not assume a hidden enemy or a hidden state of an actual headless window.",
+  "batches": {
+    "full116-harbor": {
+      "games": [
+        {
+          "batch": "full116-harbor",
+          "game": 1,
+          "time": 933.002,
+          "sha": "715122c165854875ade8cb40bc68579201f1bbccb1a1da5c0d66ea63cdadb9c7",
+          "inputs": "53c419d49e97eff135a548129666b21f922dafcc2b8afa0458ae0c702e8cbd96",
+          "counts": {
+            "started": 28,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 669002,
+              "topic": "R-Defense-Tower01",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body05",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals01",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade01",
+                "R-Sys-MobileRepairTurret01",
+                "R-Struc-Factory-Upgrade01",
+                "R-Defense-HardcreteWall",
+                "R-Defense-TankTrap01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 2,
+          "time": 1128.002,
+          "sha": "045527cef187f9eab642da1bc60261357bfedea4aa4d46a1a646d51971a6b78a",
+          "inputs": "31c26187cb34839ca64abbbd13440d43576eeb0acad44d7ab7c35267388d26df",
+          "counts": {
+            "started": 31
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 3,
+          "time": 1347.002,
+          "sha": "a93aa01af6eadf140711b71dda3237ffec72247be74d5bb4552ce17d8db2f084",
+          "inputs": "982797e56c7e4067dea3636e5a5316fef4b6aaa439abcb158de7259c064fd546",
+          "counts": {
+            "started": 33,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1078902,
+              "topic": "R-Struc-Research-Upgrade03",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine03",
+                "R-Vehicle-Prop-Hover",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF01",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 4,
+          "time": 1230.002,
+          "sha": "f1a3a87f13f46e2ad8ff5e278835f9bcc0c32ca624a93334bca99dc4308b4725",
+          "inputs": "c9799b21624d025c58b37636a2da9f6cbe9f070670e4e2312aa39d41ca891a89",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 5,
+          "time": 1128.002,
+          "sha": "dcaf35ada8cacaf18578746efffe197dc2f323895b973372a95cb537a649ee76",
+          "inputs": "8d86b18cd912ddec13fe59d3abf3abc5debf70cb212622933e2fa15c5ddbca9a",
+          "counts": {
+            "started": 35
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 6,
+          "time": 732.002,
+          "sha": "89ba239e1cf86f1cb3d55116c7b89e5fa7311eab00851560b8bf68d1f2730298",
+          "inputs": "f665eb113839f00edb122fe1ae773d499fb8fec90ab312c84f30146e514458e7",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 7,
+          "time": 1800.002,
+          "sha": "0d641c08d36f8ae60d88e0834503ea49b14394919920dce2e630f0497fb453e1",
+          "inputs": "19e1b5c1407c20fda10d03a0d896160e707b92cef49ee31fa1f514da9bbb5c63",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 8,
+          "time": 1167.002,
+          "sha": "3228c5b9775b93c63abf2dba485e0518af89e31a374b3162878dad3e1ef1fac3",
+          "inputs": "669ea399341a697fc75d4122c232188cfd22a2aa6175e2c6db8047aa2299fd24",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 9,
+          "time": 1395.002,
+          "sha": "275595dfc6693139d0fcd8971887865da7d9ad6fa34cbf6df45d3e43f78be40e",
+          "inputs": "c8561f9622d0facb4cd87d4a3e161ffa6ef54ab3452f9653b2de9762fc99edb9",
+          "counts": {
+            "started": 43
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 10,
+          "time": 777.002,
+          "sha": "31d50bf19b20d9c49cbdaddedf35ef4a4dc41396264b4da35da9ad9ce605116b",
+          "inputs": "33c98d885b41b8c0358429518b6e914cd56066525ed5c92f9ca7c951c7c02773",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 11,
+          "time": 1386.002,
+          "sha": "cf22fc55cbd194c5d6e67db1cea308eeed1febfd3425f05c51f3d4ce26359451",
+          "inputs": "6e022f8a14b857a14af8ae92fa7e5b6535b5e8d7c142ea2be0d7775f0f2bb7eb",
+          "counts": {
+            "started": 41
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 12,
+          "time": 816.002,
+          "sha": "caa0b36f5686901bef44faee1558add82b38a2da28d331520033edfb091c25a3",
+          "inputs": "8cd3a7ed5aa0a8ead80e028e22372d5e7709c7d238a643c69a65504c5ee06136",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 13,
+          "time": 618.002,
+          "sha": "817852be2bdd12ea40a1e4a45e4dfcb38eace48353207a8fd482f5bbb0fefaf5",
+          "inputs": "b8fa88107609d43eaf6458186f7c6a36ab53fc87bc3642f736b8a97f101d78ac",
+          "counts": {
+            "started": 18
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 14,
+          "time": 489.002,
+          "sha": "d2295aca1984eae370521e5d3a956c330ba57a8c301fad81e70e9f1985204e3e",
+          "inputs": "2ff8f4f8c600d3767b34baa0a95ab16b370fa10b65c8ec2de4bfd6bb96fe92b0",
+          "counts": {
+            "started": 14
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 15,
+          "time": 1197.002,
+          "sha": "24332fb47074133d6138d549baae36607a11e129773cd963245c31dc0a0b7750",
+          "inputs": "c23a209bd186c32038e7d633abef9c144344baf5e3ea6acaaa32200a1b94c54f",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 16,
+          "time": 783.002,
+          "sha": "0f16723cc2b531c5256050dfc4e29fd995cad7fa0726a766be61b5fd8956b167",
+          "inputs": "41b51f428fa0b43c7f7b053e7524e0b29444e6eb48b4d6687797d745266e0aab",
+          "counts": {
+            "started": 14
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 17,
+          "time": 1443.002,
+          "sha": "0c124f8cff001be9e0906bf6b93743cc0712f402a8b5a150e172c964076dc5e4",
+          "inputs": "15796e686c92112d4482b0f0a937610d8b2003bad0e6f364677374356baa0395",
+          "counts": {
+            "started": 35
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 18,
+          "time": 1317.002,
+          "sha": "9df36e3fb7241df169f9c6972b4d59efc23902b469e3863ada31cb85403334d9",
+          "inputs": "09f1ef63abe5c3afe698a5eba082e7722c14a0e492dd562f3ecda891aa8583ee",
+          "counts": {
+            "started": 33
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 19,
+          "time": 1065.002,
+          "sha": "5d4817cd3b48650b171656db64ad65e00463635e5146b5478b376426e4cf196f",
+          "inputs": "d44e0395caf60e15301fc7b371c80c87b0e030fa197945ea968f2e467b3d06b5",
+          "counts": {
+            "started": 30
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 20,
+          "time": 1098.002,
+          "sha": "ad274ff51a57416c2836dc95f1d024840ea6b3e9de17e8c0d4038bec3505e6da",
+          "inputs": "4884bb92548b4fa1f535b6a87bc24c5763c3e06d50c58064cd316205b2c643be",
+          "counts": {
+            "started": 19
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 21,
+          "time": 1800.002,
+          "sha": "1ce1fef19bd780faec77ba71a410d1fcfb425f56a67f689035023c6cbc821674",
+          "inputs": "390fa01bd9dcf8eea330d7e0ccbebc7df47ba5a5df2fb1cd15306d51f72d9240",
+          "counts": {
+            "started": 45
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 22,
+          "time": 1014.002,
+          "sha": "df75239928b616e488d044f06b96f9fe6506182734427b0bf1b3ddd00b0c4b01",
+          "inputs": "08459bd1363b5f4fd545f9b810376ccc42ce6a21c38857d0a6ce022c450d7cd9",
+          "counts": {
+            "started": 31
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 23,
+          "time": 1146.002,
+          "sha": "ed2bea750e47a9f381d537aa9c16dd0145d3f383781a626fbcef9b14f5e45865",
+          "inputs": "9fb54b68299f19eecaf0d424d639a32bfa96dde7d396276988633f975d07fda2",
+          "counts": {
+            "started": 33
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 24,
+          "time": 942.002,
+          "sha": "d602d96fc4038eb1bb8d2381dce1ac76148c4684770a651c0bb0e07e07dca31a",
+          "inputs": "43f5cf586d2c2aa3250950bc23101baf60401003fde6a4afbf46c601309cf79e",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 25,
+          "time": 1080.002,
+          "sha": "23f855c00aacc168b6a0943851620b6e271fb23d3f4b640be48c5902a9069d61",
+          "inputs": "4f578e0688f214b76f9abc6400973f3379fea3aa40a717528964485cf4c55589",
+          "counts": {
+            "started": 34
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 26,
+          "time": 792.002,
+          "sha": "8a0838047e85c698582b895469d0dd294f7291587805a9660c9e37d6c2a938ba",
+          "inputs": "8c32a1d7c9f11fdaafd88d379f0ea8c42a548f501d4d56403812fb7278216766",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 27,
+          "time": 588.002,
+          "sha": "a92619a0e1fa2b299e7afcafc226b145ac49f2e58eba85202a79c1f091520fd3",
+          "inputs": "f81ada94a7f3549f8e21ceadfe30e36e2df74ec6b8bc0ef070948cc242aa722b",
+          "counts": {
+            "started": 12
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 28,
+          "time": 690.002,
+          "sha": "0211e53ffd4c14f5ef65015ca4bfe0c5b1c37766b2bb9eea79b08632acf42560",
+          "inputs": "466a77ee2fc8e3cb6ddfdaacd0838f4c835f679fa978f9a01234a84aa4a2ba3b",
+          "counts": {
+            "started": 16
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 29,
+          "time": 1086.002,
+          "sha": "b0471a0c3e55417a7a7dfb524b6bd996f5e65972e74c8aa91dfdfa239398c20c",
+          "inputs": "d8bb034cf540c2dcef3420382c33359a805e398423182363638feaa937c4628e",
+          "counts": {
+            "started": 32
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 30,
+          "time": 909.002,
+          "sha": "fc6303c79faf250f1ee3a554532de0e2c393cf146cab021debf0e8e8b266c1ba",
+          "inputs": "3699f4e35a574cc5f03f377f8e5db5d650b43033691e598f0d43764ac13b125a",
+          "counts": {
+            "started": 23
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 31,
+          "time": 1536.002,
+          "sha": "66c9255059abe79017fe196b2c0025a35c157f320c5a5d46b89f794e57f6cb53",
+          "inputs": "ada1affd8f3641e06a52a02e9501928135dcef16ff08a578932c7d02a2aaf497",
+          "counts": {
+            "started": 36
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 32,
+          "time": 1323.002,
+          "sha": "561f71c5f1b2d64a18abc62dd20b9378238ea738e2e27d3b99975d9a2d688cf7",
+          "inputs": "8892afa16b1013180a2b73e88c3f1a4d3d5bb35fb22be8893703e85605229f37",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 33,
+          "time": 1359.002,
+          "sha": "c48197fdc1582ee72466b023f2e5bc8d3b11c6802d66a3cf8200be8a52592da1",
+          "inputs": "bc60d1be3595bd2a23d62d497e35f7895fafcfce4af8d8cc5e5fdb255e13d529",
+          "counts": {
+            "started": 43,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1304202,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-Rocket-Damage04",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 34,
+          "time": 1161.002,
+          "sha": "e438e6c82d1e98ee26651c59b904fa9811df25800e257840446db01d47b58e16",
+          "inputs": "e276d0b0da4b449ba78ab29af3b4717c9a4da91bfde65affd08069012e87ba73",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 35,
+          "time": 1158.002,
+          "sha": "ab025ee25da49e4bf0a4db503b15adff2a7a51c154e50ff6a94e8feee8f4fda2",
+          "inputs": "e4d50b95541b0167cfbf112748fb1f9e81319fd055bf6c7cbbf8906539559e04",
+          "counts": {
+            "started": 27,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1148502,
+              "topic": "R-Struc-Research-Upgrade02",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals02",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF01",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 36,
+          "time": 1092.002,
+          "sha": "82bc581aa6b81211f62712ddf09edbcbb817a8f8f6fe0d48684c1f14cc203fda",
+          "inputs": "12973437672b4cf8c914ce82cbe35a02522229e73a7f84b3ab8d736a2e7365d7",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 37,
+          "time": 1245.002,
+          "sha": "ff2979884574aef863ecdc8ebbd51b6237aee71f15430b872ea6249b9d95d4c1",
+          "inputs": "06f704b37f80d4570c65d32beea91b353461b0d677352452e254bbedcfbeb334",
+          "counts": {
+            "started": 38
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 38,
+          "time": 771.002,
+          "sha": "88c60b1f8aa3b5888d3879ec149abbd2e1f56ed378cfbcd9490d536b6c0341cf",
+          "inputs": "4f43ce48e44a50f11977a219ac0155433f371c4d1be5efa77752b286f2cf9feb",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-harbor",
+          "game": 42,
+          "time": 567.002,
+          "sha": "7e660b4bf365c506849abe131b90b77805896b4430a29a91f463951777d96c8e",
+          "inputs": "cf9b0b709470367c40408d34441c4d7bf730cef8aa46612ca0ba2de28d4357db",
+          "counts": {
+            "started": 17
+          },
+          "events": []
+        }
+      ],
+      "counts": {
+        "started": 1100,
+        "after_first": 4
+      },
+      "affected": 4
+    },
+    "full116-ground": {
+      "games": [
+        {
+          "batch": "full116-ground",
+          "game": 1,
+          "time": 747.002,
+          "sha": "0b3755f37613a2155dba2a01dbb48db37d31c503fd189ec8e7eba6da91c51dd7",
+          "inputs": "392b8a4ca54f590d4f36a7d221f40f5c8a5d82f68bf0f6a15f8b7cf4b2a4f368",
+          "counts": {
+            "started": 22
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 2,
+          "time": 858.002,
+          "sha": "7e189f6229bc6e1abfc39aa3ac1407dcf2288d9e09c9fea631a430310282d1a9",
+          "inputs": "7955429309fa01089ad02e28c897ec7b6299d3ad8e37bd6f5b44c9bd0feed553",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 3,
+          "time": 1551.002,
+          "sha": "b5bd92b281a6e87f3753f7605937a432a55aab6bafa74c0758cd8e9903c4d532",
+          "inputs": "c3bed809dc685731b0318ae890d4292581b1f2b01cc1f269143dd66115af4d96",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 4,
+          "time": 1125.002,
+          "sha": "f165d14dfd065b13495161fd121645dd6ab2696607f7db96dd92a83afa326ab5",
+          "inputs": "f9b915ff9ad6f6c062201d510c742179e82f897dc2916a020117cef08389e295",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 5,
+          "time": 1350.002,
+          "sha": "104ef0efaceaafcd90e9ccdb8bc19a0a302baae86465e4c1d080ad787c5ab3bd",
+          "inputs": "e3889852edc667707d1100781b56d00cadeeb04d5a85f76cd3b29244392b6b15",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 6,
+          "time": 1317.002,
+          "sha": "ffd1b312f0ad67ae8dad29a3c43128e6898c50eaf19dc499c0166f97cbf435ab",
+          "inputs": "2fb9aa061becc509ea54f963dd341d2a8b083a3c7f4c6b64194411f17331395e",
+          "counts": {
+            "started": 36
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 7,
+          "time": 1128.002,
+          "sha": "6fa86ce4b9bd37763f184571bb32a4aef00e9ea523400f1614f808c57f15b192",
+          "inputs": "af869b6952c0e66aa43756f58fbdf17ce4cbf2e92901bdd1577bfda9f070a899",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 8,
+          "time": 957.002,
+          "sha": "c47fcbe0564322bb8c2c8a579dff1d6ae1327a5edf6e38f43c76c9569e8e6db5",
+          "inputs": "d06988d71e52e4de63c9c9d20e81b43625bcd9b48283c9169f5599b733c3494d",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 9,
+          "time": 1800.002,
+          "sha": "4ff2b493b3fd2ba597ed8f0fbbfbebb9613bf0d19ef06361c5204261eaea880a",
+          "inputs": "831446d99989462f0fc7a687d4a1957e29d353b3ef095aa95a373801fee0e869",
+          "counts": {
+            "started": 49,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1603602,
+              "topic": "R-Wpn-RocketSlow-Accuracy01",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine03",
+                "R-Vehicle-Metals04",
+                "R-Vehicle-Prop-Hover",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-ground",
+          "game": 10,
+          "time": 858.002,
+          "sha": "c48c37280b91adaba23365efede019681bd40084244df83aa519cf7dd846f5b8",
+          "inputs": "2b890fc26643967501f40473bfc266dd22f14f90e749c701c98f9ec51007d893",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 11,
+          "time": 1656.002,
+          "sha": "8b8559f4f662d8892ae54133251bf2083049c5ac66ba8bcb44b5c156237e0872",
+          "inputs": "47effe1bc5f2353b646d67ee25351f81761b14d4bda188c8f66695dedd885e43",
+          "counts": {
+            "started": 44
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 12,
+          "time": 1683.002,
+          "sha": "bfefb273a2063c58610eebee506f32563ae3da277a84e4b24a760b3abfb15db0",
+          "inputs": "1eb14f8ec16c49fe4bb07f5a8a920a3e05bbcf778d97a5219265882e7b6af4e4",
+          "counts": {
+            "started": 48
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 13,
+          "time": 1383.002,
+          "sha": "6764823eff8328ff7b12b582282630d6d590a8dc7698d39b0290dc49f0e04b63",
+          "inputs": "2752562d7e5a958b21a816804578309e44d5c1738ddbdd6f678705e26bd31f46",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 14,
+          "time": 717.002,
+          "sha": "c2865d8656f2a70c51daecd0eeb33137eab8901ec5aa99a42a6a7d53fd869c11",
+          "inputs": "6c3456157d37db004568fa6ee4d0ed2c2e9c01ece4c113c3ce94ff2dc8cd0ad8",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 15,
+          "time": 978.002,
+          "sha": "d393d51eb2e45063f6ef5c5124500ebedbbbfa5e9a0702590980a711256ff5cd",
+          "inputs": "57f057109a4f579f039011d5d347d5eacfc9a4a296524dbe9c116ebdc33bc93e",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 16,
+          "time": 939.002,
+          "sha": "3c39fffbcaeca0a362e0c17acb4563eaa1540beace0504b65e41d710cf205a96",
+          "inputs": "0d3f6d8dbd966fe66d8600320d0f9e9668acba5ba5a215f20cb2acff57a8782f",
+          "counts": {
+            "started": 22
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 17,
+          "time": 840.002,
+          "sha": "cecf8aab4194aaffd28579b0f2a4590f33f74f9cb92ea5c5e9c5f65850f7ed03",
+          "inputs": "9280aefa1e6714aecaee5f3d1034ca361eac00ab7e37b7b0d9e13fa9c4a0c6fb",
+          "counts": {
+            "started": 22
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 18,
+          "time": 1458.002,
+          "sha": "66cfb554eecee951e679364fed5192c0c447475f37d25686084e522b49c8b302",
+          "inputs": "f397081375cc02ae59093d83bf94d9cc325f1056e91aff655313991ca698d303",
+          "counts": {
+            "started": 36,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1273802,
+              "topic": "R-Struc-Research-Upgrade03",
+              "n": 13,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Body11",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals03",
+                "R-Vehicle-Prop-Tracks",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF02",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-ground",
+          "game": 19,
+          "time": 1110.002,
+          "sha": "717a1b8729af2907e71e77a92aea5f825e26a02c79ffaaa1c80dd31b91edf4e3",
+          "inputs": "9f79f67f8c6f62651fb67cc456ad0757323d74772227cbb0f8a94b92c1360904",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 20,
+          "time": 1800.002,
+          "sha": "c3934f860d78e054e59e50e1e96e03053b1a1d6b7212ad63df0a19c80ab03de7",
+          "inputs": "50bf91fcf0fe877fdb3641d77b997e8643ae9a93811024742a46a89c4ee6c051",
+          "counts": {
+            "started": 41
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 21,
+          "time": 972.002,
+          "sha": "c7afde2c46023b234fa784aa002b48e9137e6a275efaf3d6029bb23a2d9895c3",
+          "inputs": "aa605d05db4b44e3c37b2d2c8ccbaf0034b7f74c98e981b61f4984473094f6c4",
+          "counts": {
+            "started": 28
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 22,
+          "time": 1800.002,
+          "sha": "f5330da879028e1cba18ac48a2e1e911f632a168d68dd3d9f2e28b870963c784",
+          "inputs": "f12a31796d3cd893ec9b3181ca23b3c7ea30ce54a033be939804e38d5f9aa864",
+          "counts": {
+            "started": 41
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 23,
+          "time": 1662.002,
+          "sha": "e7a812ff1d3f5fc62d4c96a2cd11e0999f1d24164e9442a647ce37f7d3dce67f",
+          "inputs": "19458c5d08da8230613eda0482f42f513808fb46dfe2f0d5b07d2d1642f2e338",
+          "counts": {
+            "started": 42,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1633202,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Metals03",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG4",
+                "R-Wpn-Rocket-Damage04",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-MobileRepairTurretHvy"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-ground",
+          "game": 24,
+          "time": 1800.002,
+          "sha": "cce7cf6b4862684fdf07adadbc5f6f74badae6cbb385d7bf4d95132ee2885d1a",
+          "inputs": "8986e1af483580fe81a535d37d0a994804a26997855b8fd973241eca7748f85a",
+          "counts": {
+            "started": 41
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 25,
+          "time": 1800.002,
+          "sha": "f30b881df38723dfb79ae00d054d12c9718eb88d3e15cd8037f164f4ce99bf56",
+          "inputs": "f7a162db2b2a901648e32dcba5915ff3037c2e5e83c3c7ed04201c20f3083846",
+          "counts": {
+            "started": 45,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1549802,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 19,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Vehicle-Metals04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG4",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade05",
+                "R-Struc-Power-Upgrade01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-Engineering02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Sys-Sensor-Upgrade01",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-ground",
+          "game": 26,
+          "time": 813.002,
+          "sha": "36fd9843dce5bda85a3872cfb97777b2340a1206a2aacbae2d83d364efb6b600",
+          "inputs": "dde7344858fa749d4cd4fe8108b701b4a1e4834229475c35690f10688e34f564",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 27,
+          "time": 813.002,
+          "sha": "632a3338d0abf60bf4cb89a85a89531d9f57bd38cbb56998bd9db53158d69a9c",
+          "inputs": "38853c412ddd60636f5287b5c8d95c043e68262dabfd2d2a4f91d808ba512ac7",
+          "counts": {
+            "started": 23
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 28,
+          "time": 960.002,
+          "sha": "bb28e8afa319eaf322496556efe5d6336ad6e48792eaef8395856adb200e0894",
+          "inputs": "9507728b46680eb709c7149f813971432fd8eabac733bea95f3cc9e3bdb11b69",
+          "counts": {
+            "started": 26
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 29,
+          "time": 699.002,
+          "sha": "2c44a8cf9802d3d52844e0f3c37d99099af1da0a563d34aad641d70b044b1ffd",
+          "inputs": "add2a362c1f34dc76aaa345bd7a5018df6d3d85bf41d3cb99d91d8045840f461",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 30,
+          "time": 774.002,
+          "sha": "dce86c7ce4067a2a30ef8fd9d1cefca6a09ece643dc23f65b69c76f9f776fac1",
+          "inputs": "42900d96317c07e3d2d93fd52ad869e8a33c2d036cc6a0e08511f858db3ecc5e",
+          "counts": {
+            "started": 20
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 31,
+          "time": 1242.002,
+          "sha": "8be45193d5e7781cecdadce6c3f8d3bef896f5125e9d90db92ab3a15c6333133",
+          "inputs": "43d9e51223fad415d99e400504654194b38366d9d165fda103ff8ed355988f77",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 32,
+          "time": 1020.002,
+          "sha": "04fb4b5b4e046889143a6766287797d7ace1bb593ce3ab4a10ede19f1b72040b",
+          "inputs": "1ec630da5289aa6461bce30c56d570eaa34ad9ad8da1ef45b1d84c2e11c44824",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 33,
+          "time": 1437.002,
+          "sha": "438412cb49721b95ccd950881bd19bf7934b9f23e3b320ce7b778990abe5b334",
+          "inputs": "47a91f74413080202284afebc89385b2d2f82f8b55d97a5985b32eae1a5ad11b",
+          "counts": {
+            "started": 38
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 34,
+          "time": 972.002,
+          "sha": "15b79912a791920eafea0a33ea36488732305f379e3a39409a22be655169ab60",
+          "inputs": "c1c30d3f74fd4eed0ee5d9d4303e164ec82d2eec27d71e83e990fe409778f034",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 35,
+          "time": 1077.002,
+          "sha": "3c9b826baa9e99ad0b3c45383500607a0ed17cc1d5af9a2094b5bcbda3ff9e59",
+          "inputs": "7775dc7086288383813cbe65c6fa87cf4a4c4de5626aa3693729bb4c9262b89c",
+          "counts": {
+            "started": 29,
+            "after_first": 2
+          },
+          "events": [
+            {
+              "t": 941602,
+              "topic": "R-Struc-RepairFacility",
+              "n": 13,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals02",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Struc-Factory-Upgrade01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            },
+            {
+              "t": 945702,
+              "topic": "R-Struc-Factory-Upgrade01",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals02",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade02",
+                "R-Sys-MobileRepairTurretHvy"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-ground",
+          "game": 36,
+          "time": 987.002,
+          "sha": "eb3031bf92fdd9e00bf3467d839368db295b06b741f35942ce3dffb48e161477",
+          "inputs": "0c78f4f18f22991cd8fdd4b52483eb9ef01043974ff1b3d709153384691c081a",
+          "counts": {
+            "started": 26
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 38,
+          "time": 816.002,
+          "sha": "46b0e406ce8f83bfc6df837361495cf248587e0c6f7c3ede29241c77a4d35b95",
+          "inputs": "b65c37514f2eeff4e7b3dfcfd4cbf8e341590d25893013df5d97a078f608a5b7",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-ground",
+          "game": 42,
+          "time": 666.002,
+          "sha": "9e08e1b2cded1680ba59d23ef81938e562efd92940faadbf889dfec9962052f1",
+          "inputs": "52b47f6f5fbaf95ce6cc980251e16ff71a6ca69f2f896b8b75d0563fc42c3e95",
+          "counts": {
+            "started": 19
+          },
+          "events": []
+        }
+      ],
+      "counts": {
+        "started": 1153,
+        "after_first": 6
+      },
+      "affected": 5
+    },
+    "full116-levy": {
+      "games": [
+        {
+          "batch": "full116-levy",
+          "game": 1,
+          "time": 1791.002,
+          "sha": "89078b682effddc03d6bf96c2eb8c15fa462920c1a489db67fac239c1f5b8c63",
+          "inputs": "9eaff4127893e0590c3e044b4c686e257948341baec9c747abec3d66e3a5c72d",
+          "counts": {
+            "started": 42,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1480702,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 14,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Metals03",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-Rocket-Damage04",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade04",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 2,
+          "time": 1296.002,
+          "sha": "215ddd9c175d64a9f6399b46d7bc6550775883c190104fe0e5a70c428fb3d5aa",
+          "inputs": "a7d253e0711e119ba357be1c15f67b13ef8d484d4d793b0b0d4b33f3d9d875fb",
+          "counts": {
+            "started": 33
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 3,
+          "time": 1347.002,
+          "sha": "d07730647f5d69dc8f05092d09fbb043476c475d49d58b38fb191b64d03d5579",
+          "inputs": "7ae5b3591edec43cd0b442030f5d1171ec7402ec7f1796800aac81f169e6c1ae",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 4,
+          "time": 1242.002,
+          "sha": "5c5029ea011cdd9c98cdd37a1f06b600ac53f25b17c96a9bc1c45d796e8192ad",
+          "inputs": "b70eb23d53e4079df91ce476dcdd6d598f1e005dd4e23cfed06d96e39d4ce449",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 5,
+          "time": 858.002,
+          "sha": "1ed27015a33ff8467b4786c152ccd4e2c8f1627f27d094537211a087cec8451a",
+          "inputs": "fcdf706108c513f399fe05434fd7debc16de4373c8aa9e8a18d5cc87b512721a",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 6,
+          "time": 681.002,
+          "sha": "5de7f42fb1e354c91fd5efefc9934e7d0573e5238d593abe1229678f0073913f",
+          "inputs": "26d880486e2b517f9a165c6ffded117360501e0fb1a9973721ddb35339e83ff5",
+          "counts": {
+            "started": 21
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 7,
+          "time": 1800.002,
+          "sha": "b8251cfdeac27b7a83fba21765483bb3b28bf5424b1e9f9a383a616b5f71ace9",
+          "inputs": "0847fb81f81a18f06ff13d02bb745cba39d81dcb55a54b6a8c5223cd93e508df",
+          "counts": {
+            "started": 47,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1486502,
+              "topic": "R-Wpn-Rocket01-LtAT",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body02",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Vehicle-Metals04",
+                "R-Vehicle-Prop-VTOL",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-ROF01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 8,
+          "time": 1584.002,
+          "sha": "3aa86f04daa32b17402118027be517b777303c5bde7d749421224deb89cf1712",
+          "inputs": "e449dec87404f70c71b1f0f0b0a622c276c1b158f55de0f43eb11ed0f264023c",
+          "counts": {
+            "started": 39
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 9,
+          "time": 1578.002,
+          "sha": "fc1a7d8b50aacf522e77c2a90acd7c5eed0f8bac26fc12196c54dc55e4a87ca8",
+          "inputs": "4cd6e1fdc0dde162322f5d24415fef6190cc46e4af61fa6cde7d528432f60164",
+          "counts": {
+            "started": 47,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1494502,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 13,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 10,
+          "time": 765.002,
+          "sha": "ebe90e4def2695ba543c5caddfb54dcc02d23c4283272a053f286f9de19ecc19",
+          "inputs": "a32397c538e23150b3d279e4677a80dfe76a9566fcaf8957c7a221d1a70d9b68",
+          "counts": {
+            "started": 23
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 11,
+          "time": 948.002,
+          "sha": "a388bd17983ac84d10e556ec651d62a45bdc1ea52b455a6458a1a7fbf63a4db2",
+          "inputs": "d995f2b23e12e2b1d83b4112893cfee9bb1813334674e5104d831fb06ba110a8",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 12,
+          "time": 960.002,
+          "sha": "df4da95d919e267116b89b2dc1b6b34ed0fdcc24c8f52ec6e3327fae0990cba9",
+          "inputs": "78c70a2a6f83490a4db9aa566baf1363834edd2e0be3758c76b8fe1f03b71eae",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 13,
+          "time": 720.002,
+          "sha": "dc7fb44b241d66d2c493d2abc0f552c2ff4ad6db5ac485c62fac0885bda297e7",
+          "inputs": "c1150e856b025bc4511dc6e80e3168a442d29df6bb0a1e764dbcbca6abfa2d2e",
+          "counts": {
+            "started": 22
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 14,
+          "time": 624.002,
+          "sha": "04fc05705cbf0369dfb2e05da030ae9e8cb526e511176196e369ba88dd082f1f",
+          "inputs": "c7c0b8ce2f808e2d46d3af3acc26355d182e8cfdfd658a871eb28e2f2de50ddc",
+          "counts": {
+            "started": 19
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 15,
+          "time": 1053.002,
+          "sha": "7c0bb739e05525333752fd5f8cd03af5f5ab876352fa8f214b79e02d9c365813",
+          "inputs": "024504a7ab954715817072e1f378ef6b720564302e2efb6ea1ce372ed6fa157c",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 16,
+          "time": 837.002,
+          "sha": "d4f55c2b16a5e8a6d38b02f9de2996e7c16985a862b222bfe9c859e9240cbd2f",
+          "inputs": "bae0357b5c6ef1fa7f2ce670a0e44357419a472a6ee5a88364907698e40909d0",
+          "counts": {
+            "started": 15
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 17,
+          "time": 1101.002,
+          "sha": "375c9e22bca3c96e11bd6821dbf8809662f1d310bd2b717921be300ce2804a0a",
+          "inputs": "73c56be13e2ead3da04de8a77ee4f037e701d46992daab328e53cd5d523da518",
+          "counts": {
+            "started": 28,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1085202,
+              "topic": "R-Struc-Research-Upgrade03",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals02",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF01",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 18,
+          "time": 1437.002,
+          "sha": "f2c752aa963b160b63cbddd3aa642c68e69e8d3e11b2e0a0fda5f9b997c6f25a",
+          "inputs": "e16686b23aa228a5d1b7f827248c26cee3ebfb1861e83c6f731a71fc18f1e8b9",
+          "counts": {
+            "started": 29,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1418202,
+              "topic": "R-Struc-Research-Upgrade03",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine02",
+                "R-Vehicle-Metals02",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF02",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-Damage03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 19,
+          "time": 1176.002,
+          "sha": "84b1cfd2b7df85c1fdf210fc451055be77b00ddd8faec23152fbd47aa0bd2756",
+          "inputs": "2e49e33d5e7de04d039b54f12480306cba74bbfb1e13a46527af1f782d42b889",
+          "counts": {
+            "started": 30
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 20,
+          "time": 1083.002,
+          "sha": "91663dd1f270ecae10a313b739db3f33e35283a22dcc8ec0a21d698179a77ed7",
+          "inputs": "49859a6b6ee9d5f470190346dcaec06b3b229e4a57efe61f2d290959ad5345c9",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 21,
+          "time": 1800.002,
+          "sha": "bf2e621143649c30b9eaf698f037f56c69d8813fd2f253800538d3748f6f510b",
+          "inputs": "657a863d7febba40fdbfb1841e58966849c4c242fb5873d10f58c3c4e398f5b6",
+          "counts": {
+            "started": 41,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1717902,
+              "topic": "R-Struc-Research-Upgrade04",
+              "n": 13,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine03",
+                "R-Vehicle-Prop-Hover",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG4",
+                "R-Wpn-Rocket-Damage04",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 22,
+          "time": 1314.002,
+          "sha": "e580d6127fe59df38f6d605922cfbc460497760731dc81be38af3f6674b0d904",
+          "inputs": "784c6a835a23e0e3b0f58a1b93884bd14c01b02f28cb3f98d72cf94485494107",
+          "counts": {
+            "started": 30
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 23,
+          "time": 1659.002,
+          "sha": "3eed1c5384cc3cd6b64bf3cb0b6a78c094d9ddc01a9c2102c76733bd5fa77c0a",
+          "inputs": "597986b159912e79faf1c146a6d96ea894348f7586faa1aa74feb238aca75545",
+          "counts": {
+            "started": 48,
+            "after_first": 2
+          },
+          "events": [
+            {
+              "t": 1490602,
+              "topic": "R-Wpn-Rocket01-LtAT",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body02",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Vehicle-Metals04",
+                "R-Vehicle-Prop-Tracks",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-Accuracy01",
+                "R-Wpn-Rocket-ROF01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            },
+            {
+              "t": 1645702,
+              "topic": "R-Struc-VTOLPad",
+              "n": 18,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade05",
+                "R-Struc-Power-Upgrade01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-Engineering02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Sys-Sensor-Upgrade01",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 24,
+          "time": 903.002,
+          "sha": "13020ba8f4d7dfd761bee9d8b8b16fd28cf29bb855af1868441b69578dd79414",
+          "inputs": "e6ad1e1c606323d65d2077e7310c90347ed2f314a3453db9dbad7beff089d22d",
+          "counts": {
+            "started": 22
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 26,
+          "time": 756.002,
+          "sha": "427c1ba886f81e90a140816e3595a891bc64c6255409871bc69cc095adf66ed3",
+          "inputs": "71d9f1165864dbc3833dd31c31dacefe45275d972481408976ce93d180135935",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 27,
+          "time": 558.002,
+          "sha": "82db570bbe4ae6987879dc3daf989685725ad2b195e028f2af1677f459c5e448",
+          "inputs": "c295ed9f2e99a7771e092c1afc9406cc73b131f420eb50bd7b120b045f0bbec1",
+          "counts": {
+            "started": 12
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 28,
+          "time": 681.002,
+          "sha": "ad55329efea29a55557fee5327a3216aa37cc96fad55a3b707555ec6edf22c6b",
+          "inputs": "fd6d78a017e2bf9526c84e746dc01734289eff63e5c1e82cc810da3e9d92e4ff",
+          "counts": {
+            "started": 18
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 29,
+          "time": 1620.002,
+          "sha": "b794398fef87e00f16cd7dcaee612dcee9d6d3954a8296c45ebb8b07c6a46fa0",
+          "inputs": "a70219c2c234aa1099840e5f26d41e8438ddbbf48a4fb61868b829e041b0a706",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 30,
+          "time": 1071.002,
+          "sha": "e9f73be2ce3715f4fd8d6b1bede889223232eb385115679efa3e14cc919a64e2",
+          "inputs": "ce40275cf3ef00a4e0631451823c64c7d6f9435b2d9b38c5f429e3c1bc8419a7",
+          "counts": {
+            "started": 32
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 31,
+          "time": 1422.002,
+          "sha": "e472b27d92ec9390c945604c3bdb5e763e88034a6763b7a5e93ccd778aafce82",
+          "inputs": "a868cd9a1c3af385cb598a0319483fd4a690923e7dc36938009689cb0ead08d4",
+          "counts": {
+            "started": 34
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 32,
+          "time": 1161.002,
+          "sha": "1d6ad97c8f6eb4ec894deb23259f3e29ea03d4694fe395737545c88952ed4db1",
+          "inputs": "6380d9c00d9f2a30ef4cd1db70c1f3c6383bc5b362755a0f3e261796cb079864",
+          "counts": {
+            "started": 23
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 33,
+          "time": 1770.002,
+          "sha": "44a09903d1d731b3d2c4519cce8caccf4b521a9556f80389d4c950887923a3a3",
+          "inputs": "832c3a547d8d9f02240a0ad392209940c2b4e8a72b5f47537689bfc008cd1dca",
+          "counts": {
+            "started": 54,
+            "after_first": 3
+          },
+          "events": [
+            {
+              "t": 1418602,
+              "topic": "R-Struc-VTOLFactory",
+              "n": 17,
+              "predecessors": [
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-Rocket-Damage05",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade05",
+                "R-Struc-Power-Upgrade01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-Engineering02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Sys-Sensor-Upgrade01",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            },
+            {
+              "t": 1551502,
+              "topic": "R-Struc-Research-Upgrade05",
+              "n": 12,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Vehicle-Metals04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Comp-CommandTurret01"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            },
+            {
+              "t": 1725902,
+              "topic": "R-Struc-VTOLPad",
+              "n": 20,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-Damage06",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Wpn-RocketSlow-Accuracy02",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade06",
+                "R-Struc-Power-Upgrade01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-Engineering02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Sys-Sensor-Upgrade01",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 34,
+          "time": 1746.002,
+          "sha": "4ebd62df1c343d91c92085570184bfdd2cb3aa747fff3495487deb86cd8580bb",
+          "inputs": "0e95a1a3ec52e6175352357141017b8d37e5429d92da71a1d5e966e49752c629",
+          "counts": {
+            "started": 50,
+            "after_first": 1
+          },
+          "events": [
+            {
+              "t": 1706502,
+              "topic": "R-Struc-VTOLPad",
+              "n": 20,
+              "predecessors": [
+                "R-Vehicle-Armor-Heat01",
+                "R-Vehicle-Body04",
+                "R-Vehicle-Engine04",
+                "R-Vehicle-Metals04",
+                "R-Wpn-Cannon1Mk1",
+                "R-Wpn-Flamer01Mk1",
+                "R-Wpn-MG-Damage04",
+                "R-Wpn-MG-ROF03",
+                "R-Wpn-Rocket-ROF01",
+                "R-Wpn-Rocket02-MRL",
+                "R-Wpn-Rocket03-HvAT",
+                "R-Wpn-RocketSlow-Accuracy01",
+                "R-Comp-CommandTurret01",
+                "R-Struc-Research-Upgrade05",
+                "R-Struc-Power-Upgrade01",
+                "R-Struc-RprFac-Upgrade01",
+                "R-Sys-Engineering02",
+                "R-Sys-MobileRepairTurretHvy",
+                "R-Sys-Sensor-Upgrade01",
+                "R-Struc-Factory-Upgrade04"
+              ],
+              "steps": [
+                "camera",
+                "select",
+                "panel",
+                "command"
+              ]
+            }
+          ]
+        },
+        {
+          "batch": "full116-levy",
+          "game": 35,
+          "time": 1221.002,
+          "sha": "3a227f0e1330ea7895a6f2769e4117274baf1b4d11f45b33cbf678bd6c29c871",
+          "inputs": "2f91abbfb1058ff96ee869c1a9fad26a1e7a3e374dc68400b23aeb9ac72dbaeb",
+          "counts": {
+            "started": 37
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 36,
+          "time": 1146.002,
+          "sha": "bbd4ed4b5cc68b2af48f7cf018338a62629fa137fff6d461dcd03b0582c98f45",
+          "inputs": "2e08ecd88591a6ad2524201711946ae9944d27f16bc8fc8652b0121324080c0a",
+          "counts": {
+            "started": 27
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 37,
+          "time": 1359.002,
+          "sha": "12572927760215669bfd788a17b8eee3c1eda9af7f15acd315946a45a89658bd",
+          "inputs": "d187232b2d0a646c177f4d490f6a4757e697639e375a53cde8ec60ec2d2169a6",
+          "counts": {
+            "started": 40
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 38,
+          "time": 810.002,
+          "sha": "2380f41b65ab879c709eceef536b9e89dae24654d55f21f86c4cc0f198fd84b1",
+          "inputs": "fdf2353ff512f1efb0acbf36f0b12b501b29bf9d7f855320ddbb36f9caa4337d",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 39,
+          "time": 825.002,
+          "sha": "379938d1f90f86c472644a4db9468b7fc752690bece9d8adf5755d01c147b406",
+          "inputs": "3eff8153e5ba3013881443a65b677c8037173505f90aa35420a74c6ebf496fba",
+          "counts": {
+            "started": 25
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 40,
+          "time": 1098.002,
+          "sha": "e00491251ba3f13e60b6c0962a633704367e05a6c67abb29eb3482db7d6b9480",
+          "inputs": "a7b40757fb036c29cc4d4b0002daf8965b13f2dbbd26bccab5fb2a8f1a957cc9",
+          "counts": {
+            "started": 29
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 41,
+          "time": 753.002,
+          "sha": "1fe336d39c39137b8a9b6dd0e98ca4c7ab5a015af331bbdf55277dc0e37c02f8",
+          "inputs": "af34c964fc02b599279ccde84e3454378fa315a6cbd3f975665e39eef4f86f72",
+          "counts": {
+            "started": 24
+          },
+          "events": []
+        },
+        {
+          "batch": "full116-levy",
+          "game": 42,
+          "time": 525.002,
+          "sha": "b06fb4bc5bc7af42124e07ed85b8d712257a28294c9beabd4dc2ab7cdcbffc1d",
+          "inputs": "bd1b0c806ec5f735e04d0bc162d7f2750bd02134ef10ce9c55a477882fa35cfe",
+          "counts": {
+            "started": 14
+          },
+          "events": []
+        }
+      ],
+      "counts": {
+        "started": 1231,
+        "after_first": 12
+      },
+      "affected": 9
+    }
+  }
+}

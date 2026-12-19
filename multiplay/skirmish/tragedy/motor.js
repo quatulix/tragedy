@@ -143,14 +143,27 @@ function trPlanInputs(intent, view) {
             }
         }
     }
+    // Construction, production and design share the stock option
+    // to show obsolete items. A completed toggle stays in effect even
+    // when the rest of the transaction is cancelled.
+    let allItems=trMotor.allItems;
+    function includeAll() {
+        if (!allItems) { gesture("show-all"); allItems=true; }
+    }
     function open(which) {
-        // Selection can persist, but every purchase pays its menu cost.
-        // This includes retries after a rejected placement or cancellation.
         gesture("panel",{panel:which});
+        if (which!=="research") includeAll();
+        // One paid tab choice even if the icon is already on page one.
+        // Never inspect hidden UI state or assume a previously active tab.
+        gesture("page",{panel:which});
     }
     if (intent.kind==="produce") {
         if (!trKnownDesign(intent,view)) {
-            for (const stage of ["design","new-design","body","propulsion","turret-class","turret","confirm-design","close-design"]) gesture(stage);
+            gesture("design");
+            includeAll();
+            for (const stage of ["template-page","new-design","body-page","body",
+                    "propulsion-page","propulsion","turret-class","turret-page",
+                    "turret","confirm-design","close-design"]) gesture(stage);
         }
         open("production");
     } else if (intent.kind==="research") {
@@ -173,6 +186,8 @@ function trPlanInputs(intent, view) {
 function trApplyStep(step) {
     if (step.name==="camera") trSetCamera(step.x,step.y);
     if (step.name==="panel") trMotor.panel=step.panel;
+    if (step.name==="show-all") trMotor.allItems=true;
+    if (step.name==="page") trMotor.pageAction=trMotor.action;
     if (step.name==="close-design") trMotor.panel="";
     if (step.name==="box-start") trMotor.drag=step.box;
     if (step.name==="box-end") trMotor.drag=null;
@@ -210,7 +225,11 @@ function trExecutableStep(step, intent, view) {
     if (step.name==="recall") return !!m.groups[step.slot] && trSameIds(m.groups[step.slot],step.ids)
         && !m.selection.some(id=>step.ids.includes(id));
     if (step.name==="bind") return trSameIds(m.selection,step.ids);
+    if (step.name==="page") return m.panel===step.panel;
+    if (step.name==="building-symbol") return m.panel==="construction" && m.pageAction===m.action;
     if (step.name!=="command") return true;
+    if (["research","produce","build"].includes(intent.kind) && m.pageAction!==m.action) return false;
+    if ((intent.kind==="produce" || intent.kind==="build") && !m.allItems) return false;
     if (!trSameIds(m.selection,intent.actors)) return false;
     if (intent.kind==="research") return m.panel==="research";
     if (intent.kind==="produce") return m.panel==="production";
@@ -237,6 +256,7 @@ function trMotorLoad() {
     if (trMotor.current) pending.push(trMotor.current.intent);
     trMotor.current=null; trMotor.queue=[]; trMotor.selection=[]; trMotor.panel=""; trMotor.drag=null;
     trMotor.groups=[]; trMotor.nextSlot=0;
+    trMotor.allItems=false; trMotor.pageAction=null;
     trLens.tracks={}; trLens.live={}; trLens.cache=null; trLens.tick=-1; trLens.camera=null;
     trLens.capabilityTime=-1000; trLens.oilPoll=-1000; trLens.radarPoll=-1000; trLens.radar=[];
     trLens.flat={}; trLens.missing={}; trLens.footprints={};
@@ -305,7 +325,7 @@ function trMotorTick(view) {
         if (result && i.kind==="look" && i.key.startsWith("recon/look")) m.inspectUntil=now+1200;
     }
     dump("TRGEST "+JSON.stringify({t:now,time:now,player:me,key:i.key,kind:i.kind,step:step.name,
-        controls:2,action:m.action,panel:step.panel,applied:i.applied,
+        controls:3,action:m.action,panel:step.panel,applied:i.applied,
         n1:n1+1,n60:m.times.length,fatigueUntil:m.fatigueUntil,result:result,actors:i.actors,
         extendedSelection:step.extend?step.ids:undefined}));
     if (step.final || cancelDrag) trFinish(i,result);

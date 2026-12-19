@@ -1,0 +1,56 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -411,6 +411,10 @@
+ }
+ function trEconProduce(view, strategy) {
+     const factories = view.structs.filter(s => [FACTORY,CYBORG_FACTORY,VTOL_FACTORY].includes(s.stattype) && trIdle(s));
++    if (TR_ECON_GROWTH && trLedger.fieldStarts) {
++        const forward=s=>s.stattype===FACTORY && trEconDistance(view.home,s)>=15;
++        factories.sort((a,b)=>Number(forward(b))-Number(forward(a)));
++    }
+     // Saving a few seconds of income avoids repeatedly buying the cheapest
+     // wheeled design as soon as the balance recovers from the previous order.
+     const canSave = factories.length > 0 && view.droids.filter(d => trEconArmed(d) && d.health >= 55).length >= 3 &&
+@@ -887,6 +891,34 @@
+     return trEconSurveyWing(view,truck) || trEconSurveyYard(view,truck);
+ }
+
++// A surveyor already at a working derrick can open a single remote
++// line before the base queues its next upgrade. Do not recall another
++// builder, displace a nearby oil claim or infer terrain from a rejection.
++function trEconForwardIndustry(view,strategy,truck,jobs) {
++    if (!TR_ECON_GROWTH || view.now<210000 || truck.health<70 ||
++            (strategy.needs.defense || 0)>0.62 || trEconDistance(truck,view.home)<22 ||
++            trEconBudget(view)<180 || trEconHeld(truck.id)) return false;
++    const stat="A0LightFactory";
++    if (!trHasStructure(stat) || trEconCount(view,stat)>=5 ||
++            view.structs.some(s=>s.stattype===FACTORY && trEconDistance(s,view.home)>=15) ||
++            trEconOrders().some(o=>o.stat===stat) ||
++            view.structs.filter(s=>s.stattype===FACTORY && s.status===BUILT).length<2 ||
++            !view.structs.some(s=>s.stattype===HQ && s.status===BUILT) ||
++            view.droids.filter(trEconArmed).length<4 ||
++            jobs.some(j=>j.stat==="A0PowerGenerator" || j.stat==="A0ResourceExtractor" && trEconDistance(truck,j.point)<=11)) return false;
++    const oil=view.structs.filter(s=>s.stattype===RESOURCE_EXTRACTOR && s.status===BUILT);
++    const danger=(view.alarms || []).filter(a=>view.now-a.time<25000).concat(view.blips || [],view.contacts);
++    if (oil.length<5 || !oil.some(s=>s.health>=75 && trEconDistance(s,truck)<=7) ||
++            danger.some(p=>trEconDistance(p,truck)<=17)) return false;
++    // Count only proposals actually submitted to the motor. Cap repeated
++    // attempts even when several trucks enter the same patch.
++    const sites=trLedger.fieldStarts || (trLedger.fieldStarts=[]);
++    if (sites.length>=7 || sites.filter(p=>trEconDistance(p,truck)<10).length>=3) return false;
++    if (!trEconBuild(view,truck,{stat:stat,priority:0.882,anchor:truck,radius:6})) return false;
++    sites.push({x:truck.x,y:truck.y});
++    return true;
++}
++
+ function trEconomy(view, strategy) {
+     trEconReconcile(view);
+     if (view.now<600000) trEconTrail(view);
+@@ -908,6 +940,7 @@
+         if (trEconHeld(truck.id) || (truck.health<55 && view.contacts.some(c=>trEconDistance(c,truck)<10))) continue;
+         if (trEconStacked(view,truck)) continue;
+         const jobs=trEconBuildingList(view,strategy,truck,plans);
++        if (trEconForwardIndustry(view,strategy,truck,jobs)) continue;
+         if (TR_ECON_GROWTH && view.now<133000 && trucks.indexOf(truck)>=2) {
+             const local=jobs.filter(j=>j.stat==="A0PowerGenerator" ||
+                 j.stat==="A0ResourceExtractor" && trEconDistance(j.point,truck)<13);

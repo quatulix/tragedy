@@ -117,3 +117,53 @@ class PurchaseInputs(unittest.TestCase):
             self.replay(journal)
         with self.assertRaisesRegex(ValueError, "control version"):
             PurchaseAudit(require_alt=True).observe(journal[-1])
+
+    def pages(self, kind, steps, action=1):
+        panel = PurchaseAudit.panels[kind]
+        return [dict(kind=kind, key="item", actors=[12], action=action, controls=3,
+                     step=step, panel=panel if step in ("panel", "page") else None,
+                     result=True if step == "command" else None) for step in steps.split()]
+
+    def test_tab_is_required_for_each_purchase_even_after_a_rejection(self):
+        for kind in ("research", "build", "produce"):
+            menu = "panel" if kind == "research" else "panel show-all"
+            tail = "page building-symbol command" if kind == "build" else "page command"
+            first = self.pages(kind, menu + " " + tail)
+            first[-1]["result"] = False
+            second = self.pages(kind, "panel " + tail, 2)
+            result = self.replay(first + second)
+            self.assertEqual(result.attempts, {kind: 2})
+            self.assertEqual(result.pages, {kind: 2})
+            for bad in (second[2:], [dict(second[1], panel="wrong")] + second[2:],
+                        [second[1]] + second[1:]):
+                with self.subTest(kind=kind, bad=bad), self.assertRaises(ValueError):
+                    self.replay(first + [second[0]] + bad)
+
+    def test_filter_is_shared_across_lists_and_survives_cancellation(self):
+        interrupted = self.pages("build", "panel show-all")
+        purchase = self.pages("produce", "panel page command", 2)
+        self.assertEqual(self.replay(interrupted + purchase).filters, 1)
+        with self.assertRaises(ValueError):
+            self.replay(purchase)
+        with self.assertRaises(ValueError):
+            self.replay(interrupted + self.pages("produce", "panel show-all page command", 2))
+        with self.assertRaises(ValueError):
+            self.replay(self.pages("research", "panel show-all page command"))
+
+    def test_design_tabs_and_reopening_the_factory_are_not_interchangeable(self):
+        rows = self.pages("produce", "design show-all template-page new-design body-page body "
+                          "propulsion-page propulsion turret-class turret-page turret "
+                          "confirm-design close-design panel page command")
+        result = self.replay(rows)
+        self.assertEqual((result.designs, result.component_pages, result.filters), (1, 4, 1))
+        for index in range(len(rows) - 1):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.replay(rows[:index] + rows[index+1:])
+        before, after = rows[:4], rows[4:]
+        with self.assertRaises(ValueError):
+            self.replay(before + [after[1], after[0]] + after[2:])
+
+    def test_new_comparisons_reject_older_versions_from_the_first_event(self):
+        for version in (1, 2, 4, True, 3.0):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "control version"):
+                PurchaseAudit(require_pages=True).observe(dict(build(1)[0], controls=version))

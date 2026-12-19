@@ -1,0 +1,11 @@
+{
+  "registered": "2026-12-19T11:09:09.054644+00:00",
+  "name": "field146",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "bastion3": "16f9df50cf720a0be792d57ceacc5e2d4b433618a15745edf5473973f768c2fd"
+  },
+  "games": 16,
+  "fixtures": "Two starts on Gamma and Monocot against Cobra, SemperFi, NullBot and BoneCrusher!, one round. New remote production line against the standard release. Exploratory, no Elo or promotion from this panel alone."
+}

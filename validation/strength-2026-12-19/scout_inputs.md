@@ -50,13 +50,15 @@ We took [prefixes](paired117.json) of the first eight input journals per build f
 
 These counterexamples isolate command accounting without using the timing limits to spot deletions. The [summary checker](check_modifiers.py) cross-checks the recorded counts, archive pairs and coverage. The complete raw input and replay files remain in the test workspace.
 
-## Scope of the new comparison
+## Historical comparison
+
+The [list review](pages.md) superseded the comparison below. Its archives are still reproducible.
 
 The [superseded schedules](superseded115.json) record 72 completed games and 27 games in progress when the missing input was identified. All four series were stopped together. None contributes to the new comparison. Earlier leagues, diagnostic openings and direct matches with these controllers serve as historical evidence only.
 
 The [replacement plan](full116-plan.json) compares three builds in three rounds of 28 games each. All use identical input and command adapters. `ground` has the strategy from the original release, `harbor` the strategy from the first pull request, and `levy` an experimental [change to investment and placement](levy.patch). The [separate duels](full-extra-plan.json) exchange the engine slot and starting position independently. No duel counts toward league Elo.
 
-Run these commands in a full Git checkout to verify the recorded samples and reproduce the five packages. The first reconstruction checks the three full-cost builds. The second reconstructs the two archived menu-only controls. Only the two modules of the experimental economy are patched in a temporary directory. Add `--output` with a new directory name to keep the generated files.
+Run these commands in a full Git checkout to verify the recorded samples and reproduce the five packages. The first reconstruction checks the three builds with the Alt modifier. The second reconstructs the two archived menu-only controls. Only the two modules of the experimental economy are patched in a temporary directory. Add `--output` with a new directory name to keep the generated files.
 
 ```sh
 python3 validation/strength-2026-12-19/check_modifiers.py

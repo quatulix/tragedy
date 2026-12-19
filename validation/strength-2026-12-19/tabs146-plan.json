@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-19T11:09:09.054644+00:00",
+  "name": "tabs146",
+  "purpose": "Prospective replacement of the earlier comparisons after detecting uncharged page selections. All three archived players pay a page choice on every purchase and component list, even on page one. The standard controller includes the filter for obsolete items, fresh purchase menus, Alt on scout and patrol, and identified group receipts. Exclude all earlier games from this estimate.",
+  "archives": {
+    "origin3": "ed4c111d32e17aecc58f4598243074966975a4c992fdc75497bedb31969ad1fc",
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "levy3": "ea966b7d761204968762bd0a52adc8281f6ff47da794e4e30942828fe752b507"
+  },
+  "source_parents": {
+    "origin3": "origin",
+    "harbor3": "quay",
+    "levy3": "revenue"
+  },
+  "rounds": 3,
+  "games_per_arm_per_round": 28,
+  "roster": "All seven official opponents, Medium, both seats, 30 min, regularized Elo model in this tree, frozen 84 stock games from origin.json",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "primary": "Paired mean rating difference across rounds, game-point gains on the complete panel, disclose individual rounds and splits. Descriptive clustered 95% resampling by same map, opponent, and starting position. Raw difference per round, no historical merge.",
+  "comparisons": [
+    "origin3 to harbor3 (primary)",
+    "harbor3 to levy3 (secondary)",
+    "origin3 to levy3 (secondary)"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "extra": "Repeat Elo with the second pre-existing stock field. Separate direct games with slot and seat swaps. Three rounds. Keep harbor3 unless the economic challenger confirms an advantage over harbor3. All 84 games of each build count, including losses, draws and mismatched seeds.",
+  "motor_sha256": "097738e34b7365d0eb4fce08a574edb03ae06e4bd695b29104c0b1591455849e",
+  "orders_sha256": "a2ea00036476aa3050c8757a259d25d6c1babee929f95ae1d778bb1f1e66da34"
+}
