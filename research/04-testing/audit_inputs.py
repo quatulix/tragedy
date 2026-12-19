@@ -37,7 +37,57 @@ def audit_direct(path, slot):
     return {"commands": commands, "rejected": rejected, "peak_tick": peak_tick}
 
 
-def audit_inputs(path):
+class PurchaseAudit:
+    """Verify menu sequences in numbered transactions, including rejected commands."""
+
+    panels = {"build": "construction", "produce": "production", "research": "research"}
+
+    def __init__(self, require_actions=False):
+        self.numbered = True if require_actions else None
+        self.action = 0
+        self.closed = False
+        self.attempts = Counter()
+        self.menus = Counter()
+
+    def observe(self, row):
+        numbered = "action" in row
+        if self.numbered is None:
+            self.numbered = numbered
+        if numbered != self.numbered:
+            raise ValueError("Missing or inconsistent input transaction numbers")
+        # Older archives report timing but cannot distinguish cancelled
+        # transactions from immediate retries of the same key.
+        if not numbered:
+            return
+        action = row["action"]
+        if type(action) is not int or action <= 0 or action < self.action:
+            raise ValueError("Invalid input transaction number")
+        kind, step = row.get("kind"), row.get("step")
+        identity = kind, row.get("key"), row.get("actors")
+        if action != self.action:
+            self.action, self.identity, self.closed = action, identity, False
+            self.menu, self.icon = False, False
+        if self.closed or identity != self.identity:
+            raise ValueError(f"Changed or reused input transaction {action}")
+        if step == "panel":
+            if kind not in self.panels or self.menu or row.get("panel") != self.panels[kind]:
+                raise ValueError(f"Invalid purchase menu in transaction {action}")
+            self.menu = True
+            self.menus[kind] += 1
+        if step == "building-symbol":
+            if kind != "build" or not self.menu or self.icon:
+                raise ValueError(f"Invalid construction icon in transaction {action}")
+            self.icon = True
+        if step == "command" and kind in self.panels:
+            if not self.menu or (kind == "build" and not self.icon):
+                raise ValueError(f"Unpaid {kind} steps in transaction {action}")
+            self.attempts[kind] += 1
+        if step == "command" or step == "cancel-drag" or row.get("result") is not None:
+            self.closed = True
+
+
+def audit_inputs(path, *, require_actions=False):
+    purchases = PurchaseAudit(require_actions)
     history = deque()
     last = -60000
     fatigue_until = 0
@@ -57,6 +107,7 @@ def audit_inputs(path):
             if not line.startswith("TRGEST "):
                 continue
             row = json.loads(line[7:])
+            purchases.observe(row)
             t = row["t"]
             if t - last < (400 if t < fatigue_until else 100):
                 raise ValueError(f"{path.name}: input spacing violation at {t}")

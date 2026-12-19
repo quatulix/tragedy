@@ -1,0 +1,24 @@
+{
+  "registered": "2026-12-19T09:16:47.156367+00:00",
+  "name": "strict104",
+  "purpose": "New comparison of the original and released strategies with a fresh, mandatory menu gesture for every purchase. Separate from tuning, from earlier games with reusable menus and from any selection on ledger103.",
+  "archives": {
+    "entry": "565b0d63282517e4205866bf17d622ac8261f9fb35503fd962a2bc3b30ff2208",
+    "berth": "75e48a6fb1ab632b4d0a47fa81afbffc60d43630300e458be0b2351cf3150706"
+  },
+  "source_parents": {
+    "entry": "origin",
+    "berth": "quay"
+  },
+  "rounds": 4,
+  "games_per_arm_per_round": 28,
+  "roster": "All seven official opponents, Medium, both seats, 30 min, regularized Elo model in this tree, frozen 84 stock games from origin.json",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "primary": "Paired mean rating difference across rounds, game-point gains on the complete panel, disclose individual rounds and splits. Descriptive clustered 95% resampling by same map, opponent, and starting position. Raw difference per round, no historical merge.",
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases. Use every scheduled result. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms.",
+  "extra": "Refit separately on the second 84-game stock field. Check extra maps with balanced direct slot and seat swaps. Any subsequent finalist must be checked on fresh games against the stricter release, without merging exploratory games.",
+  "motor_sha256": "9f6e18a3f646e8940e9c6482df16c0abef111870e77f87b7201eba7215d3684d"
+}

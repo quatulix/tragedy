@@ -1,6 +1,8 @@
-# Standard TRAGEDY on Warzone 2100 4.7.0
+# Historical comparison on Warzone 2100 4.7.0
 
-The new standard player (`quay`) gained **14 points in 84 games** against seven stock opponents, improving in all three repetitions. Mean Elo in this Linux pool rose from **1436.4 to 1607.2 (+170.8)**. Most of the gain came on Monocot. Cobra and SemperFi still won most of their games.
+**These games used the previous dispatcher.** A follow-up [input review](fresh_menus.md) found repeated placements that reused an open menu. The current dispatcher charges a new menu on every attempt. Keep the scores below separate from measurements of the revised release.
+
+The December 19 player (`quay`) gained **14 points in 84 games** against seven stock opponents, improving in all three repetitions. Mean Elo in this Linux pool rose from **1436.4 to 1607.2 (+170.8)**. Most of the gain came on Monocot. Cobra and SemperFi still won most of their games.
 
 [Comparison plan](quay-repeat-plan.json) · [Game ledger](matches.csv) · [Methods and checks](method.md) · [All builds](candidates.csv)
 
@@ -8,7 +10,7 @@ The new standard player (`quay`) gained **14 points in 84 games** against seven 
 
 ## Independent repetitions
 
-The [previous package](https://github.com/quatulix/tragedy/blob/4a5b5014eb4ad21767a79415782497baf443785a/dist/TRAGEDY.wz) and the [candidate](../../dist/TRAGEDY.wz) played 168 fresh games at Medium. The engine used its own random seeds. All 84 pairs match on map, opponent, position and repetition. Each league uses the same [84 stock games](reference.json) for the other players. The historical Windows series stays separate.
+The [previous package](https://github.com/quatulix/tragedy/blob/4a5b5014eb4ad21767a79415782497baf443785a/dist/TRAGEDY.wz) and the [candidate](https://github.com/quatulix/tragedy/blob/5222b7cd48319ba548dab6749ad59769c4b1228b/dist/TRAGEDY.wz) played 168 fresh games at Medium. The engine used its own random seeds. All 84 pairs match on map, opponent, position and repetition. Each league uses the same [84 stock games](reference.json) for the other players. The historical Windows series stays separate.
 
 | Repeat | Previous W / D / L | New W / D / L | Previous points | New points | Previous Elo | New Elo | Δ Elo |
 |---|---:|---:|---:|---:|---:|---:|---:|

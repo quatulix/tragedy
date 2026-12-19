@@ -649,3 +649,33 @@ test("site searches follow newly surveyed ground and a restored survey with the 
     assert.deepEqual([restored.x,restored.y],[6,8]);
     assert.equal(s.calls.length,0);
 });
+
+test("every purchase pays a new menu step even with a retained selection, including rejected placements",()=>{
+    for (const [kind,panel,fresh] of [["build","construction",["panel","building-symbol","command"]],
+            ["research","research",["panel","command"]],["produce","production",["panel","command"]]]) {
+        const s=stock(), a=s.engine;
+        if (kind==="build") s.own.push(s.unit(10));
+        else s.buildings.push(s.building(10,kind==="research"?a.RESEARCH_LAB:a.FACTORY));
+        s.tick(0);a.trSurvey.terrain={"15,15":0,"16,15":0};
+        const design={name:"Test",body:"Body1REC",prop:"wheeled01",turret:"MG1Mk1"};
+        a.trMotor.designs[a.trDesignKey(design)]=true;
+        let probes=0;
+        a.structureCanFit=()=>++probes>1;
+        for (let attempt=0;attempt<2;attempt++) {
+            const work=s.intent("repeat",kind,[10],{x:15+attempt,y:15,
+                stat:kind==="build"?"A0LightFactory":"R-A",design:kind==="produce"?design:undefined});
+            assert.equal(a.trSubmit(work),true);
+            for (let t=1000*attempt;t<1000*(attempt+1);t+=100) s.tick(t,true);
+        }
+        const events=s.gestures();
+        assert.deepEqual(events.filter(g=>g.action===1).map(g=>g.step),["select",...fresh]);
+        assert.deepEqual(events.filter(g=>g.action===2).map(g=>g.step),fresh);
+        assert.deepEqual(events.filter(g=>g.step==="panel").map(g=>g.panel),[panel,panel]);
+        assert.equal(events.at(-1).result,true);
+        if (kind==="build") {
+            assert.equal(probes,2);
+            assert.equal(s.calls.length,1);
+            assert.equal(events.find(g=>g.step==="command").result,false);
+        }
+    }
+});

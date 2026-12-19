@@ -36,7 +36,11 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--package", type=Path, help="take the observer directly from this frozen archive")
     parser.add_argument("--case", choices=["ground","vtol","satellite","blip","ecm","derrick"], default="ground")
+    parser.add_argument("--snapshot-timeout", type=int, default=45,
+                        help="wall-clock seconds to obtain four native saves on a busy host (default 45)")
     args = parser.parse_args()
+    if args.snapshot_timeout <= 0:
+        parser.error("--snapshot-timeout must be a positive number of seconds")
     parent = ROOT / "research/04-testing/runs"
     parent.mkdir(exist_ok=True)
     profile = Path(tempfile.mkdtemp(prefix=f"visibility-{args.case}-", dir=parent))
@@ -70,10 +74,15 @@ def main():
         subprocess.run(command+["--autogame","--saveandquit=savegames/skirmish/checkpoint.gam"],check=True,timeout=60,**kwargs)
         with subprocess.Popen(command+["--loadskirmish=checkpoint"],**kwargs) as proc:
             try:
-                deadline = time.monotonic()+45
+                deadline = time.monotonic()+args.snapshot_timeout
                 while len(list(autosaves.glob("*/save-info.json"))) < 4:
-                    if proc.poll() is not None or time.monotonic() > deadline:
-                        raise RuntimeError("Offline fixture did not produce four native snapshots")
+                    if proc.poll() is not None:
+                        raise RuntimeError(f"Offline fixture exited before four snapshots (status {proc.returncode})")
+                    if time.monotonic() > deadline:
+                        count = len(list(autosaves.glob("*/save-info.json")))
+                        if count >= 4:
+                            break
+                        raise TimeoutError(f"Received {count} of 4 native snapshots in {args.snapshot_timeout}s")
                     time.sleep(0.2)
                 time.sleep(0.4)
             finally:
