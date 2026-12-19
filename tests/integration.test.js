@@ -52,7 +52,7 @@ test("release entry resolves its dependencies; prohibited engine powers are abse
     assert.deepEqual(files.map(f=>path.basename(f)).sort(),
         ["economy.js","motor.js","observe.js","opponents.js","orders.js","planner.js","recon.js","rules.js","tactics.js","world.js"]);
     const grants=/\b(?:setPower|setPowerModifier|setPowerStorageMaximum|addDroid|addStructure|addFeature|completeResearch|completeAllResearch|enableResearch|enableStructure|makeComponentAvailable|setHealth|removeObject|donateObject|setDroidLimit|setStructureLimits|setAlliance|addSpotter|setRevealStatus|setReveal|safeDest|derrickPositions|receiveAllEvents|selectedPlayer|hackNetOff|fireWeaponAtLoc|fireWeaponAtObj|Upgrades|eval|Function)\b/;
-    const writes=/\b(?:buildDroid|orderDroid\w*|pursueResearch|activateStructure)\s*\(/;
+    const writes=/\b(?:buildDroid|orderDroid\w*|pursueResearch|activateStructure|setAssemblyPoint)\s*\(/;
     for (const name of ["tragedy.js",...files]) {
         const code=fs.readFileSync(path.join(root,name),"utf8").replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,"");
         assert.doesNotMatch(code,grants,name);

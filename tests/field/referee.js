@@ -26,6 +26,11 @@ function fieldStart() {
         // Only wound each fixture once. All subsequent recovery is native.
         setHealth(tank, 30);
         setHealth(plane, 40);
+    } else if (FIELD_CASE === "traffic") {
+        // Simulate production congestion. The player gets no assembly
+        // point, target or assistance in leaving the starting tile.
+        for (let i = 0; i < 12; i++)
+            fieldUnit("unit" + i, 1, x + 2, y + 2, "wheeled01", "MG1Mk1");
     } else if (FIELD_CASE === "coordination") {
         fieldBuilding("uplink", 1, x - 2, y - 3, "A0Sat-linkCentre");
         fieldBuilding("target", 2, x + 5, y, "A0LightFactory");
@@ -60,7 +65,8 @@ function fieldStart() {
     }
     dump("FIELD_ANCHORS " + JSON.stringify(anchors));
     setTimer("fieldSample", 500);
-    queue("fieldFinish", FIELD_CASE === "ground-pressure" ? 35000 : 120000);
+    const duration = {"ground-pressure": 35000, traffic: 32000};
+    queue("fieldFinish", duration[FIELD_CASE] || 120000);
 }
 function fieldAir() {
     const p = startPositions[1];

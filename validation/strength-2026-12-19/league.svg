@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title description">
+<title id="title">TRAGEDY · origin vs quay</title><desc id="description">84 games per build in 3 paired league round(s). Mean Elo 1436.4 vs 1607.2. Points 37.5 vs 51.5.</desc>
+<rect width="1040" height="760" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="32" y="34" text-anchor="start" font-weight="700" font-size="14" fill="#50647A">TRAGEDY   /   LINUX   /   WARZONE 2100  4.7.0   /   MEDIUM</text>
+<text x="1008" y="34" text-anchor="end" font-weight="400" font-size="15" fill="#50647A">quay-repeat</text>
+<text x="32" y="81" text-anchor="start" font-weight="700" font-size="32" fill="#152C41">League comparison</text>
+<text x="1008" y="81" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">84 games per build  ·  70 pairs with matching seeds</text>
+<path d="M32 103L1008 103" stroke="#D6DFE6" fill="none"/>
+<text x="32" y="130" text-anchor="start" font-weight="400" font-size="15" fill="#50647A">Build</text>
+<text x="396" y="130" text-anchor="end" font-weight="400" font-size="15" fill="#50647A">Wins / draws / losses</text>
+<text x="588" y="130" text-anchor="end" font-weight="400" font-size="15" fill="#50647A">Points</text>
+<text x="808" y="130" text-anchor="end" font-weight="400" font-size="15" fill="#50647A">Mean Elo</text>
+<text x="1008" y="130" text-anchor="end" font-weight="400" font-size="15" fill="#50647A">Elo change</text>
+<text x="32" y="163" text-anchor="start" font-weight="700" font-size="20" fill="#637A94">origin</text>
+<text x="396" y="163" text-anchor="end" font-weight="400" font-size="19" fill="#152C41">33 / 9 / 42</text>
+<text x="588" y="163" text-anchor="end" font-weight="400" font-size="19" fill="#152C41">37.5 / 84</text>
+<text x="808" y="163" text-anchor="end" font-weight="700" font-size="20" fill="#637A94">1436.4</text>
+<text x="32" y="197" text-anchor="start" font-weight="700" font-size="20" fill="#00745E">quay</text>
+<text x="396" y="197" text-anchor="end" font-weight="400" font-size="19" fill="#152C41">48 / 7 / 29</text>
+<text x="588" y="197" text-anchor="end" font-weight="400" font-size="19" fill="#152C41">51.5 / 84</text>
+<text x="808" y="197" text-anchor="end" font-weight="700" font-size="20" fill="#00745E">1607.2</text>
+<text x="1008" y="197" text-anchor="end" font-weight="700" font-size="20" fill="#00745E">+170.8</text>
+<path d="M32 217L1008 217" stroke="#D6DFE6" fill="none"/>
+<text x="32" y="246" text-anchor="start" font-weight="700" font-size="15" fill="#50647A">Opponent</text>
+<text x="260" y="246" text-anchor="end" font-weight="700" font-size="15" fill="#637A94">origin</text>
+<text x="397" y="246" text-anchor="end" font-weight="700" font-size="15" fill="#00745E">quay</text>
+<text x="510" y="246" text-anchor="end" font-weight="700" font-size="15" fill="#50647A">Δ points</text>
+<text x="592" y="246" text-anchor="end" font-weight="700" font-size="15" fill="#50647A">Games</text>
+<text x="649" y="246" text-anchor="middle" font-weight="400" font-size="14" fill="#50647A">0%</text>
+<path d="M649 256L649 540" stroke="#D6DFE6" fill="none"/>
+<path d="M649 575L649 651" stroke="#D6DFE6" fill="none"/>
+<text x="732.75" y="246" text-anchor="middle" font-weight="400" font-size="14" fill="#50647A">25%</text>
+<path d="M732.75 256L732.75 540" stroke="#D6DFE6" fill="none"/>
+<path d="M732.75 575L732.75 651" stroke="#D6DFE6" fill="none"/>
+<text x="816.5" y="246" text-anchor="middle" font-weight="400" font-size="14" fill="#50647A">50%</text>
+<path d="M816.5 256L816.5 540" stroke="#D6DFE6" fill="none"/>
+<path d="M816.5 575L816.5 651" stroke="#D6DFE6" fill="none"/>
+<text x="900.25" y="246" text-anchor="middle" font-weight="400" font-size="14" fill="#50647A">75%</text>
+<path d="M900.25 256L900.25 540" stroke="#D6DFE6" fill="none"/>
+<path d="M900.25 575L900.25 651" stroke="#D6DFE6" fill="none"/>
+<text x="984" y="246" text-anchor="middle" font-weight="400" font-size="14" fill="#50647A">100%</text>
+<path d="M984 256L984 540" stroke="#D6DFE6" fill="none"/>
+<path d="M984 575L984 651" stroke="#D6DFE6" fill="none"/>
+<text x="32" y="282" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">BoneCrusher!</text>
+<text x="260" y="282" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">2.5</text>
+<text x="397" y="282" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">4.5</text>
+<text x="510" y="282" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+2.0</text>
+<text x="592" y="282" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="267" width="69.792" height="8" fill="#637A94"/>
+<rect x="649" y="279" width="125.625" height="8" fill="#00745E"/>
+<text x="32" y="323" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Cobra</text>
+<text x="260" y="323" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">0</text>
+<text x="397" y="323" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">1</text>
+<text x="510" y="323" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+1.0</text>
+<text x="592" y="323" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="320" width="27.917" height="8" fill="#00745E"/>
+<text x="32" y="364" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Hover AI</text>
+<text x="260" y="364" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">11.5</text>
+<text x="397" y="364" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">12</text>
+<text x="510" y="364" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+0.5</text>
+<text x="592" y="364" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="349" width="321.042" height="8" fill="#637A94"/>
+<rect x="649" y="361" width="335.000" height="8" fill="#00745E"/>
+<text x="32" y="405" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Nexus</text>
+<text x="260" y="405" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">9.5</text>
+<text x="397" y="405" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">12</text>
+<text x="510" y="405" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+2.5</text>
+<text x="592" y="405" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="390" width="265.208" height="8" fill="#637A94"/>
+<rect x="649" y="402" width="335.000" height="8" fill="#00745E"/>
+<text x="32" y="446" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">NullBot</text>
+<text x="260" y="446" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">1.5</text>
+<text x="397" y="446" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">8.5</text>
+<text x="510" y="446" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+7.0</text>
+<text x="592" y="446" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="431" width="41.875" height="8" fill="#637A94"/>
+<rect x="649" y="443" width="237.292" height="8" fill="#00745E"/>
+<text x="32" y="487" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">SemperFi</text>
+<text x="260" y="487" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">1</text>
+<text x="397" y="487" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">1.5</text>
+<text x="510" y="487" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+0.5</text>
+<text x="592" y="487" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="472" width="27.917" height="8" fill="#637A94"/>
+<rect x="649" y="484" width="41.875" height="8" fill="#00745E"/>
+<text x="32" y="528" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Turtle AI</text>
+<text x="260" y="528" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">11.5</text>
+<text x="397" y="528" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">12</text>
+<text x="510" y="528" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+0.5</text>
+<text x="592" y="528" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">12</text>
+<rect x="649" y="513" width="321.042" height="8" fill="#637A94"/>
+<rect x="649" y="525" width="335.000" height="8" fill="#00745E"/>
+<path d="M32 542L1008 542" stroke="#D6DFE6" fill="none"/>
+<text x="32" y="566" text-anchor="start" font-weight="700" font-size="15" fill="#50647A">Map</text>
+<text x="32" y="600" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Gamma</text>
+<text x="260" y="600" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">21</text>
+<text x="397" y="600" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">24</text>
+<text x="510" y="600" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+3.0</text>
+<text x="592" y="600" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">42</text>
+<rect x="649" y="585" width="167.500" height="8" fill="#637A94"/>
+<rect x="649" y="597" width="191.429" height="8" fill="#00745E"/>
+<text x="32" y="641" text-anchor="start" font-weight="400" font-size="17" fill="#152C41">Monocot</text>
+<text x="260" y="641" text-anchor="end" font-weight="700" font-size="17" fill="#637A94">16.5</text>
+<text x="397" y="641" text-anchor="end" font-weight="700" font-size="17" fill="#00745E">27.5</text>
+<text x="510" y="641" text-anchor="end" font-weight="400" font-size="17" fill="#00745E">+11.0</text>
+<text x="592" y="641" text-anchor="end" font-weight="400" font-size="17" fill="#152C41">42</text>
+<rect x="649" y="626" width="131.607" height="8" fill="#637A94"/>
+<rect x="649" y="638" width="219.345" height="8" fill="#00745E"/>
+<path d="M32 660L1008 660" stroke="#D6DFE6" fill="none"/>
+<text x="32" y="688" text-anchor="start" font-weight="700" font-size="16" fill="#152C41">Score share changed by +16.7 percentage points. 95% resampling range [+6.0, +28.0].</text>
+<text x="32" y="715" text-anchor="start" font-weight="400" font-size="15" fill="#50647A">Each resampling block keeps all repeats on one map against one opponent from one starting position.</text>
+<text x="32" y="740" text-anchor="start" font-weight="400" font-size="15" fill="#50647A">Each Elo fit uses 28 games against seven opponents and the same 84 games between those opponents.</text>
+</g>
+</svg>

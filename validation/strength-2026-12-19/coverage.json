@@ -1,0 +1,435 @@
+{
+  "phase": "coverage",
+  "pairs": 1,
+  "title": "Separate non-league compatibility runs in official 4.7.0 scenarios. Two assigned positions per scenario. The wall guard uses 2400 real seconds instead of 600 due to concurrent matches. No changes to the game clock, player scripts, AI control model, scoring routine or simulation.",
+  "limit_minutes": 30,
+  "difficulty": "Medium",
+  "builds": {
+    "origin": {
+      "packages": {
+        "TRAGEDY.wz": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+        "PeacemakerAI.wz": "8f1ed88c21b264f5aeb9257ec15d01ab3b61b1c2cd26db167fedf192079d45a5",
+        "fishbot-v0.5.3.wz": "207cbd9e3e89cc94ecf3acdcb15f6c7b3df77cd49f0e18a22e3eea0986308a13"
+      },
+      "valid": 10,
+      "failures": [],
+      "outcomes": {
+        "loser": 9,
+        "winner": 1
+      },
+      "records": [
+        {
+          "scenario": "bloat-teams-mixed-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "c456b6f3f27e73eb718db558f26e24bf53cb4ca22b5f2e297a6812ee663284c7",
+          "seed": 194112907,
+          "position": 1,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 1377.002,
+          "gestures": 3659,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "semperfi.js",
+            "nb_generic.js"
+          ],
+          "journal": "f22831745ce3f3726ef80bc23d4ab4f82f1907e685a36c9ba6c0b8b1e188ecbf",
+          "report": "d3573b5960cd75fe86d778eb0cc373ceb6fa25a15822ed48313ee1d8e87b1dec"
+        },
+        {
+          "scenario": "bloat-teams-mixed-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "7c8285b2c914815f82c28e1abc81e6fd295367d9936984119a3c1f1cc6c14b9a",
+          "seed": 1450502735,
+          "position": 2,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 939.002,
+          "gestures": 1964,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "semperfi.js",
+            "nb_generic.js"
+          ],
+          "journal": "38612cc56bdff1a5fff6797b28d8cba25b361a251a721420c36498ac03374a8c",
+          "report": "0cdedfffba8cdb9231b4c32c2b939ae195f3e131c4b8201c84273199587cdcb3"
+        },
+        {
+          "scenario": "highground-nb_generic-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "d9626f589426d5b4d00518ab53676c0116a4e81ff8f27aca9f4b8b25c83b8e98",
+          "seed": 1594257575,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 804.002,
+          "gestures": 2171,
+          "second": 10,
+          "minute": 278,
+          "scripts": [
+            "tragedy.js",
+            "nb_generic.js"
+          ],
+          "journal": "e49a07a47dcdb627636e42cac8e77478ea93acf34a9195889625bec345743300",
+          "report": "83c93a1a6e7e597c7f0ef062072c8abfabc1c552859a20465eac9927d9c1108c"
+        },
+        {
+          "scenario": "highground-nb_generic-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "35763f7b5907d0b0a393e5da7acabab3ded7fa2260f2359c164f3657c03d59fe",
+          "seed": 986420093,
+          "position": 1,
+          "status": "finished",
+          "self_outcome": "winner",
+          "s": 1008.002,
+          "gestures": 3300,
+          "second": 10,
+          "minute": 293,
+          "scripts": [
+            "tragedy.js",
+            "nb_generic.js"
+          ],
+          "journal": "a7827aefe897b90bb083b74af1669665208c0a136e6b86ea227fe8dde9779130",
+          "report": "0a941dc4b1ffd78a262cac28494d11950f1c6f0ec59f683022546b4f9ee8afcc"
+        },
+        {
+          "scenario": "ntw-PeacemakerAI-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "f2c1c1723e06ea637d111d321035382761053e344e0b55d6092862bc79e27725",
+          "seed": 1947520910,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 993.002,
+          "gestures": 4611,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "PeacemakerAI.js"
+          ],
+          "journal": "8c034e03d175894e4f8765d503cf83bc3a8bfc5f7dce0319340b7a8a69ea5535",
+          "report": "d5282bb6b51ef36bac8f7a1a52a23c8752229100b6d669b6af769e12467324d4"
+        },
+        {
+          "scenario": "ntw-PeacemakerAI-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "0b062691ab0e50750dba9626974a0b858629c2f535d62474cb427851b6b53e07",
+          "seed": 898983771,
+          "position": 1,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 1011.002,
+          "gestures": 4863,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "PeacemakerAI.js"
+          ],
+          "journal": "4694f1d55e67739c3757eeb514f24ab8397e592474c16afa561c99ea52f55afc",
+          "report": "724493c2de93a22306b2b6b9e54f4db25051bab2cf40acb414ad9ca5cc57f875"
+        },
+        {
+          "scenario": "rush-ffa-mixed-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "4b6f9d62d94cfbd6bfe08e0e35f4953b43976182d4d11cf8fb364638ce1d721b",
+          "seed": 1637924019,
+          "position": 1,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 1434.002,
+          "gestures": 2601,
+          "second": 10,
+          "minute": 296,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "nb_generic.js"
+          ],
+          "journal": "6d1231748496b0a4289768a99a7b99581c48c5e59e3fba59a5ce7372bf1675e4",
+          "report": "2553fa9783e0726ed4efc8cb1eca62e04bc4da99e303a18669c1aa38e0907e94"
+        },
+        {
+          "scenario": "rush-ffa-mixed-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "32e6e805611652d6dade6a4d379c78e592316b7637be5a9b7fcac3b640be1682",
+          "seed": 1668711119,
+          "position": 2,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 1503.002,
+          "gestures": 2236,
+          "second": 10,
+          "minute": 285,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "nb_generic.js"
+          ],
+          "journal": "2acfc466f0cba9c41503169fb18e4a25f36eb2d49142daeec403272ae8ce91b6",
+          "report": "568d63586b327c16f0311e37314a3b3c3d1ab87541c544601870d0cf2a0ca6c4"
+        },
+        {
+          "scenario": "startup-t2-FishBot_v0_5_3-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "06229ab8ab5b704f86956477204253ca54417abe4ac18ed54b95e6a0d05f05e4",
+          "seed": 407072196,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 720.002,
+          "gestures": 2121,
+          "second": 10,
+          "minute": 294,
+          "scripts": [
+            "tragedy.js",
+            "FishBot_v0_5_3.js"
+          ],
+          "journal": "00d854851fe75e5655cd2ea3a9b5f023a2b5e89ad5913e5c01c7754559e36c3a",
+          "report": "115f8f90cb3187da27449c33e92567fae4837c72a9e2e69e3b606c481f97ff1a"
+        },
+        {
+          "scenario": "startup-t2-FishBot_v0_5_3-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "9de7bc02411d116cf3e942a87b98202aaa43d91233325ebd1d6317c94232b640",
+          "seed": 1778949877,
+          "position": 1,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 660.002,
+          "gestures": 2152,
+          "second": 10,
+          "minute": 298,
+          "scripts": [
+            "tragedy.js",
+            "FishBot_v0_5_3.js"
+          ],
+          "journal": "71b07f4b44a73b7483f8971294f1594b85f7664fff9627136e7bff75710d20bc",
+          "report": "7939df6ebe013540230241a4a65b3ff99ef90a23f68eb3cc3b07633eb4be2429"
+        }
+      ]
+    },
+    "quay": {
+      "packages": {
+        "TRAGEDY.wz": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1",
+        "PeacemakerAI.wz": "8f1ed88c21b264f5aeb9257ec15d01ab3b61b1c2cd26db167fedf192079d45a5",
+        "fishbot-v0.5.3.wz": "207cbd9e3e89cc94ecf3acdcb15f6c7b3df77cd49f0e18a22e3eea0986308a13"
+      },
+      "valid": 10,
+      "failures": [],
+      "outcomes": {
+        "contender": 1,
+        "loser": 8,
+        "winner": 1
+      },
+      "records": [
+        {
+          "scenario": "bloat-teams-mixed-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "c456b6f3f27e73eb718db558f26e24bf53cb4ca22b5f2e297a6812ee663284c7",
+          "seed": 1837213680,
+          "position": 1,
+          "status": "game_timeout",
+          "self_outcome": "contender",
+          "s": 1800.002,
+          "gestures": 6007,
+          "second": 10,
+          "minute": 295,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "semperfi.js",
+            "nb_generic.js"
+          ],
+          "journal": "805d5d664d8be57ad80888f28e116e5915196a1e6100c5b94877986c19ce9e2f",
+          "report": "1a23b7588617e9701f169166102bdd29d0f799e5a0cf4c6a4959549e1d52ad39"
+        },
+        {
+          "scenario": "bloat-teams-mixed-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "7c8285b2c914815f82c28e1abc81e6fd295367d9936984119a3c1f1cc6c14b9a",
+          "seed": 2084910496,
+          "position": 2,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 990.002,
+          "gestures": 1616,
+          "second": 10,
+          "minute": 242,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "semperfi.js",
+            "nb_generic.js"
+          ],
+          "journal": "ae29998984776fd5e6c0297d0f7e724fd99c1d509c1aaceb47ecf16f413b9def",
+          "report": "52beda9175f3e50278e5d7f85ae7a0e7d1dcf01f0c9366da2c4ffc2ede46f27e"
+        },
+        {
+          "scenario": "highground-nb_generic-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "d9626f589426d5b4d00518ab53676c0116a4e81ff8f27aca9f4b8b25c83b8e98",
+          "seed": 927423179,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 663.002,
+          "gestures": 1023,
+          "second": 10,
+          "minute": 187,
+          "scripts": [
+            "tragedy.js",
+            "nb_generic.js"
+          ],
+          "journal": "198b42b5e6a8fc41eb9358316aaa9e5483f03b6104c1e3a5b352c87cf4c7e133",
+          "report": "d3b18d411eb140d3042bcbf7a85cce83e9e039a03f068e0b87a65b60e27f3152"
+        },
+        {
+          "scenario": "highground-nb_generic-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "35763f7b5907d0b0a393e5da7acabab3ded7fa2260f2359c164f3657c03d59fe",
+          "seed": 1730807263,
+          "position": 1,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 945.002,
+          "gestures": 1259,
+          "second": 10,
+          "minute": 147,
+          "scripts": [
+            "tragedy.js",
+            "nb_generic.js"
+          ],
+          "journal": "ee23ab9fd9c9f3c380b513b0882f0ba48fed1fd90a02d102741c53d7f9d6aff9",
+          "report": "7fa1c058c886756784f4f7eb0f8711323bc7e39f50a02526b207a6f465db6804"
+        },
+        {
+          "scenario": "ntw-PeacemakerAI-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "f2c1c1723e06ea637d111d321035382761053e344e0b55d6092862bc79e27725",
+          "seed": 1990424863,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 852.002,
+          "gestures": 3596,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "PeacemakerAI.js"
+          ],
+          "journal": "9addb3f9952594a8d19f6e7f4d368cd1186493d7b3873006a66d5c87ae30a0b6",
+          "report": "baf76445bde2e8ce0811014f9eec03d38c4bcb92f6d509269446f5231250f08b"
+        },
+        {
+          "scenario": "ntw-PeacemakerAI-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "0b062691ab0e50750dba9626974a0b858629c2f535d62474cb427851b6b53e07",
+          "seed": 1148071154,
+          "position": 1,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 825.002,
+          "gestures": 3704,
+          "second": 10,
+          "minute": 300,
+          "scripts": [
+            "tragedy.js",
+            "PeacemakerAI.js"
+          ],
+          "journal": "ab9fea07a8af9ee56fb2ff40f9067f9f5bce1bdcc0527d0490c4ea9806ea1e25",
+          "report": "6dfa2857467536113ee71e0f08bfea29db5f29f4233e40a82ebf1103e7942694"
+        },
+        {
+          "scenario": "rush-ffa-mixed-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "4b6f9d62d94cfbd6bfe08e0e35f4953b43976182d4d11cf8fb364638ce1d721b",
+          "seed": 1637924019,
+          "position": 1,
+          "status": "finished",
+          "self_outcome": "winner",
+          "s": 1218.002,
+          "gestures": 4443,
+          "second": 10,
+          "minute": 299,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "nb_generic.js"
+          ],
+          "journal": "2df7d75dd46a915fc6943924c172419d1df349dbd835835aa8e0e2d4733c52d7",
+          "report": "36c04eb5f4fbe1458b58f47ae7b691d1f641d9dce2b70ad2874683a8e76dcbb5"
+        },
+        {
+          "scenario": "rush-ffa-mixed-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "32e6e805611652d6dade6a4d379c78e592316b7637be5a9b7fcac3b640be1682",
+          "seed": 1874721924,
+          "position": 2,
+          "status": "finished",
+          "self_outcome": "loser",
+          "s": 870.002,
+          "gestures": 1257,
+          "second": 10,
+          "minute": 223,
+          "scripts": [
+            "tragedy.js",
+            "Cobra.js",
+            "nb_generic.js"
+          ],
+          "journal": "f010e44bc1be51c9312825ba6ed5d7963ed89adee97b372805b316c17b27641a",
+          "report": "5f428e2d02a5a4b7a916760f430abda07b74bd5e4aef9ee7fdc9f0327f9231a3"
+        },
+        {
+          "scenario": "startup-t2-FishBot_v0_5_3-TRAGEDY",
+          "game": 1,
+          "scenario_sha256": "06229ab8ab5b704f86956477204253ca54417abe4ac18ed54b95e6a0d05f05e4",
+          "seed": 1248850713,
+          "position": 0,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 612.002,
+          "gestures": 975,
+          "second": 10,
+          "minute": 182,
+          "scripts": [
+            "tragedy.js",
+            "FishBot_v0_5_3.js"
+          ],
+          "journal": "33d8f10ddfb50421bf5ab2f44d4c24183b51ec1de9edbaaf85700595ab205cf9",
+          "report": "cc9cf706e4732571c7c9c62a5cfa9806d7130271f0103e69e5501dfc0cf45ef3"
+        },
+        {
+          "scenario": "startup-t2-FishBot_v0_5_3-TRAGEDY",
+          "game": 2,
+          "scenario_sha256": "9de7bc02411d116cf3e942a87b98202aaa43d91233325ebd1d6317c94232b640",
+          "seed": 539465876,
+          "position": 1,
+          "status": "host_eliminated",
+          "self_outcome": "loser",
+          "s": 606.002,
+          "gestures": 1000,
+          "second": 10,
+          "minute": 149,
+          "scripts": [
+            "tragedy.js",
+            "FishBot_v0_5_3.js"
+          ],
+          "journal": "62ab370dc98cd778f32d110ff49edc6a28df3a023ef7264edcfd6eba8a291567",
+          "report": "cee43e2e40abe6ce2081a7fbc3106f7832f471bc0fcc78773cbc88504c6e3758"
+        }
+      ]
+    }
+  },
+  "script": "f61385b91c6e3af15e0b01fedc61a4181da1a28cbf5ea4678b8d1850230d77eb",
+  "lab_script": "04b2f794f08afcadad679a9fd2258e51cae341fe5c21680756b71e10612f1230",
+  "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd"
+}

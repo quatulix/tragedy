@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 
-function fixture() {
+function fixture(style) {
     const calls = [], completed = new Set(), allowed = new Set(["Body1REC","wheeled01","MG1Mk1","Spade1Mk1"]);
     const view = {droids:[],structs:[],contacts:[],oil:[],techs:[],templates:[],now:1000,width:72,height:72,
         home:{x:12,y:12},power:1300,queued:0};
@@ -16,6 +16,7 @@ function fixture() {
     for (const id of ["FACTORY","RESEARCH_LAB","HQ","POWER_GEN","RESOURCE_EXTRACTOR","VTOL_FACTORY",
         "REPAIR_FACILITY","REARM_PAD","DEFENSE","CYBORG_FACTORY","DROID_CONSTRUCT","DROID_SENSOR",
         "DORDER_BUILD","BUILT"]) api[id]=id;
+    if (style) Object.assign(api,{TR_STYLE:style,TR_FIXED:false});
     const context = vm.createContext(api);
     for (const name of ["rules","economy"]) {
         vm.runInContext(fs.readFileSync(path.join(root,"multiplay/skirmish/tragedy",name+".js"),"utf8"),context);
@@ -95,6 +96,53 @@ test("one ambiguous debit across two equal prices frees neither; when both are p
     assert.ok(api.trEconHeld(lab.id) && api.trEconHeld(factory.id));
 });
 
+test("interleaved receipts and orders cannot keep already paid production reserved",()=>{
+    const {api,view,struct}=fixture();
+    const lines=[1,2,3].map(id=>struct(id,"FACTORY",12,12+id*4));
+    view.structs=lines;
+    view.power=330;
+    api.trEconomyFunds(view);
+    function start(line) {
+        const job={key:"p"+line.id,kind:"produce",priority:0.7};
+        assert.ok(api.trEconSubmit(view,job,line,55));
+        api.trEconomyOrder(job,true);
+        api.trEconomyOrder(job,true); // a redundant notification is not a purchase
+        line.busy=true;
+    }
+    function change(amount) { view.power+=amount;view.now+=100;api.trEconomyFunds(view); }
+    start(lines[0]);
+    start(lines[1]);
+    change(-54);
+    change(25);
+    start(lines[2]);
+    change(-52);
+    assert.deepEqual(Array.from(api.trEconOrders(),o=>o.cost),[55,55,55]);
+    change(25);
+    change(-54);
+    assert.deepEqual(Array.from(api.trEconOrders(),o=>o.cost),[0,0,0]);
+    assert.ok(lines.every(line=>api.trEconHeld(line.id)));
+    assert.equal(api.trEconBudget(view),view.power);
+});
+
+test("unsent and affordable pending jobs survive proof that a larger price was paid",()=>{
+    const {api,view,struct}=fixture();
+    view.structs=[1,2,3].map(id=>struct(id,"FACTORY",12,12+id*4));
+    view.power=400;
+    api.trEconomyFunds(view);
+    for(const line of view.structs) {
+        const job={key:"p"+line.id,kind:"produce",priority:0.7};
+        assert.ok(api.trEconSubmit(view,job,line,[0,100,55,55][line.id]));
+        if(line.id!==3) api.trEconomyOrder(job,true);
+    }
+    view.queued=100;
+    api.trEconomyFunds(view);
+    assert.deepEqual(Array.from(api.trEconOrders(),o=>o.cost),[0,55,55]);
+    view.queued=0;
+    view.power-=100;
+    api.trEconomyFunds(view);
+    assert.equal(api.trEconBudget(view),190);
+});
+
 test("unfinished foundation with positive build progress releases price but retains truck and site",()=>{
     const {api,view,truck,struct}=fixture();
     const unit=truck(1);
@@ -112,6 +160,87 @@ test("unfinished foundation with positive build progress releases price but reta
     assert.equal(api.trLedger.orders.build1.cost,0);
     assert.ok(api.trEconHeld(1));
     assert.equal(api.trEconCount(view,"A0LightFactory"),1);
+});
+
+test("assistance follows progress at the selected foundation and ends when work stops",()=>{
+    for (const end of ["completed", "replaced", "stalled"]) {
+        const {api,view,truck,struct}=fixture();
+        const helper=truck(1);
+        const site=struct(20,"FACTORY",12,12,false);
+        view.droids=[helper];
+        view.structs=[site];
+        const intent={key:"help",kind:"help",target:site.id,x:site.x,y:site.y,priority:1};
+        assert.ok(api.trEconSubmit(view,intent,helper,0));
+        api.trEconomyOrder(intent,true);
+        for (const value of [10,30,50,70]) {
+            view.now+=5000;
+            site.health=value;
+            api.trEconReconcile(view);
+            assert.ok(api.trEconHeld(helper.id), "keep the helper while construction advances");
+        }
+        if (end==="completed") site.status="BUILT";
+        if (end==="replaced") view.structs=[struct(21,"FACTORY",12,12,false)];
+        view.now+=end==="stalled" ? 13000 : 1000;
+        api.trEconReconcile(view);
+        assert.equal(api.trEconHeld(helper.id),false);
+        assert.equal(!!api.trLedger.failures.help,end==="stalled");
+    }
+});
+
+test("two builders pay to accelerate both production lines in sequence",()=>{
+    const {api,view,calls,truck,struct}=fixture("growth");
+    view.droids=[truck(5,12,12),truck(12,13,13)];
+    api.trSite=(view,stat,x,y)=>({x:view.structs.length ? 18 : 12,y:12});
+    api.trEconomyFunds(view);
+    for (let n=0;n<2;++n) {
+        api.trEconomy(view,{needs:{}});
+        const item=calls.find(i=>i.kind==="build" && i.x===(n===0 ? 12 : 18));
+        assert.equal(item.stat,"A0LightFactory");
+        api.trEconomyOrder(item,true);
+        const site=struct(17+n,"FACTORY",item.x,item.y,false);
+        view.structs.push(site);
+        view.now+=1000;
+        api.trEconomy(view,{needs:{}});
+        const helper=calls.find(i=>i.kind==="help" && i.target===site.id);
+        assert.ok(helper);
+        assert.notEqual(helper.actors[0],item.actors[0]);
+        api.trEconomyOrder(helper,true);
+        view.now+=27000;
+        site.status="BUILT";
+        site.busy=true;
+    }
+    assert.equal(calls.filter(i=>i.kind==="build" && i.stat==="A0LightFactory").length,2);
+});
+
+test("factory assistance cannot permanently block work when the first placement fails",()=>{
+    const {api,view,calls,truck}=fixture("growth");
+    view.droids=[truck(5,12,12),truck(12,13,13)];
+    api.trEconomy(view,{needs:{}});
+    const first=calls[0];
+    first.placementRejected=true;
+    api.trEconomyOrder(first,false);
+    // Only the second truck has a clear known alternative. The lead builder
+    // needs to survey a new site after its failed placement.
+    api.trKnownTile=(x,y)=>x===13 && y===13;
+    api.trTerrainAt=()=>0;
+    api.TER_WATER=1; api.TER_CLIFFFACE=2;
+    api.trSite=()=>({x:13,y:13});
+    view.now=9500;
+    api.trEconomy(view,{needs:{}});
+    assert.ok(calls.slice(1).some(i=>i.kind==="build" && i.actors[0]===12));
+    assert.ok(!api.trLedger.orders[first.key]);
+});
+
+test("early survey orders reserve distinct locations but do not assume any oil",()=>{
+    const {api,view,calls,truck}=fixture("growth");
+    Object.assign(view,{width:132,height:118,maxPlayers:3,now:106000});
+    view.droids=[truck(1),truck(2),truck(3)];
+    api.trKnownTile=()=>false;
+    for (const actor of view.droids) assert.ok(api.trEconLongSurvey(view,actor));
+    assert.equal(new Set(calls.map(i=>i.x+","+i.y)).size,3);
+    assert.ok(calls.every(i=>i.kind==="move" && i.x>=0 && i.y>=0 && i.x<view.width && i.y<view.height));
+    assert.equal(view.oil.length,0);
+    assert.equal(api.trEconOil(view,view.droids[0]).length,0);
 });
 
 test("expansion assigns known free oil once and commissions a generator for the pair",()=>{
@@ -300,4 +429,64 @@ test("every research predecessor, topic price and structure price agrees with th
     for(const [id,price] of Object.entries(vm.runInContext("TR_ECON_BUILD_POWER",api))) {
         assert.equal(price,buildings[id].buildPower || 0,id);
     }
+});
+test("an early gun enables production while engineering and damage use separate labs",()=>{
+    const {api,view,struct,calls,completed}=fixture("growth");
+    view.structs=[struct(8,"RESEARCH_LAB",13,13)];
+    view.techs=[{id:"R-Sys-Engineering01",power:37},{id:"R-Wpn-MG1Mk1",power:1}];
+    const plan=()=>api.trEconPaths(view,api.trEconTargets(view,{needs:{}}));
+    api.trEconResearch(view,plan());
+    assert.equal(calls[0].stat,"R-Wpn-MG1Mk1");
+    api.trEconomyOrder(calls[0],true);
+    completed.add(calls[0].stat);
+    view.now+=5000;
+    view.structs.push(struct(9,"RESEARCH_LAB",16,13));
+    view.techs[1]={id:"R-Wpn-MG-Damage01",power:18};
+    api.trEconReconcile(view);
+    api.trEconResearch(view,plan());
+    assert.deepEqual(calls.slice(1).map(o=>o.stat),["R-Sys-Engineering01","R-Wpn-MG-Damage01"]);
+    assert.notEqual(calls[1].actors[0],calls[2].actors[0]);
+});
+test("an idle lab waits briefly for half-tracks but never delays emergency spending",()=>{
+    const {api,view,struct,calls}=fixture("growth");
+    view.structs=[struct(8,"RESEARCH_LAB",13,13),struct(2,"POWER_GEN",9,20),
+        ...[1,2,3].map(i=>struct(10+i,"RESOURCE_EXTRACTOR",18,16+2*i))];
+    view.techs=[{id:"R-Sys-Sensor-Turret01",power:28},{id:"R-Vehicle-Prop-Halftracks",power:37}];
+    view.power=30;
+    view.now=192000;
+    const wait=(defense=0)=>api.trEconNextUpgrade(view,{needs:{defense}});
+    assert.equal(wait(),true);
+    assert.equal(wait(0.9),false);
+    assert.equal(calls.length,0);
+    view.now+=8000;
+    assert.equal(wait(),false);
+    view.power=40;
+    assert.equal(wait(),false);
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].stat,"R-Vehicle-Prop-Halftracks");
+    assert.equal(api.trEconBudget(view),3);
+});
+test("two builders start separate laboratories once both factories are finished",()=>{
+    const {api,view,truck,struct,calls}=fixture("growth");
+    view.now=65000;
+    view.droids=[truck(5,12,12),truck(6,19,15)];
+    view.structs=[struct(21,"FACTORY",8,15),struct(22,"FACTORY",17,10)];
+    assert.equal(api.trEconCrew(view,view.droids[0],view.droids),true);
+    assert.equal(api.trEconCrew(view,view.droids[1],view.droids),true);
+    assert.equal(calls.length,2);
+    assert.ok(calls.every(o=>o.kind==="build" && o.stat==="A0ResearchFacility"));
+    assert.notEqual(calls[0].actors[0],calls[1].actors[0]);
+    assert.ok(Math.hypot(calls[0].x-calls[1].x,calls[0].y-calls[1].y)>3);
+    assert.equal(api.trEconBudget(view),1100);
+});
+
+test("an unaffordable building waits before the site search, a zero-cost well still proceeds",()=>{
+    const {api,view,truck,calls}=fixture("growth");
+    view.power=40;
+    const worker=truck(5);
+    view.droids=[worker];view.oil=[{x:14,y:12}];
+    api.trSite=()=>assert.fail("no site search");
+    assert.equal(api.trEconBuild(view,worker,{stat:"A0LightFactory",priority:0.9}),false);
+    assert.ok(api.trEconBuild(view,worker,{stat:"A0ResourceExtractor",priority:0.9,point:view.oil[0]}));
+    assert.equal(calls[0].stat,"A0ResourceExtractor");
 });

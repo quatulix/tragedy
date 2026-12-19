@@ -1,0 +1,18 @@
+{
+  "registered": "2026-12-19T02:35:31.749374+00:00",
+  "name": "quay-repeat",
+  "purpose": "Independent paired replication after screening and 14 native checks. Do not select rounds or reuse screening games.",
+  "archive_sha256": {
+    "origin": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1",
+    "quay": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1"
+  },
+  "rounds": 3,
+  "games_per_arm_per_round": 28,
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "roster": "All seven official opponents, Medium, both seats, 30 min, regularized Elo model in this tree, frozen 84 stock games from origin.json",
+  "primary": "Paired mean rating difference across rounds, game-point gains on the complete panel, disclose individual rounds and splits. Descriptive clustered 95% resampling by same map, opponent, and starting position. Raw difference per round, no historical merge.",
+  "extra": "Recheck the outcome on two additional maps with simultaneous slot and seat swaps in follow-up. At final selection, repeat independently without any discovery games."
+}

@@ -1,0 +1,26 @@
+{
+  "scenario": "traffic",
+  "engine": "4.7.0",
+  "map": "Gamma",
+  "productionTreeSHA256": "3a0286835b98e50fafa7f34bc06ade16243ef34b4b69cdaf5110f15036ed3a27",
+  "evidence": {
+    "vehicles": 12,
+    "initialTiles": 1,
+    "order": "scout",
+    "destination": [
+      6,
+      94
+    ],
+    "cameraInputs": 8,
+    "orderMs": 4302,
+    "selectionAndOrderInputs": 13,
+    "allEightTilesAwayMs": 21602,
+    "totalInputs": 20
+  },
+  "inputs": {
+    "gestures": 20,
+    "peak_second": 10,
+    "peak_minute": 20
+  },
+  "releasePackageSHA256": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1"
+}

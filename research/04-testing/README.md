@@ -2,6 +2,17 @@
 
 Start by testing a new TRAGEDY build against a known bot in a local duel. This directory contains a runnable setup, the observer script and measurements from two actual Warzone 2100 **4.7.0** matches. Both configurations use the original multiplayer rules, tech level 1, no starting bases, medium power, fixed opposing teams and no Scavengers.
 
+## League comparisons on another engine build
+
+Use the [league runner](../../tools/run_elo.py) with `--no-history` for experiments or when the game's executable differs from the one used for the standard Elo history. This option keeps the same result validation, ratings and chart. It skips the history entry for that invocation. Include it again with `--resume` or `--score`.
+
+```sh
+python tools/run_elo.py --no-history --package before.wz --output reference.json
+python tools/run_elo.py --no-history --reuse-stock reference.json --package after.wz --output candidate.json
+```
+
+The first command plays 112 games. The second keeps the 84 stock pairings and plays the 28 TRAGEDY games again. The engine, observer, maps, opponent scripts, difficulty and time limit must match. Retain the package hashes, and report repeated rounds separately from screening games.
+
 ## Automated match series
 
 To run TRAGEDY, pass `--bot-a tragedy.js --mod dist/TRAGEDY.wz --difficulty Medium`. The runner checks each slot's difficulty and audits TRAGEDY's input history. Use `--scenario` for another local scenario, `--bases` and `--tech` to change starting conditions, and `--map-file` to copy another map package into the isolated profile. [Scenarios](../../tests/scenarios/) · [Independent input window checks](audit_inputs.py)

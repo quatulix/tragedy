@@ -1,0 +1,12 @@
+code,body,propulsion,turret,cost
+g,Body1REC,HalfTrack,MG1Mk1,62
+m,Body1REC,HalfTrack,MG2Mk1,77
+t,Body1REC,HalfTrack,MG3Mk1,102
+c,Body1REC,HalfTrack,Cannon1Mk1,127
+r,Body1REC,HalfTrack,Rocket-Pod,122
+f,Body1REC,HalfTrack,Flame1Mk1,112
+M,Body5REC,HalfTrack,MG2Mk1,105
+T,Body5REC,HalfTrack,MG3Mk1,130
+C,Body5REC,HalfTrack,Cannon1Mk1,155
+gw,Body1REC,wheeled01,MG1Mk1,55
+mw,Body1REC,wheeled01,MG2Mk1,70
