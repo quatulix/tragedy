@@ -136,6 +136,8 @@ function trWitnessMask(witnesses, camera) {
                 const tile=MapTiles[cell.y][cell.x];
                 trSurvey.terrain[cell.key]=tile.terrainType;
                 trSurvey.heights[cell.key]=tile.height;
+                if (trLens.sites && trLens.sites.ground===trSurvey.terrain)
+                    trLens.sites.points.push({x:cell.x,y:cell.y,key:cell.key});
             }
         }
     }
@@ -302,6 +304,33 @@ function trBlockSite(stat, x, y) {
     trLens.blocked[stat + "/" + trCell(x, y)] = gameTime + 30000;
     if (trLens.cache && trLens.cache.siteChoices) trLens.cache.siteChoices.clear();
 }
+// The engine anchors even widths on the south-east tile of the central
+// square. Skirmish factories and labs need a full tile of clearance.
+function trStructureSpan(s) {
+    if (s.stattype===FACTORY || s.stattype===VTOL_FACTORY ||
+            (typeof REPAIR_FACILITY!=="undefined" && s.stattype===REPAIR_FACILITY)) return 3;
+    if ([CYBORG_FACTORY,HQ,RESEARCH_LAB,POWER_GEN].includes(s.stattype)) return 2;
+    return 1;
+}
+function trFootprintConflict(x,y,span,p,size) {
+    const x0=x-Math.floor(span/2),y0=y-Math.floor(span/2);
+    const u=p.x-Math.floor(size/2),v=p.y-Math.floor(size/2);
+    return x0<=u+size && u<=x0+span && y0<=v+size && v<=y0+span;
+}
+// Keep the first-observation order for distance ties. The survey is
+// append-only between loads. Rebuild the transient list from saved keys
+// after a load or a replacement of the terrain record.
+function trSurveyedSites() {
+    if (!trLens.sites || trLens.sites.ground!==trSurvey.terrain) {
+        const points=[];
+        for (const k of Object.keys(trSurvey.terrain)) {
+            const pair=k.split(",");
+            points.push({x:Number(pair[0]),y:Number(pair[1]),key:k});
+        }
+        trLens.sites={ground:trSurvey.terrain,points:points};
+    }
+    return trLens.sites.points;
+}
 function trSite(view, stat, nearX, nearY) {
     // Several builders often ask about the same base site during a single view.
     const cache=view===trLens.cache ? (view.siteChoices || (view.siteChoices=new Map())) : null;
@@ -313,13 +342,16 @@ function trSite(view, stat, nearX, nearY) {
     const sizes = {"A0LightFactory": 3, "A0VTolFactory1": 3, "A0ResearchFacility": 2, "A0PowerGenerator": 2,
                    "A0CommandCentre": 2, "A0CyborgFactory": 2, "A0RepairCentre3": 3};
     const span = sizes[stat] || 1;
-    for (const k of Object.keys(trSurvey.terrain)) {
-        const pair = k.split(","), x = Number(pair[0]), y = Number(pair[1]);
+    for (const cell of trSurveyedSites()) {
+        const k=cell.key, x=cell.x, y=cell.y;
         const score = (x - nearX) * (x - nearX) + (y - nearY) * (y - nearY);
         if (score >= bestScore || x < 3 || y < 3 || x >= view.width - 3 || y >= view.height - 3) continue;
         if (trLens.blocked[stat + "/" + k] > view.now) continue;
         let clear = true;
         const offset = Math.floor(span / 2);
+        // A remembered well takes one tile, even before a derrick exists.
+        // Never probe the terrain or an occupied tile to score a candidate.
+        if (span>1 && view.oil && view.oil.some(p=>trFootprintConflict(x,y,span,p,1))) continue;
         for (let dy = -offset; dy < span - offset; ++dy) {
             for (let dx = -offset; dx < span - offset; ++dx) {
                 const terrain = trTerrainAt(x + dx, y + dy);
@@ -329,7 +361,7 @@ function trSite(view, stat, nearX, nearY) {
                 if (terrain === TER_WATER || terrain === TER_CLIFFFACE || trSurvey.oil[trCell(x+dx,y+dy)]) clear = false;
             }
         }
-        if (!clear || view.structs.some(s => Math.abs(x-s.x) < offset+2 && Math.abs(y-s.y) < offset+2)) continue;
+        if (!clear || view.structs.some(s => trFootprintConflict(x,y,span,s,trStructureSpan(s)))) continue;
         bestScore = score;
         best = {x: x, y: y};
     }

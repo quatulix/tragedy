@@ -15,6 +15,8 @@ function trTacticsCanIssue(intent, now) {
     if (intent.key.startsWith("tac/group") && intent.actors.some(id=>
         (m.hurt[id] && m.hurt[id].ground) || m.parked[id]!=null)) return false;
     if (intent.kind!=="attack" && intent.kind!=="scout" && !intent.advance) return true;
+    if (m.focusUntil && (intent.key.startsWith("tac/groupWave/") || intent.key.startsWith("tac/groupSweep/")) &&
+            intent.actors.some(id=>m.focusUntil[id]>now)) return false;
     const locks=m.launchAfter || {};
     return !intent.actors.some(id=>locks[id]>now);
 }
@@ -34,6 +36,17 @@ function trTacticsOrder(intent, ok) {
     const m=trTacticalMemory, request=m.pending[key];
     delete m.pending[key];
     if (!request) return;
+    if (m.wave && key.startsWith("tac/groupWave/")) {
+        // A queue entry can be displaced or cancelled. Mark the recipients
+        // of a location order only after the motor confirms its final input.
+        const retry=m.wave.retry || (m.wave.retry={});
+        for (const id of intent.actors) {
+            if (ok) {
+                m.wave.sent[id]={x:intent.x,y:intent.y,time:m.now,relief:!!request.relief};
+                delete retry[id];
+            } else retry[id]=m.now+2000;
+        }
+    }
     if (!ok) {
         // Repeated failed location commands can strand an entire squad while
         // the motor keeps retrying a long selection. An expired target ticket
@@ -919,6 +932,225 @@ function trRegionClaim(view,groups,held,claims,strategy) {
     dump("TRREGION "+JSON.stringify({t:now,style:style,key:best.key,x:best.x,y:best.y}));
 }
 
+// When a large army has little opposition in its own area, let a few
+// independent vehicles survey widely spaced cells. A visit records only
+// friendly travel. It never certifies that a tile is empty.
+function trWideSearch(view,army) {
+    const m=trTacticalMemory, now=view.now, alarms=view.alarms || [];
+    if (!m.sweep && (army.length<28 || now<600000)) return army;
+    const state=m.sweep || (m.sweep={trips:{},seen:{},skip:{},next:0,sample:0});
+    const booked=state.trips, count=army.length;
+    const danger=alarms.some(p=>now-p.time<=12000 && trDistance(p,view.home)<22);
+    const quiet=!alarms.some(p=>now-p.time<=9000);
+    const active=!danger && count>=28 && (count>=48 || now>=840000 && quiet);
+    if (!active && (danger || count<22)) {
+        state.trips={};
+        return army;
+    }
+    const units={};
+    for (const d of army) units[d.id]=d;
+    const cols=Math.max(2,Math.ceil(view.width/11)), rows=Math.max(2,Math.ceil(view.height/11));
+    function center(c,r) {
+        return {x:Math.floor((c+0.5)*view.width/cols),y:Math.floor((r+0.5)*view.height/rows)};
+    }
+    if (now>=state.sample) {
+        state.sample=now+3500;
+        for (const d of army) {
+            const p=center(Math.floor(d.x*cols/view.width),Math.floor(d.y*rows/view.height));
+            if (trDistance(d,p)<6) state.seen[trTileKey(p)]=now;
+        }
+    }
+    for (const id of Object.keys(booked)) {
+        const d=units[id], trip=booked[id], key="tac/groupSweep/"+id;
+        if (!d) { delete booked[id];continue; }
+        if (m.pending[key]) continue;
+        const result=m.orders[key];
+        if (result && result.time>=trip.start && result.attempts) {
+            delete booked[id];state.skip[id]=now+8000;continue;
+        }
+        const distance=trDistance(d,trip);
+        if (distance<trip.best-1) { trip.best=distance;trip.moved=now; }
+        if (distance<=4 || now-trip.moved>21000 || now-trip.start>105000) {
+            if (distance<=4) state.seen[trTileKey(trip)]=now;
+            else state.skip[trTileKey(trip)]=now+80000;
+            delete booked[id];
+        }
+    }
+    const busy=Object.values(booked);
+    const budget=Math.min(19,Math.floor(count*(quiet?0.27:0.14)));
+    if (active && now>=state.next && busy.length<budget) {
+        state.next=now+1400;
+        const reserved=new Set();
+        for (const key of Object.keys(m.pending)) for (const id of m.pending[key].actors) reserved.add(id);
+        const candidates=army.filter(d=>!booked[d.id] && !reserved.has(d.id) && d.health>=70 &&
+            !(m.launchAfter[d.id]>now || state.skip[d.id]>now) &&
+            !alarms.some(a=>a.id===d.id && now-a.time<5000));
+        candidates.sort((a,b)=>Number(a.order===DORDER_SCOUT)-Number(b.order===DORDER_SCOUT) ||
+            trDistance(b,view.home)-trDistance(a,view.home));
+        const scout=candidates.find(d=>!view.droids.some(o=>o.id!==d.id && o.x===d.x && o.y===d.y));
+        if (scout) {
+            let best=null, cost=Infinity;
+            for (let r=0;r<rows;++r) for (let c=0;c<cols;++c) {
+                const p=center(c,r), key=trTileKey(p);
+                if (state.skip[key]>now || busy.some(q=>trDistance(q,p)<13)) continue;
+                const d=trDistance(scout,p);
+                if (d<8 || trDistance(view.home,p)<14) continue;
+                const type=trTerrainClass(p.x,p.y);
+                if (type==="cliff" || type==="water" && !trIsHover(scout)) continue;
+                const score=d+Math.max(0,125000-(now-(state.seen[key] || 0)))/650;
+                if (score<cost) { best=p;cost=score; }
+            }
+            if (best && trTacticalIntent(view,"groupSweep/"+scout.id,"scout",[scout],best,null,0.77,9000))
+                booked[scout.id]={x:best.x,y:best.y,start:now,moved:now,best:trDistance(scout,best)};
+        }
+    }
+    return army.filter(u=>!booked[u.id]);
+}
+
+// A scout wave is a location order. Hand units near an identified
+// target to the squad planner, which can coordinate distinct movement
+// speeds and only attack a currently valid optical ticket. Keep the
+// formation for a few seconds if the camera turns away.
+function trWaveAssignments(view) {
+    const m=trTacticalMemory, now=view.now;
+    const until=m.focusUntil || (m.focusUntil={});
+    const present=new Set(view.droids.map(u=>u.id));
+    for (const id of Object.keys(until)) {
+        if (until[id]<=now || !present.has(Number(id))) delete until[id];
+    }
+    for (const u of view.droids) {
+        if (trOwnRole(u)!=="combat") continue;
+        if (view.contacts.some(c=>trDistance(c,u)<=24 && c.role!=="vtol")) until[u.id]=now+8000;
+    }
+    return until;
+}
+
+// The motor cannot click through a stack. Give everyone on a shared
+// tile the same order, or leave it alone. For distinct tiles the motor
+// can still use a drag, individual paid selections or a control group.
+function trWaveGroup(view,available,goal) {
+    const cells=new Map(), ready=new Set(available.map(u=>u.id));
+    for (const u of view.droids) {
+        const key=trTileKey(u);
+        if (!cells.has(key)) cells.set(key,[]);
+        cells.get(key).push(u);
+    }
+    const candidates=available.filter(u=>{
+        const occupants=cells.get(trTileKey(u));
+        return occupants && occupants.every(q=>ready.has(q.id));
+    });
+    const leader=trNearest(candidates,goal);
+    if (!leader) return [];
+    const peers=cells.get(trTileKey(leader));
+    if (peers.length>1) return peers;
+    return candidates.filter(u=>Math.abs(leader.x-u.x)<=4 && Math.abs(leader.y-u.y)<=3 &&
+        cells.get(trTileKey(u)).length===1).slice(0,7);
+}
+
+// A failed route can return the group to guard even after a successful
+// click. Before repeating that same far-away destination, try an inland
+// waypoint. No failed movement is treated as a sighting or a terrain fact.
+function trWaveInland(view,command,units,goal) {
+    if (goal.relief || units.length<2 || !units.every(u=>{
+        const prior=command.sent[u.id];
+        return prior && !prior.relief && view.now-prior.time>=4700 &&
+            trDistance(prior,goal)<4 && trDistance(u,goal)>18 && u.order!==DORDER_SCOUT &&
+            !(view.alarms || []).some(a=>view.now-a.time<6000 && trDistance(a,u)<10) &&
+            !(view.blips || []).some(b=>trDistance(b,u)<12);
+    })) return null;
+    const center=trCenter(units);
+    const middle={x:(view.width-1)/2,y:(view.height-1)/2};
+    const target={x:Math.round(1.13*middle.x-0.13*view.home.x),
+        y:Math.round(1.13*middle.y-0.13*view.home.y)};
+    if (trDistance(target,center)<10 || trDistance(target,goal)<12) return null;
+    const kind=trTerrainClass(target.x,target.y);
+    return kind==="water" || kind==="cliff" ? null : target;
+}
+
+// Allocate new/recovered ground vehicles to a common attack-move. Let the
+// engine fight on the way instead of resetting every moving formation.
+// Only a fresh alarm in our own base can recall a marching wave.
+function trWave(view, army) {
+    if (!army.length) return;
+    const m=trTacticalMemory, now=view.now, home=view.home;
+    const marks=view.blips || [], alarms=(view.alarms || []).filter(a=>now-a.time<6000);
+    const command=m.wave || (m.wave={visits:{}, sent:{}, staging:now});
+    if (!command.retry) command.retry={};
+    const owned=new Set(army.map(u=>u.id));
+    for (const record of [command.sent,command.retry])
+        for (const id of Object.keys(record)) if (!owned.has(Number(id))) delete record[id];
+    for (const id of Object.keys(command.visits)) if (now>command.visits[id]) delete command.visits[id];
+
+    const attack=alarms.filter(a=>trDistance(home,a)<16).sort((a,b)=>b.time-a.time)[0];
+    const current=command.goal;
+    if (current) {
+        const d=army.map(u=>trDistance(u,current)).sort((a,b)=>a-b);
+        const progress=d[Math.min(2,d.length-1)];
+        if (progress<current.best-1) { current.best=progress; current.moved=now; }
+        if (current.best<6 && !current.arrived) current.arrived=now;
+        if ((current.arrived && now-current.arrived>=6000) || now-current.moved>27000 ||
+                now-current.started>85000 || (current.relief && !attack && now-current.started>=13000)) {
+            command.visits[trTileKey(current)]=now+50000;
+            delete command.goal;
+        }
+    }
+    const relief=!!attack;
+    if (!command.goal || relief && !command.goal.relief || now>=command.goal.review) {
+        const center=trCenter(army);
+        let point=null,score=-Infinity;
+        function consider(p,v) {
+            if (!p || command.visits[trTileKey(p)] || trDistance(home,p)<8) return;
+            const kind=trTerrainClass(p.x,p.y);
+            if (kind==="cliff" || kind==="water") return;
+            const value=v-0.42*trDistance(p,center)+(current && trDistance(p,current)<10 ? 18 : 0);
+            if (value>score) {score=value;point=p;}
+        }
+        // A public board rotation or reflection only suggests a place to
+        // investigate. The order never names an enemy object.
+        for (const p of trStartHypotheses(view)) consider(p,50);
+        if (!point) for (const p of trScoutPoints(view)) if (trDistance(p,home)>24) consider(p,10);
+        for (const p of alarms) consider(p,78);
+        for (const p of marks) {
+            let count=0;
+            for (const q of marks) if (trDistance(p,q)<12 && ++count===5) break;
+            consider(p,86+9*count);
+        }
+        for (const p of Object.values(m.observedSites)) if (["hq","factory","lab","cyborgfactory"].includes(p.role))
+            consider(p,170-(now-p.last)/2000);
+        if (attack) point=attack;
+        if (point) {
+            if (command.goal && current.relief===relief && trDistance(point,current)<8) current.review=now+12000;
+            else command.goal={x:point.x,y:point.y,relief:relief,started:now,review:now+12000,moved:now,best:view.width+view.height};
+        }
+    }
+    const goal=command.goal;
+    if (!goal) return;
+    const engaged=army.some(u=>trDistance(home,u)>23);
+    if (!goal.relief && !engaged && !marks.some(p=>trDistance(p,home)<22) &&
+            army.length<5 && now-command.staging<65000) return;
+    const waiting=new Set();
+    for (const k of Object.keys(m.pending)) if (k.startsWith("tac/groupWave/"))
+        for (const id of m.pending[k].actors) waiting.add(id);
+    const available=army.filter(u=>{
+        if (waiting.has(u.id) || command.retry[u.id]>now || m.launchAfter[u.id]>now ||
+                trDistance(u,goal)<4) return false;
+        const last=command.sent[u.id], age=last ? now-last.time : Infinity;
+        if (!last || goal.relief && !last.relief && age>1400) return true;
+        if (age<4700 || (u.order===DORDER_SCOUT && (age<27000 || trDistance(last,goal)<9))) return false;
+        return !alarms.some(a=>a.id===u.id && now-a.time<3000);
+    });
+    const units=available.length ? trWaveGroup(view,available,goal) : [];
+    if (units.length) {
+        const key="groupWave/"+units[0].id;
+        const route=trWaveInland(view,command,units,goal) || goal;
+        if (trTacticalIntent(view,key,"scout",units,route,null,goal.relief?0.93:0.74,5500)) {
+            m.pending["tac/"+key].relief=goal.relief;
+        }
+    }
+    const witness=trNearest(army,goal);
+    if (trDistance(witness,goal)<13) trTacticalLook(view,witness,0.51);
+}
+
 function trTactics(view,strategy) {
     const m=trTacticalMemory, now=view.now;
     const style=trRegionalStyle(strategy);
@@ -944,13 +1176,18 @@ function trTactics(view,strategy) {
     for (const key of Object.keys(m.observedSites)) if (now-m.observedSites[key].last>180000) delete m.observedSites[key];
     const repairs=view.structs.filter(s=>trStructureRole(s)==="repair" && trBorn(s));
     const pads=view.structs.filter(s=>trStructureRole(s)==="pad" && trBorn(s));
-    const army=[], sensors=[], indirect=[], mechanics=[], reservations={};
+    const army=[], sensors=[], indirect=[], mechanics=[], reservations={}, wave=[];
+    const waves=strategy.style && typeof TR_STYLE!=="undefined" && TR_STYLE==="growth" && !TR_FIXED;
+    const aim=waves ? trWaveAssignments(view) : {};
     for (const d of view.droids) {
         const role=trOwnRole(d);
-        if (trWithdraw(view,d,repairs)) continue;
+        const joins=waves && role==="combat" && d.canHitGround!==false && !aim[d.id] &&
+            !(m.launchAfter[d.id]>now);
+        if ((!joins || repairs.length || m.hurt[d.id]) && trWithdraw(view,d,repairs)) continue;
         if (role==="vtol" && trServiceAircraft(view,d,pads,reservations)) continue;
         if (typeof trReconAssigned==="function" && trReconAssigned(d.id)) continue;
-        if (role==="sensor") sensors.push(d);
+        if (joins) wave.push(d);
+        else if (role==="sensor") sensors.push(d);
         else if (role==="mechanic") mechanics.push(d);
         else if (role==="indirect") indirect.push(d);
         else if (trFightRole(role)) army.push(d);
@@ -964,6 +1201,7 @@ function trTactics(view,strategy) {
         if (sensor) trTacticalIntent(view,"unit/"+d.id,"support",[d],sensor,sensor.id,0.66,45000);
         else army.push(d);
     }
+    if (wave.length) trWave(view,trWideSearch(view,wave));
     const groups=trFormGroups(view,army), held=new Set();
     trTrimSquadState(groups);
     const activeFronts=(strategy.fronts || []).filter(f=>f.risk>0 && f.deadline<=now+20000).sort((a,b)=>b.risk-a.risk);
@@ -1072,7 +1310,7 @@ function trTactics(view,strategy) {
         if (trDistance(sensor,p)>4) trTacticalIntent(view,"unit/"+sensor.id,"scout",[sensor],p,null,0.59,8500);
     }
     // Early economy can scout with trucks; look at a stationary one long enough for optical proof.
-    if (!army.length && now>=4000) {
+    if (!army.length && !wave.length && now>=4000) {
         const witnesses=view.droids.filter(u=>trOwnRole(u)==="truck").sort((a,b)=>trDistance(b,view.home)-trDistance(a,view.home));
         if (witnesses.length) trTacticalLook(view,witnesses[0],0.46);
     }

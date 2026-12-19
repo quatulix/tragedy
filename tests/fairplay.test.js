@@ -612,3 +612,40 @@ test("an alarm during selection cancels only an advance and preserves its paid i
         }
     }
 });
+test("an even-sized foundation uses the correct asymmetric gap next to an existing factory",()=>{
+    const s=stock(), a=s.engine;
+    s.buildings.push(s.building(11,a.FACTORY,15,15));
+    const view=s.tick(0);
+    // The factory occupies 14..16. An east lab at x=18 would occupy 17..18,
+    // a west lab at x=12 occupies 11..12 and leaves the required gap.
+    a.trSurvey.terrain={"18,15":0,"19,15":0,"12,15":0};
+    a.structureCanFit=()=>assert.fail("no placement probes while scoring");
+    assert.equal(a.trSite(view,"A0ResearchFacility",18,15).x,19);
+    assert.equal(a.trSite(view,"A0ResearchFacility",12,15).x,12);
+    assert.equal(a.trSite(view,"A0LightFactory",18,15).x,19);
+});
+
+test("a known oil marker rules out a touching factory even before a derrick exists",()=>{
+    const s=stock(), a=s.engine;
+    const view=s.tick(0);
+    a.trSurvey.terrain={"15,15":0,"16,15":0};
+    view.oil=[{x:13,y:15}];
+    assert.equal(a.trSite(view,"A0LightFactory",15,15).x,16);
+});
+
+test("site searches follow newly surveyed ground and a restored survey with the same size",()=>{
+    const s=stock(), a=s.engine;
+    s.own.push(s.unit(10,11,11));
+    const first=s.tick(0);
+    const before=a.trSite(first,"A0ResearchFacility",19,18);
+    assert.deepEqual([before.x,before.y],[12,12]);
+    s.own[0].x=18;s.own[0].y=17;
+    const later=s.tick(100);
+    const after=a.trSite(later,"A0ResearchFacility",19,18);
+    assert.deepEqual([after.x,after.y],[19,18]);
+    a.trSurvey.terrain={"6,7":0,"8,7":0,"6,8":0,"8,8":0,"6,9":0,"8,9":0,"6,10":0,"8,10":0};
+    s.own.length=0;
+    const restored=a.trSite(s.tick(200),"A0ResearchFacility",7,8);
+    assert.deepEqual([restored.x,restored.y],[6,8]);
+    assert.equal(s.calls.length,0);
+});
