@@ -1,0 +1,1660 @@
+{
+  "settings": {
+    "engine_sha256": "a7bc278c5999bbf39045c1d7a897bebf9fce3d766b30434e8903b2cc7e13194d",
+    "version": "4.7.0",
+    "bots": {
+      "TRAGEDY": "tragedy.js",
+      "BoneCrusher!": "bonecrusher/bonecrusher.js",
+      "Cobra": "Cobra.js",
+      "NullBot": "nb_generic.js",
+      "Hover AI": "nb_hover.js",
+      "Turtle AI": "nb_turtle.js",
+      "Nexus": "nexus.js",
+      "SemperFi": "semperfi.js"
+    },
+    "difficulty": "Medium",
+    "limit_minutes": 30,
+    "maps": [
+      {
+        "name": "Gamma Stock 1v1",
+        "map": "Gamma",
+        "maxPlayers": 3,
+        "alliances": 2,
+        "techLevel": 1,
+        "bases": 1,
+        "powerLevel": 1,
+        "scavengers": 0
+      },
+      {
+        "name": "monocot",
+        "map": "Monocot",
+        "maxPlayers": 3,
+        "alliances": 2,
+        "techLevel": 1,
+        "bases": 1,
+        "powerLevel": 1,
+        "scavengers": 0
+      }
+    ],
+    "observer_sha256": "d9e268d584049e4639140f8ceae4fe541b032b4435901ea4679c8a2805d2490d"
+  },
+  "date": "2026-12-19",
+  "tragedy_sha256": "ac8c3eaa18fcc11d1dfcb8b55b7b211f07e1c9bb8fac361090359a033eea79a4",
+  "reference": "elo-reference-1680.json",
+  "reference_sha256": "9bc6716847c8ace910383ea8be575ab944676eee04afe499f2674457f1793612",
+  "reference_games": 1680,
+  "model": {
+    "scale": 400,
+    "mean": 1500,
+    "prior_sd": 300,
+    "method": "regularized batch Elo"
+  },
+  "games": [
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "BoneCrusher!",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1122.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 41,
+          "droids_built": 58,
+          "research": 31,
+          "oil": 8,
+          "audit": {
+            "gestures": 3004,
+            "peak_second": 10,
+            "peak_minute": 257,
+            "accepted": {
+              "build": 82,
+              "help": 13,
+              "move": 209,
+              "produce": 60,
+              "look": 80,
+              "research": 32,
+              "scout": 175,
+              "hold": 4
+            },
+            "rejected": {
+              "build": 28,
+              "scout": 1
+            },
+            "peak_droids": 20,
+            "known_oil": 18,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 52,
+          "droids_built": 93,
+          "research": 38,
+          "oil": 19
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "BoneCrusher!",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1446.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 55,
+          "droids_built": 94,
+          "research": 34,
+          "oil": 4,
+          "audit": {
+            "gestures": 3842,
+            "peak_second": 10,
+            "peak_minute": 266,
+            "accepted": {
+              "move": 237,
+              "build": 61,
+              "help": 11,
+              "produce": 97,
+              "look": 141,
+              "research": 33,
+              "scout": 267,
+              "hold": 6
+            },
+            "rejected": {
+              "build": 37,
+              "scout": 1
+            },
+            "peak_droids": 23,
+            "known_oil": 17,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 96,
+          "droids_built": 104,
+          "research": 49,
+          "oil": 23
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Cobra",
+      "leg": 1,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 70,
+          "droids_built": 152,
+          "research": 53,
+          "oil": 23,
+          "audit": {
+            "gestures": 6745,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "build": 78,
+              "help": 9,
+              "move": 207,
+              "produce": 155,
+              "look": 94,
+              "research": 53,
+              "scout": 620,
+              "hold": 4,
+              "repair": 105
+            },
+            "rejected": {
+              "build": 25,
+              "scout": 6
+            },
+            "peak_droids": 95,
+            "known_oil": 23,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 58,
+          "droids_built": 71,
+          "research": 56,
+          "oil": 4
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Cobra",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 825.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 18,
+          "droids_built": 39,
+          "research": 19,
+          "oil": 8,
+          "audit": {
+            "gestures": 1953,
+            "peak_second": 10,
+            "peak_minute": 248,
+            "accepted": {
+              "move": 142,
+              "build": 45,
+              "help": 12,
+              "produce": 41,
+              "look": 64,
+              "research": 20,
+              "scout": 87,
+              "hold": 2
+            },
+            "rejected": {
+              "build": 41
+            },
+            "peak_droids": 17,
+            "known_oil": 15,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 40,
+          "droids_built": 48,
+          "research": 36,
+          "oil": 19
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "NullBot",
+      "leg": 1,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 46,
+          "droids_built": 122,
+          "research": 49,
+          "oil": 12,
+          "audit": {
+            "gestures": 6773,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "build": 138,
+              "help": 18,
+              "move": 249,
+              "produce": 124,
+              "look": 38,
+              "research": 47,
+              "scout": 407,
+              "hold": 2,
+              "repair": 107
+            },
+            "rejected": {
+              "build": 84,
+              "scout": 7
+            },
+            "peak_droids": 92,
+            "known_oil": 19,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 27,
+          "droids_built": 71,
+          "research": 51,
+          "oil": 10
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "NullBot",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1398.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 42,
+          "droids_built": 97,
+          "research": 44,
+          "oil": 21,
+          "audit": {
+            "gestures": 5354,
+            "peak_second": 10,
+            "peak_minute": 295,
+            "accepted": {
+              "move": 225,
+              "build": 94,
+              "help": 12,
+              "produce": 98,
+              "look": 86,
+              "research": 45,
+              "scout": 500,
+              "hold": 15
+            },
+            "rejected": {
+              "build": 44,
+              "scout": 3
+            },
+            "peak_droids": 69,
+            "known_oil": 26,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 22,
+          "droids_built": 41,
+          "research": 29,
+          "oil": 1
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Hover AI",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1158.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 23,
+          "droids_built": 91,
+          "research": 34,
+          "oil": 21,
+          "audit": {
+            "gestures": 4374,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "build": 84,
+              "help": 15,
+              "move": 150,
+              "produce": 93,
+              "look": 44,
+              "research": 35,
+              "scout": 455,
+              "hold": 1
+            },
+            "rejected": {
+              "scout": 2,
+              "build": 14
+            },
+            "peak_droids": 65,
+            "known_oil": 22,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 27,
+          "droids_built": 21,
+          "research": 36,
+          "oil": 5
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Hover AI",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 480.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 5,
+          "droids_built": 25,
+          "research": 10,
+          "oil": 21,
+          "audit": {
+            "gestures": 1321,
+            "peak_second": 10,
+            "peak_minute": 252,
+            "accepted": {
+              "move": 100,
+              "build": 39,
+              "help": 8,
+              "produce": 27,
+              "look": 33,
+              "research": 10,
+              "scout": 68,
+              "hold": 4
+            },
+            "rejected": {
+              "build": 1,
+              "scout": 1,
+              "move": 1
+            },
+            "peak_droids": 26,
+            "known_oil": 21,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 0,
+          "droids_built": 3,
+          "research": 18,
+          "oil": 4
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Turtle AI",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 900.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 18,
+          "droids_built": 59,
+          "research": 25,
+          "oil": 21,
+          "audit": {
+            "gestures": 3013,
+            "peak_second": 10,
+            "peak_minute": 279,
+            "accepted": {
+              "build": 89,
+              "help": 11,
+              "move": 139,
+              "produce": 61,
+              "look": 69,
+              "research": 26,
+              "scout": 200,
+              "hold": 3,
+              "attack": 3
+            },
+            "rejected": {
+              "build": 17,
+              "scout": 2
+            },
+            "peak_droids": 44,
+            "known_oil": 21,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 17,
+          "droids_built": 16,
+          "research": 22,
+          "oil": 6
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Turtle AI",
+      "leg": 2,
+      "score": 0.5,
+      "status": "game_timeout",
+      "seconds": 1800.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "contender",
+          "kills": 27,
+          "droids_built": 157,
+          "research": 46,
+          "oil": 19,
+          "audit": {
+            "gestures": 7027,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "move": 277,
+              "build": 148,
+              "help": 10,
+              "produce": 160,
+              "look": 84,
+              "research": 46,
+              "scout": 687,
+              "hold": 2
+            },
+            "rejected": {
+              "build": 46
+            },
+            "peak_droids": 104,
+            "known_oil": 22,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "contender",
+          "kills": 56,
+          "droids_built": 36,
+          "research": 55,
+          "oil": 8
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Nexus",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1647.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 109,
+          "droids_built": 103,
+          "research": 52,
+          "oil": 20,
+          "audit": {
+            "gestures": 7073,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "build": 126,
+              "help": 6,
+              "move": 184,
+              "produce": 105,
+              "look": 53,
+              "research": 53,
+              "scout": 635,
+              "hold": 10,
+              "repair": 39
+            },
+            "rejected": {
+              "build": 118,
+              "scout": 6
+            },
+            "peak_droids": 86,
+            "known_oil": 23,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 17,
+          "droids_built": 108,
+          "research": 38,
+          "oil": 5
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "Nexus",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1266.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 71,
+          "droids_built": 93,
+          "research": 38,
+          "oil": 23,
+          "audit": {
+            "gestures": 5300,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 133,
+              "build": 76,
+              "help": 6,
+              "produce": 96,
+              "look": 45,
+              "research": 39,
+              "scout": 545,
+              "hold": 14,
+              "attack": 1,
+              "repair": 4
+            },
+            "rejected": {
+              "build": 15,
+              "scout": 6
+            },
+            "peak_droids": 87,
+            "known_oil": 24,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 6,
+          "droids_built": 69,
+          "research": 35,
+          "oil": 2
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "SemperFi",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1761.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 50,
+          "droids_built": 112,
+          "research": 42,
+          "oil": 0,
+          "audit": {
+            "gestures": 6312,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "build": 91,
+              "help": 14,
+              "move": 367,
+              "produce": 115,
+              "look": 124,
+              "research": 40,
+              "scout": 391,
+              "hold": 4,
+              "repair": 118
+            },
+            "rejected": {
+              "build": 84,
+              "scout": 4
+            },
+            "peak_droids": 33,
+            "known_oil": 17,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 114,
+          "droids_built": 109,
+          "research": 73,
+          "oil": 23
+        }
+      ]
+    },
+    {
+      "map": "Gamma",
+      "left": "TRAGEDY",
+      "right": "SemperFi",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1200.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 40,
+          "droids_built": 63,
+          "research": 29,
+          "oil": 7,
+          "audit": {
+            "gestures": 3149,
+            "peak_second": 10,
+            "peak_minute": 262,
+            "accepted": {
+              "move": 185,
+              "build": 55,
+              "help": 11,
+              "produce": 64,
+              "look": 114,
+              "research": 30,
+              "scout": 164,
+              "hold": 6,
+              "repair": 26
+            },
+            "rejected": {
+              "build": 76,
+              "scout": 1
+            },
+            "peak_droids": 15,
+            "known_oil": 16,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 65,
+          "droids_built": 88,
+          "research": 50,
+          "oil": 20
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "BoneCrusher!",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1080.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 32,
+          "droids_built": 82,
+          "research": 32,
+          "oil": 18,
+          "audit": {
+            "gestures": 3578,
+            "peak_second": 10,
+            "peak_minute": 298,
+            "accepted": {
+              "move": 129,
+              "build": 86,
+              "look": 91,
+              "help": 6,
+              "produce": 83,
+              "research": 33,
+              "scout": 271,
+              "hold": 4
+            },
+            "rejected": {
+              "build": 54,
+              "scout": 2
+            },
+            "peak_droids": 47,
+            "known_oil": 28,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 37,
+          "droids_built": 46,
+          "research": 23,
+          "oil": 6
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "BoneCrusher!",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1176.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 30,
+          "droids_built": 72,
+          "research": 29,
+          "oil": 2,
+          "audit": {
+            "gestures": 3280,
+            "peak_second": 10,
+            "peak_minute": 278,
+            "accepted": {
+              "move": 197,
+              "build": 51,
+              "help": 12,
+              "produce": 73,
+              "look": 111,
+              "research": 27,
+              "scout": 163,
+              "hold": 8
+            },
+            "rejected": {
+              "build": 86
+            },
+            "peak_droids": 19,
+            "known_oil": 18,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 74,
+          "droids_built": 114,
+          "research": 42,
+          "oil": 27
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Cobra",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1437.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 28,
+          "droids_built": 87,
+          "research": 33,
+          "oil": 1,
+          "audit": {
+            "gestures": 4052,
+            "peak_second": 10,
+            "peak_minute": 254,
+            "accepted": {
+              "move": 180,
+              "build": 72,
+              "look": 124,
+              "help": 19,
+              "produce": 88,
+              "research": 31,
+              "scout": 213,
+              "hold": 8,
+              "repair": 23
+            },
+            "rejected": {
+              "build": 109
+            },
+            "peak_droids": 21,
+            "known_oil": 21,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 89,
+          "droids_built": 142,
+          "research": 53,
+          "oil": 32
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Cobra",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 939.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 25,
+          "droids_built": 49,
+          "research": 20,
+          "oil": 2,
+          "audit": {
+            "gestures": 2443,
+            "peak_second": 10,
+            "peak_minute": 261,
+            "accepted": {
+              "move": 133,
+              "build": 43,
+              "help": 4,
+              "produce": 53,
+              "look": 82,
+              "research": 20,
+              "scout": 127,
+              "hold": 9,
+              "attack": 1
+            },
+            "rejected": {
+              "build": 74,
+              "scout": 1
+            },
+            "peak_droids": 16,
+            "known_oil": 17,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 51,
+          "droids_built": 75,
+          "research": 41,
+          "oil": 27
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "NullBot",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1107.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 41,
+          "droids_built": 94,
+          "research": 31,
+          "oil": 24,
+          "audit": {
+            "gestures": 3670,
+            "peak_second": 10,
+            "peak_minute": 296,
+            "accepted": {
+              "move": 139,
+              "build": 71,
+              "look": 90,
+              "help": 7,
+              "produce": 98,
+              "research": 32,
+              "scout": 319,
+              "hold": 8
+            },
+            "rejected": {
+              "build": 30
+            },
+            "peak_droids": 57,
+            "known_oil": 25,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 32,
+          "droids_built": 41,
+          "research": 34,
+          "oil": 5
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "NullBot",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1140.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 43,
+          "droids_built": 88,
+          "research": 33,
+          "oil": 25,
+          "audit": {
+            "gestures": 4259,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "move": 188,
+              "build": 73,
+              "help": 7,
+              "produce": 92,
+              "look": 84,
+              "research": 34,
+              "scout": 291,
+              "hold": 11,
+              "repair": 35
+            },
+            "rejected": {
+              "build": 50,
+              "scout": 2
+            },
+            "peak_droids": 69,
+            "known_oil": 26,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 17,
+          "droids_built": 41,
+          "research": 30,
+          "oil": 9
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Hover AI",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 654.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 6,
+          "droids_built": 35,
+          "research": 16,
+          "oil": 30,
+          "audit": {
+            "gestures": 1885,
+            "peak_second": 10,
+            "peak_minute": 283,
+            "accepted": {
+              "move": 75,
+              "build": 62,
+              "look": 61,
+              "help": 6,
+              "produce": 40,
+              "research": 17,
+              "scout": 106,
+              "hold": 10
+            },
+            "rejected": {
+              "build": 29,
+              "scout": 2
+            },
+            "peak_droids": 36,
+            "known_oil": 31,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 0,
+          "droids_built": 4,
+          "research": 19,
+          "oil": 0
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Hover AI",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 654.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 8,
+          "droids_built": 32,
+          "research": 15,
+          "oil": 28,
+          "audit": {
+            "gestures": 2219,
+            "peak_second": 10,
+            "peak_minute": 295,
+            "accepted": {
+              "move": 75,
+              "build": 55,
+              "help": 2,
+              "produce": 34,
+              "look": 35,
+              "research": 16,
+              "scout": 136,
+              "hold": 6
+            },
+            "rejected": {
+              "build": 51
+            },
+            "peak_droids": 32,
+            "known_oil": 28,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 1,
+          "droids_built": 6,
+          "research": 21,
+          "oil": 1
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Turtle AI",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1626.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 78,
+          "droids_built": 129,
+          "research": 48,
+          "oil": 24,
+          "audit": {
+            "gestures": 5776,
+            "peak_second": 10,
+            "peak_minute": 297,
+            "accepted": {
+              "move": 379,
+              "build": 75,
+              "look": 101,
+              "help": 15,
+              "produce": 133,
+              "research": 49,
+              "scout": 244,
+              "hold": 3,
+              "attack": 1,
+              "repair": 216
+            },
+            "rejected": {
+              "build": 34,
+              "scout": 5
+            },
+            "peak_droids": 77,
+            "known_oil": 25,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 52,
+          "droids_built": 76,
+          "research": 47,
+          "oil": 9
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Turtle AI",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 984.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 7,
+          "droids_built": 62,
+          "research": 27,
+          "oil": 22,
+          "audit": {
+            "gestures": 3479,
+            "peak_second": 10,
+            "peak_minute": 297,
+            "accepted": {
+              "move": 123,
+              "build": 70,
+              "help": 8,
+              "produce": 67,
+              "look": 76,
+              "research": 28,
+              "scout": 269,
+              "hold": 8
+            },
+            "rejected": {
+              "build": 60,
+              "scout": 1
+            },
+            "peak_droids": 48,
+            "known_oil": 25,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 15,
+          "droids_built": 5,
+          "research": 19,
+          "oil": 2
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Nexus",
+      "leg": 1,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1410.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 55,
+          "droids_built": 157,
+          "research": 40,
+          "oil": 31,
+          "audit": {
+            "gestures": 5669,
+            "peak_second": 10,
+            "peak_minute": 299,
+            "accepted": {
+              "move": 130,
+              "build": 95,
+              "look": 58,
+              "help": 5,
+              "produce": 160,
+              "research": 40,
+              "scout": 454,
+              "hold": 8,
+              "attack": 3,
+              "repair": 29
+            },
+            "rejected": {
+              "build": 44,
+              "move": 1,
+              "scout": 9
+            },
+            "peak_droids": 128,
+            "known_oil": 32,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 26,
+          "droids_built": 53,
+          "research": 28,
+          "oil": 3
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "Nexus",
+      "leg": 2,
+      "score": 1,
+      "status": "finished",
+      "seconds": 1761.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 81,
+          "droids_built": 161,
+          "research": 48,
+          "oil": 28,
+          "audit": {
+            "gestures": 7555,
+            "peak_second": 10,
+            "peak_minute": 300,
+            "accepted": {
+              "move": 194,
+              "build": 107,
+              "help": 7,
+              "produce": 165,
+              "look": 65,
+              "research": 48,
+              "scout": 580,
+              "hold": 8,
+              "repair": 48
+            },
+            "rejected": {
+              "build": 66,
+              "scout": 13
+            },
+            "peak_droids": 137,
+            "known_oil": 32,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 25,
+          "droids_built": 79,
+          "research": 36,
+          "oil": 2
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "SemperFi",
+      "leg": 1,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1467.002,
+      "players": [
+        {
+          "position": 1,
+          "outcome": "loser",
+          "kills": 56,
+          "droids_built": 103,
+          "research": 35,
+          "oil": 1,
+          "audit": {
+            "gestures": 4549,
+            "peak_second": 10,
+            "peak_minute": 290,
+            "accepted": {
+              "move": 230,
+              "build": 58,
+              "look": 119,
+              "help": 7,
+              "produce": 107,
+              "research": 34,
+              "scout": 310,
+              "hold": 14
+            },
+            "rejected": {
+              "build": 94
+            },
+            "peak_droids": 29,
+            "known_oil": 23,
+            "peak_visible_contacts": 0
+          }
+        },
+        {
+          "position": 2,
+          "outcome": "winner",
+          "kills": 105,
+          "droids_built": 100,
+          "research": 58,
+          "oil": 25
+        }
+      ]
+    },
+    {
+      "map": "Monocot",
+      "left": "TRAGEDY",
+      "right": "SemperFi",
+      "leg": 2,
+      "score": 0,
+      "status": "finished",
+      "seconds": 1173.002,
+      "players": [
+        {
+          "position": 2,
+          "outcome": "loser",
+          "kills": 28,
+          "droids_built": 59,
+          "research": 26,
+          "oil": 0,
+          "audit": {
+            "gestures": 2678,
+            "peak_second": 10,
+            "peak_minute": 272,
+            "accepted": {
+              "move": 191,
+              "build": 40,
+              "help": 8,
+              "produce": 61,
+              "look": 113,
+              "research": 26,
+              "scout": 127,
+              "hold": 5
+            },
+            "rejected": {
+              "build": 59
+            },
+            "peak_droids": 15,
+            "known_oil": 12,
+            "peak_visible_contacts": 1
+          }
+        },
+        {
+          "position": 1,
+          "outcome": "winner",
+          "kills": 61,
+          "droids_built": 109,
+          "research": 50,
+          "oil": 32
+        }
+      ]
+    }
+  ],
+  "ratings": {
+    "SemperFi": {
+      "games": 484,
+      "wins": 429,
+      "draws": 14,
+      "losses": 41,
+      "points": 436.0,
+      "elo": 2129.434750047208,
+      "se": 40.93873946718626
+    },
+    "Cobra": {
+      "games": 484,
+      "wins": 428,
+      "draws": 15,
+      "losses": 41,
+      "points": 435.5,
+      "elo": 2127.66842807371,
+      "se": 40.89052191340451
+    },
+    "BoneCrusher!": {
+      "games": 484,
+      "wins": 309,
+      "draws": 7,
+      "losses": 168,
+      "points": 312.5,
+      "elo": 1710.2860643778265,
+      "se": 31.588751334823847
+    },
+    "TRAGEDY": {
+      "games": 28,
+      "wins": 15,
+      "draws": 3,
+      "losses": 10,
+      "points": 16.5,
+      "elo": 1626.6339769565875,
+      "se": 91.01802291751804
+    },
+    "NullBot": {
+      "games": 484,
+      "wins": 242,
+      "draws": 25,
+      "losses": 217,
+      "points": 254.5,
+      "elo": 1516.4403712862443,
+      "se": 30.540966783576643
+    },
+    "Nexus": {
+      "games": 484,
+      "wins": 93,
+      "draws": 79,
+      "losses": 312,
+      "points": 132.5,
+      "elo": 1105.4370211209628,
+      "se": 35.23875575593776
+    },
+    "Hover AI": {
+      "games": 484,
+      "wins": 57,
+      "draws": 32,
+      "losses": 395,
+      "points": 73.0,
+      "elo": 931.1268030761004,
+      "se": 37.995532634180385
+    },
+    "Turtle AI": {
+      "games": 484,
+      "wins": 0,
+      "draws": 95,
+      "losses": 389,
+      "points": 47.5,
+      "elo": 852.9725850613606,
+      "se": 39.61154806186811
+    }
+  },
+  "ratings_by_map": {
+    "Gamma": {
+      "SemperFi": {
+        "games": 242,
+        "wins": 218,
+        "draws": 9,
+        "losses": 15,
+        "points": 222.5,
+        "elo": 2177.605812352339,
+        "se": 59.302963890278434
+      },
+      "Cobra": {
+        "games": 242,
+        "wins": 211,
+        "draws": 9,
+        "losses": 22,
+        "points": 215.5,
+        "elo": 2127.4050604844006,
+        "se": 57.36431865062454
+      },
+      "BoneCrusher!": {
+        "games": 242,
+        "wins": 146,
+        "draws": 1,
+        "losses": 95,
+        "points": 146.5,
+        "elo": 1664.5901227068896,
+        "se": 44.03507864882116
+      },
+      "NullBot": {
+        "games": 242,
+        "wins": 134,
+        "draws": 9,
+        "losses": 99,
+        "points": 138.5,
+        "elo": 1613.8185727689513,
+        "se": 43.63817802628238
+      },
+      "TRAGEDY": {
+        "games": 14,
+        "wins": 6,
+        "draws": 3,
+        "losses": 5,
+        "points": 7.5,
+        "elo": 1552.898694622565,
+        "se": 122.05195399781377
+      },
+      "Nexus": {
+        "games": 242,
+        "wins": 55,
+        "draws": 28,
+        "losses": 159,
+        "points": 69.0,
+        "elo": 1130.9046928582152,
+        "se": 50.27743850351012
+      },
+      "Hover AI": {
+        "games": 242,
+        "wins": 31,
+        "draws": 11,
+        "losses": 200,
+        "points": 36.5,
+        "elo": 927.0674124307152,
+        "se": 55.00448005717832
+      },
+      "Turtle AI": {
+        "games": 242,
+        "wins": 0,
+        "draws": 36,
+        "losses": 206,
+        "points": 18.0,
+        "elo": 805.7096317759244,
+        "se": 58.82074741695167
+      }
+    },
+    "Monocot": {
+      "Cobra": {
+        "games": 242,
+        "wins": 217,
+        "draws": 6,
+        "losses": 19,
+        "points": 220.0,
+        "elo": 2115.0733545860558,
+        "se": 55.36270140447159
+      },
+      "SemperFi": {
+        "games": 242,
+        "wins": 211,
+        "draws": 5,
+        "losses": 26,
+        "points": 213.5,
+        "elo": 2071.466358773087,
+        "se": 53.84012746675658
+      },
+      "BoneCrusher!": {
+        "games": 242,
+        "wins": 163,
+        "draws": 6,
+        "losses": 73,
+        "points": 166.0,
+        "elo": 1762.6541179532446,
+        "se": 45.723204177454896
+      },
+      "TRAGEDY": {
+        "games": 14,
+        "wins": 9,
+        "draws": 0,
+        "losses": 5,
+        "points": 9.0,
+        "elo": 1681.7332909514073,
+        "se": 125.56592839398172
+      },
+      "NullBot": {
+        "games": 242,
+        "wins": 108,
+        "draws": 16,
+        "losses": 118,
+        "points": 116.0,
+        "elo": 1410.7381162444324,
+        "se": 43.22171166306635
+      },
+      "Nexus": {
+        "games": 242,
+        "wins": 38,
+        "draws": 51,
+        "losses": 153,
+        "points": 63.5,
+        "elo": 1095.2531924484597,
+        "se": 46.837396175760745
+      },
+      "Hover AI": {
+        "games": 242,
+        "wins": 26,
+        "draws": 21,
+        "losses": 195,
+        "points": 36.5,
+        "elo": 951.1414635469145,
+        "se": 49.58139870672851
+      },
+      "Turtle AI": {
+        "games": 242,
+        "wins": 0,
+        "draws": 59,
+        "losses": 183,
+        "points": 29.5,
+        "elo": 911.9401054963989,
+        "se": 50.605961480765124
+      }
+    }
+  }
+}
