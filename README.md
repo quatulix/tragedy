@@ -10,9 +10,11 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 ### Standard player results
 
-The [December 19 comparison](validation/strength-2026-12-19/README.md) measured the new strategy against the original strategy using the same input limits and costs. On Warzone 2100 4.7.0 for Linux, the standard player scored **48 of 84 points** against seven Medium opponents, up from 22.5. Mean Elo across three complete rounds went from **1257.3 to 1558.0 (+300.8)**. The Windows rating history stays separate.
+The [December 19 comparison](validation/strength-2026-12-19/README.md) measured the new strategy against the original strategy using the same input limits and costs. On Warzone 2100 4.7.0 for Linux, the standard player scored **48 of 84 points** against seven Medium opponents, up from 22.5. Using the [shared reference](validation/elo-reference-1680.json) of **1,680 stock games**, mean local Elo over the same three rounds went from **1146.9 to 1599.1 (+452.2)**. The original Linux report retains its platform-specific ratings.
 
-The [Linux Elo history](validation/strength-2026-12-19/README.md#linux-elo-history) shows 230 benchmarks. In the last 28-game league, the package downloaded from GitHub finished fourth of eight players with **1565.4 Elo**.
+The [combined history](validation/elo-history.md) covers development from the first Windows build onward. In the [post-release league](validation/elo-current.json), TRAGEDY ranked **4 of 8** with **1601.0 local Elo**, 15 wins, 2 draws and 11 losses. [Current standings](validation/elo-current.svg) · [Interactive timeline](validation/elo-history.html) · [Original and recalibrated estimates](validation/elo-recalibration/README.md)
+
+![Local Elo for TRAGEDY and all seven stock opponents since the first benchmark](validation/elo-history.png)
 
 The standard player pays for a [new menu](validation/strength-2026-12-19/fresh_menus.md) and a [list tab](validation/strength-2026-12-19/pages.md) on every purchase. Scouting requires a separate [Alt key and target click](validation/strength-2026-12-19/scout_inputs.md).
 
@@ -50,6 +52,16 @@ node --test tests/*.test.js
 The in-engine tests cover [visibility and radar](tests/visibility/README.md), [retreats, group orders, and air defense](tests/field/README.md), and [resuming production after loading a saved game](tests/savegame/README.md).
 
 The [early oil report](validation/early-oil-2026-12-11.md) covers the 11 December headless experiments and the separate measurements for finding, building and holding wells. The [escorted expansion report](validation/escorted-oil-2026-12-11.md) and [playing-strength report](validation/iteration-2026-12-11.md) record the preceding iterations. The [v1 validation report](validation/README.md) records the original release results.
+
+## Local Elo league
+
+The [Elo history](validation/elo-history.md) shows all eight AIs from the first build through the latest benchmark. A thick curve shows TRAGEDY’s cubic trend across the full history. Full leagues and eligible partial benchmarks use different markers. Repeated benchmarks of the same build get their own point. Rescoring the same games preserves the original point.
+
+```powershell
+python tools/run_elo.py --jobs 4 --output research/04-testing/runs/current.json
+```
+
+The standard runner plays all 28 TRAGEDY games afresh and automatically uses the frozen 1,680 stock games. It checks the engine, package and reference identity. Each result stores the 28 games and links the shared reference by checksum. Use `--legacy` for an isolated 112-game reproduction. Use `--resume` with the printed raw league directory to finish a stopped run using its frozen package.
 
 ## License
 

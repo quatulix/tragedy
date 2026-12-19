@@ -10,13 +10,17 @@ def chart(data):
     subject = "UNLEASHED" if "UNLEASHED" in data["ratings"] else "TRAGEDY"
     maps = " + ".join(m["map"] for m in settings["maps"])
     games = len(data["games"])
-    per_bot, = {r["games"] for _, r in rows}
+    shared = data.get("reference_games")
     step = 500
     maximum = step * math.ceil(rows[0][1]["elo"] / step)
     left, span, top, pitch = 198, 468, 150, 49
     bottom = top + pitch * len(rows) - 25
-    caption = (f'{data["date"]}   ·   {settings["difficulty"]}   ·   {maps}   ·   '
-               f'{games} games   ·   {per_bot} per AI')
+    if shared:
+        sample = f'{games} TRAGEDY games   ·   {shared:,} stock games'
+    else:
+        per_bot, = {r["games"] for _, r in rows}
+        sample = f'{games} games   ·   {per_bot} per AI'
+    caption = f'{data["date"]}   ·   {settings["difficulty"]}   ·   {maps}   ·   {sample}'
     description = ", ".join(f"{name} {result['elo']:.0f}" for name, result in rows)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 {bottom+80}" '
@@ -52,10 +56,11 @@ def chart(data):
         label(26, y+6, i+1, 15, muted)
         label(56, y+6, name, 18, text, bold=focus)
         out.append(f'<rect x="{left}" y="{y-11}" width="{width:.2f}" height="22" rx="3" fill="{fill}"/>')
-        label(744, y+6, round(row["elo"]), 19, text, "end", True)
+        label(744, y+6, f'{row["elo"]:.1f}' if shared else round(row["elo"]), 19, text, "end", True)
         record = f'{row["wins"]}  /  {row["draws"]}  /  {row["losses"]}'
         label(894, y+6, record, 16, text, "end")
     label(26, bottom+32, "Field mean 1500   ·   Both starts per map   ·   Active at the time limit counts as a draw", 15, muted)
-    label(26, bottom+57, f'{subject}   /   SHA-256   {data["tragedy_sha256"][:12]}', 14, muted)
+    suffix = f'     ·     Reference   {data["reference_sha256"][:12]}' if shared else ""
+    label(26, bottom+57, f'{subject}   /   SHA-256   {data["tragedy_sha256"][:12]}' + suffix, 14, muted)
     out.append("</svg>")
     return "\n".join(out) + "\n"

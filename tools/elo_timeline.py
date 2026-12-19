@@ -59,7 +59,7 @@ def _label_positions(positions, top, bottom):
     return centers
 
 
-def timeline(points, settings=None):
+def timeline(points, settings=None, *, reference_games=None):
     """Draw one dot per bot and benchmark. Equal spacing preserves same-day runs."""
     if not points:
         raise ValueError("At least one Elo benchmark is required")
@@ -72,7 +72,9 @@ def timeline(points, settings=None):
     latest = points[-1]["ratings"]
     ranking = sorted(COLORS, key=lambda name: -latest[name])
     n = len(points)
-    width = 1200
+    # Preserve the short-series rendering used by the archived Linux benchmark.
+    dense = bool(reference_games) or n > 300
+    width = 1460 if reference_games else 1200
     left, right, top, bottom = 79, width - 307, 135, 571
     pitch = (right - left - 16) / max(1, n-1)
     xs = [left + 8 + pitch * i for i in range(n)]
@@ -105,7 +107,7 @@ def timeline(points, settings=None):
         out.append(f'<text x="{x:.2f}" y="{ypos:.2f}" font-size="{size}" fill="{fill}" '
                    f'text-anchor="{anchor}" font-weight="{700 if bold else 400}">{escape(str(value))}</text>')
 
-    def line(x1, y1, x2, y2, stroke, weight=1):
+    def line(x1, y1, x2, y2, stroke, weight=0.6 if dense else 1):
         out.append(f'<path d="M{x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}" stroke="{stroke}" '
                    f'stroke-width="{weight}"/>')
 
@@ -115,13 +117,19 @@ def timeline(points, settings=None):
         line(638, 36, 684, 36, TREND, 6)
         text(698, 42, "TRAGEDY trend", 19, TREND, bold=True)
         text(638, 73, f"Cubic fit    {curve[0][1]:.1f}  →  {curve[-1][1]:.1f} Elo", 16, TREND)
+    radius, outline = (3.5, 1) if dense else (5, 2)
     for x, label, fill in [(width - 304, "Partial estimate", BG), (width - 127, "Full league", WHITE)]:
-        out.append(f'<circle cx="{x}" cy="36" r="5" stroke="{WHITE}" stroke-width="2" fill="{fill}"/>')
+        out.append(f'<circle cx="{x}" cy="36" r="{radius}" stroke="{WHITE}" stroke-width="{outline}" fill="{fill}"/>')
         text(x + 13, 42, label, 16, WHITE)
     line(28, 93, width - 28, 93, "#324960")
     text(28, 118, "ELO", 14)
     text(right + 69, 118, "LATEST STANDINGS", 14)
     text(width - 28, 118, "ELO", 14, anchor="end")
+    if reference_games:
+        leagues = sum(p["kind"] == "league" for p in points)
+        text(86, 118, f'{reference_games:,} shared stock games    ·    {leagues} leagues'
+             f'    ·    {n-leagues} partial estimates', 15, WHITE, bold=True)
+        text(width - 28, 73, "Windows + Linux", 16, WHITE, "end")
 
     # Mark calendar days independently of the ordinal benchmark axis. On long
     # histories only thin the date labels, never the observations themselves.
@@ -133,7 +141,7 @@ def timeline(points, settings=None):
         x2 = xs[offset+count] - pitch/2 if offset+count < n else right
         if offset:
             line(x1, top, x1, bottom, "#48627b")
-        line(x1 + 2, 610, x2 - 2, 610, "#546f89", 2)
+        line(x1 + 2, 610, x2 - 2, 610, "#546f89", 1 if dense else 2)
         spans.append(((x1 + x2) / 2, day))
         offset += count
     stagger = any(b[0] - a[0] < 60 for a, b in zip(spans, spans[1:]))
@@ -145,9 +153,10 @@ def timeline(points, settings=None):
                 text(x, date_y, f"{MONTHS[day.month - 1]} {day.day}", 15, anchor="middle")
                 next_x[row] = x
                 break
+    major, minor = (0.8, 0.5) if dense else (1.5, 1)
     for tick in range(low, high + 1, step):
         mean = tick == 1500
-        line(left, y(tick), right, y(tick), "#57718c" if mean else "#2b4056", 1.5 if mean else 1)
+        line(left, y(tick), right, y(tick), "#57718c" if mean else "#2b4056", major if mean else minor)
         text(left - 12, y(tick) + 5, tick, 15, WHITE if mean else MUTED, "end", mean)
     # Arial at 14 px uses about eight pixels per digit. Reserve space for
     # the longest label, including the pinned endpoint on a three-digit axis.
@@ -164,18 +173,38 @@ def timeline(points, settings=None):
         focus = name == "TRAGEDY"
         line(xs[-1], y(rating), right + 12, y(rating), color)
         line(right + 12, y(rating), right + 48, cy, color)
-        line(right + 48, cy, right + 59, cy, color, 3)
+        line(right + 48, cy, right + 59, cy, color, 1.5 if dense else 3)
         text(right + 69, cy + 6, name, 18, color, bold=focus)
         text(width - 28, cy + 6, f"{rating:.1f}", 18, color if focus else WHITE, "end", True)
 
+    if reference_games:
+        # Mark historical changes without discarding or re-indexing any scores.
+        switches = (("platform", "Windows", "Linux", "Linux"),
+                    ("controller", "historical", "current", "New controls"))
+        for field, before, after, label in switches:
+            i = next((i for i in range(1, n) if points[i-1].get(field) == before
+                      and points[i].get(field) == after), None)
+            if i is None or xs[i] < 650:
+                continue
+            x = xs[i] - pitch/2
+            out.append(f'<path d="M{x:.2f} {top}V{bottom}" stroke="#96bddd" '
+                       'stroke-dasharray="4 4" stroke-width="1.1"/>')
+            text(x-4, 118, f"{label} #{i+1}", 14, MUTED, "end")
     for name, color in COLORS.items():
         focus = name == "TRAGEDY"
+        # Keep individual observations legible even with hundreds of benchmarks.
+        if not dense:
+            line_width, radius, outline = (2.4, 4.4, 2.5) if focus else (1.8, 3.2, 1.8)
+        elif reference_games and pitch < 3:
+            line_width, radius, outline = (0.95, 1.45, 0.75) if focus else (0.65, 0.82, 0.48)
+        else:
+            line_width, radius, outline = (0.9, 1.5, 0.8) if focus else (0.65, 1.1, 0.6)
         positions = [y(p["ratings"][name]) for p in points]
         out.append(f'<g data-bot={quoteattr(name)}>')
         if n > 1:
             coords = " ".join(f"{x:.2f},{v:.2f}" for x, v in zip(xs, positions))
             out.append(f'<polyline points="{coords}" fill="none" stroke="{color}" '
-                       f'stroke-width="{2.4 if focus else 1.8}" stroke-linejoin="round"/>')
+                       f'stroke-width="{line_width}" stroke-linejoin="round"/>')
         if focus and curve:
             path = "M" + " L".join(f"{xs[0]+pitch*x:.2f},{y(v):.2f}" for x, v in curve)
             for stroke, weight in ((BG, 9), (TREND, 5.5)):
@@ -184,10 +213,11 @@ def timeline(points, settings=None):
                            'stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>')
         for i, (x, cy, p) in enumerate(zip(xs, positions, points)):
             fill = color if p["kind"] == "league" else BG
-            tip = (f'{i+1} · {p["timestamp"]} · {p["label"]} · {p["games"]} TRAGEDY games · '
+            origin = (p.get("platform", "") + " · ") if reference_games else ""
+            tip = (f'{i+1} · {p["timestamp"]} · {origin}{p["label"]} · {p["games"]} TRAGEDY games · '
                    f'{name} {p["ratings"][name]:.1f} Elo')
-            out.append(f'<circle cx="{x:.2f}" cy="{cy:.2f}" r="{4.4 if focus else 3.2}" '
-                       f'fill="{fill}" stroke="{color}" stroke-width="{2.5 if focus else 1.8}" '
+            out.append(f'<circle cx="{x:.2f}" cy="{cy:.2f}" r="{radius}" '
+                       f'fill="{fill}" stroke="{color}" stroke-width="{outline}" '
                        f'data-kind="{p["kind"]}"><title>{escape(tip)}</title></circle>')
         out.append('</g>')
     line(28, 653, width - 28, 653, "#324960")

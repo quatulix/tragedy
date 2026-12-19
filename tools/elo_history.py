@@ -5,21 +5,19 @@ from collections import defaultdict
 from datetime import datetime
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import tempfile
 
 from elo import ratings
+from elo_reference import (REFERENCE, digest, load_reference, paired_scores, scoring_games,
+                           subject_digest)
 from elo_timeline import timeline
 from summarize_trials import primary_score
 
 
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "validation/elo-history.json"
-REFERENCE = ROOT / "validation/elo-2026-12-12.json"
-
-
-def digest(value):
-    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def timestamp(path):
@@ -40,11 +38,17 @@ def point(kind, label, ended, build, games, bots, evidence):
 
 def league_point(data, ended):
     """The match records identify a run across rescoring and output file renames."""
-    rows = sorted(data["games"], key=lambda g: (g["map"], g["left"], g["right"], g["leg"]))
+    rows = sorted(scoring_games(data), key=lambda g: (g["map"], g["left"], g["right"], g["leg"]))
     games = [(g["left"], g["right"], g["score"]) for g in rows]
+    evidence = ({"subject_digest": subject_digest(rows)} if "reference_sha256" in data
+                else {"match_digest": digest(rows)})
     pt = point("league", "Full league", ended, data["tragedy_sha256"], games,
-               data["settings"]["bots"], {"match_digest": digest(rows)})
-    if pt["ratings"] != {name: row["elo"] for name, row in data["ratings"].items()}:
+               data["settings"]["bots"], evidence)
+    if "reference_sha256" in data:
+        pt["subject_digest"] = evidence["subject_digest"]
+        pt["pairs"] = paired_scores(rows)
+        pt["engine_sha256"] = data["settings"]["engine_sha256"]
+    if any(abs(value - data["ratings"][name]["elo"]) > 1e-8 for name, value in pt["ratings"].items()):
         raise ValueError("League scores do not reproduce the published Elo")
     return pt
 
@@ -83,58 +87,98 @@ def replace(path, text):
     Path(tmp.name).replace(path)
 
 
-def update(points, path=HISTORY):
+def update(points, path=HISTORY, *, migrate_from=None, league=None):
+    """Serialize the full read, merge and render when several leagues end at once."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Replacing JSON changes its file identity. Lock a stable sibling instead
+    # and keep that file in place for queued writers. Closing releases the lock,
+    # including on exceptions or process exit.
+    with path.with_name("." + path.stem + ".lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        _merge(points, path, migrate_from, league)
+
+
+def _merge(points, path, migrate_from, league):
     """Merge by game identity, never by date or package hash alone."""
-    reference = json.loads(REFERENCE.read_bytes())
+    reference = load_reference()
     data = {"model": reference["model"], "settings": reference["settings"],
-            "reference": REFERENCE.name, "reference_sha256": sha256(REFERENCE.read_bytes()).hexdigest(),
+            "reference": REFERENCE.name, "reference_sha256": reference["sha256"],
+            "reference_games": len(reference["games"]), "engines": reference["engines"],
             "benchmarks": []}
-    if path.exists():
+    if path.exists() and not (migrate_from and path.read_bytes() == migrate_from.read_bytes()):
         previous = json.loads(path.read_bytes())
         if any(previous[k] != data[k] for k in ("settings", "model", "reference_sha256")):
             raise ValueError("The Elo history uses a different reference league")
         data = previous
     known = {p["id"] for p in data["benchmarks"]}
-    logs = {log for p in data["benchmarks"] if p["kind"] == "estimate"
-            for pair in p["evidence"] for log in pair["logs"]}
+
+    def reports(p):
+        if p["kind"] == "estimate":
+            return [log for pair in p["evidence"] for log in pair["logs"]]
+        return p.get("reports", [])
+
+    logs = {log for p in data["benchmarks"] for log in reports(p)}
+    rounds = {p["subject_digest"]: p["sha256"] for p in data["benchmarks"] if "subject_digest" in p}
     for p in points:
         if p["id"] in known:
             continue
-        if p["kind"] == "estimate":
-            for pair in p["evidence"]:
-                for log in pair["logs"]:
-                    if log in logs:
-                        raise ValueError("A match already belongs to another benchmark")
-                    logs.add(log)
+        if p.get("subject_digest") in rounds:
+            if rounds[p["subject_digest"]] != p["sha256"]:
+                raise ValueError("A league already belongs to a different build")
+            continue
+        if "subject_digest" in p:
+            rounds[p["subject_digest"]] = p["sha256"]
+        for log in reports(p):
+            if log in logs:
+                raise ValueError("A match already belongs to another benchmark")
+            logs.add(log)
         data["benchmarks"].append(p)
         known.add(p["id"])
     if not data["benchmarks"]:
         return
     data["benchmarks"].sort(key=lambda p: (datetime.fromisoformat(p["timestamp"]), p["id"]))
-    svg = timeline(data["benchmarks"], data["settings"])
-    path.parent.mkdir(parents=True, exist_ok=True)
+    options = dict(reference_games=data["reference_games"]) if path == HISTORY else {}
+    svg = timeline(data["benchmarks"], data["settings"], **options)
     replace(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     replace(path.with_suffix(".svg"), svg)
+    if path == HISTORY:
+        from elo_exports import export
+        export(data, path, svg, league)
 
 
 def record_league(data, batch, path=HISTORY):
-    reference = json.loads(REFERENCE.read_bytes())
-    if data["settings"] != reference["settings"] or data["model"] != reference["model"]:
-        print("Different league conditions. The existing Elo history was left unchanged.")
-        return
-    ended = max(timestamp(p) for p in batch.glob("*/score.json"))
-    update([league_point(data, ended)], path)
+    if "reference_sha256" not in data:
+        raise ValueError("Only shared-reference leagues can extend the standard history")
+    scores = [p for p in batch.glob("*/score.json") if json.loads(p.read_bytes())["left"] == "TRAGEDY"]
+    if len(scores) != 28:
+        raise ValueError("Incomplete subject round")
+    if subject_digest([json.loads(p.read_bytes()) for p in scores]) != subject_digest(data["games"]):
+        raise ValueError("Raw scores differ from league")
+    pt = league_point(data, max(timestamp(p) for p in scores))
+    pt["platform"] = platform_for(pt["engine_sha256"], load_reference())
+    update([pt], path, league=data)
+
+
+def platform_for(engine, ref):
+    return next(name for name, value in ref["engines"].items() if engine == value)
 
 
 def record_benchmark(batches, label=None, path=HISTORY):
     """Import one benchmark from one or more match, release or comparison batches."""
-    ref = json.loads(REFERENCE.read_bytes())
+    ref = load_reference()
     settings = ref["settings"]
     opponents = {script: name for name, script in settings["bots"].items() if name != "TRAGEDY"}
     by_build = defaultdict(list)
     for batch in batches:
         meta = json.loads((batch / "summary.json").read_bytes())
-        if meta["engine_sha256"] != settings["engine_sha256"]:
+        engine = meta["engine_sha256"]
+        if engine not in ref["engines"].values():
             continue
         for result in batch.rglob("game-*/result.json"):
             game = json.loads(result.read_bytes())
@@ -159,15 +203,19 @@ def record_benchmark(batches, label=None, path=HISTORY):
             if build not in meta["packages"].values():
                 raise ValueError(f"Unexpected package in {profile}")
             log, = (profile / "logs").glob("gamelog_*.log")
-            by_build[build].append({
+            by_build[build, engine].append({
                 "map": config["challenge"]["map"], "opponent": opponents[b["script"]],
                 "run": profile.parent.relative_to(batch.parent).as_posix(), "number": game["game"],
                 "seat": a["position"], "score": primary_score(game), "time": timestamp(result),
                 "log": sha256(log.read_bytes()).hexdigest(),
             })
-    points = [estimate(ref, label or batches[0].name, build, rows) for build, rows in by_build.items()]
-    if any(points):
-        update([p for p in points if p], path)
+    points = []
+    for (build, engine), rows in by_build.items():
+        pt = estimate(ref, label or batches[0].name, build, rows)
+        if pt:
+            points.append(dict(pt, engine_sha256=engine, platform=platform_for(engine, ref)))
+    if points:
+        update(points, path)
 
 
 if __name__ == "__main__":

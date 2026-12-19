@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 /research/04-testing/runs/
+/validation/.elo-history.lock
 /tests/field/.work/
 /tests/field/.final-runs/

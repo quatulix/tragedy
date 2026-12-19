@@ -1,5 +1,7 @@
 # TRAGEDY v1 acceptance tests in Warzone 2100 4.7.0
 
+[Current Elo standings](elo-current.svg) · [Complete history](elo-history.md)
+
 The tested archives are `dist/TRAGEDY.wz` and `dist/TRAGEDY-Fixed.wz` at commit `1948cbc`. Their SHA-256 checksums are `492822f8eb76af0ea7f4dccf18960f3ee1de0cc0dc782329e28b1f0d510435c3` and `0c41ca61eadfef5fae7f3be5521b5fede177353a1bed8e66b7f8ac74e6176f0a`. Both run in the native Windows ARM64 engine. Each scored game uses its own profile. The AI and input budget both use game time. [Current build evaluation](early-oil-2026-12-11.md)
 
 [Playing strength tables](playing-strength.md) · [Machine-readable match records](matches.json) · [Files and checksums for both packages](release-manifest.json)

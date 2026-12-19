@@ -13,6 +13,7 @@ import time
 from zipfile import ZipFile
 
 from summarize_trials import primary_score, strategic_events
+from elo_history import record_benchmark
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,6 +276,8 @@ def main():
                   f"{result['losses']} losses, {result['technical_failures']} technical failures")
     summary["wall_seconds"] = round(time.monotonic() - started, 2)
     runner.write_json(batch / "summary.json", summary)
+    if not direct and len(selected) >= 2:
+        record_benchmark([batch])
     return int(any("error" in match for match in summary["matches"]))
 
 

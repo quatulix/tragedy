@@ -9,6 +9,8 @@ import sys
 import tempfile
 import time
 
+from elo_history import record_benchmark
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "research/04-testing"))
@@ -93,6 +95,8 @@ def main():
             runner.write_json(batch/"summary.json", result)
             score = [(p["script"],p["outcome"],p["droids_built"]) for p in match.get("players",[])]
             print(f"{len(result['matches'])}/{len(launched)} {match['case']} {match['status']} {score} {match.get('error','')}",flush=True)
+    if args.phase == "calibration":
+        record_benchmark([batch])
     return int(any(m["status"] in ("error","wall_timeout") for m in result["matches"]))
 
 

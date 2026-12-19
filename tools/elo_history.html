@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAGEDY · Lokale Elo mit gemeinsamer Referenz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1550px;background:#101d2b;color:#eaf1fa;font:16px/1.5 system-ui,sans-serif}
+svg{display:block;width:100%;max-height:70vh;cursor:crosshair}
+section{margin:0 2%;padding:16px 0;border-top:1px solid #385066}
+nav,#field{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:120px;accent-color:#ffc45e}
+button,input{padding:5px 9px;border-radius:4px;border:1px solid #51728b;color:white;background:#19354b;font:inherit}
+button,summary{cursor:pointer}
+output{color:#ffc45e;font-weight:bold}
+#info,details{margin:12px 0;color:#b9cddd}
+#field{font-variant-numeric:tabular-nums}
+a{color:#8bddff}
+</style>
+<!--chart-->
+<section>
+<nav>
+<button id="prev" aria-label="Zurück">←</button>
+<label>Benchmark <input id="idx" type="number" min="1"></label>
+<button id="next" aria-label="Weiter">→</button>
+<input id="slide" aria-label="Benchmark auswählen" type="range" min="1">
+<output id="score"></output>
+</nav>
+<div id="info"></div>
+<div id="field"></div>
+<details><summary id="summary"></summary><p id="all"></p></details>
+<p>Wähle einen Punkt oder bewege den Regler. Die Werte rechts im Diagramm gehören zum letzten Benchmark. Die gelbe Kurve gewichtet jeden Benchmark gleich, einschließlich Teilschätzungen und Kontrollläufen.</p>
+<p>Jeder Messpunkt nutzt dieselben 1.680 Partien der sieben Standard-KIs untereinander. Die TRAGEDY-Partien stammen jeweils aus einem einzigen Testlauf. Die Plattform, die Gegnerauswahl und die Eingaberegeln können das Ergebnis weiterhin beeinflussen.</p>
+<a href="elo-history.csv">Alle Daten</a> · <a href="elo-current.json">Letzte Liga</a> · <a href="elo-reference-1680.json">Referenz</a> · <a href="elo-history-windows.json">Windows-Original</a> · <a href="strength-2026-12-19/elo-history-linux.json">Linux-Original</a>
+</section>
+<script>
+const data=/*data*/, colors=/*colors*/;
+const get=id=>document.getElementById(id), chart=document.querySelector('svg');
+const marks=[...chart.querySelectorAll('g[data-bot="TRAGEDY"] circle')];
+const cursor=document.createElementNS(chart.namespaceURI,'path');
+const dot=document.createElementNS(chart.namespaceURI,'circle');
+cursor.setAttribute('stroke','#eef6ff');
+cursor.setAttribute('stroke-dasharray','4 3');
+dot.setAttribute('r',5);
+dot.setAttribute('stroke','white');
+dot.setAttribute('fill','#ffc45e');
+chart.append(cursor,dot);
+let current=data.length;
+const fmt=v=>v.toFixed(1).replace('.',',');
+const leagues=data.filter(d=>d.kind==='league');
+get('summary').textContent=leagues.length+' vollständige Ligen in zeitlicher Reihenfolge';
+get('all').textContent=leagues.map(d=>fmt(d.ratings.TRAGEDY)).join(' → ');
+get('idx').max=get('slide').max=data.length;
+function select(num){
+  current=Math.max(1,Math.min(data.length,Math.round(Number(num)||1)));
+  const d=data[current-1],point=marks[current-1],x=point.getAttribute('cx');
+  get('idx').value=get('slide').value=current;
+  cursor.setAttribute('d','M'+x+' 135V571');
+  dot.setAttribute('cx',x);
+  dot.setAttribute('cy',point.getAttribute('cy'));
+  const names=Object.keys(d.ratings).sort((a,b)=>d.ratings[b]-d.ratings[a]);
+  get('score').textContent='TRAGEDY   '+fmt(d.ratings.TRAGEDY)+' Elo   ·   Platz '+(1+names.indexOf('TRAGEDY'))+' / 8';
+  get('info').textContent=d.timestamp.slice(0,10).split('-').reverse().join('.')+'  '+d.timestamp.slice(11,19)+'  ·  '+d.platform+'  ·  '+(d.kind==='league'?'Volle Liga':'Teilschätzung')+'  ·  '+fmt(d.points)+' Punkte aus '+d.games+' Spielen  ·  Build '+d.sha256.slice(0,12)+(d.original_elo==null?'':'  ·  Ursprünglich '+fmt(d.original_elo)+' Elo');
+  get('field').replaceChildren(...names.map(name=>{
+    const el=document.createElement('span');
+    el.style.color=colors[name];
+    el.textContent=name+' '+fmt(d.ratings[name]);
+    return el;
+  }));
+}
+get('idx').onchange=e=>select(e.target.value);
+get('slide').oninput=e=>select(e.target.value);
+get('prev').onclick=()=>select(current-1);
+get('next').onclick=()=>select(current+1);
+chart.onclick=e=>{
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse());
+  const first=Number(marks[0].getAttribute('cx')),last=Number(marks.at(-1).getAttribute('cx'));
+  if(p.x>=first-8 && p.x<=last+8)select(1+(p.x-first)*(marks.length-1)/(last-first));
+};
+select(data.length);
+</script>
+</html>

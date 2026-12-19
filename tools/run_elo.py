@@ -16,6 +16,8 @@ from summarize_trials import primary_score
 from elo import ratings
 from elo_chart import chart
 from elo_history import HISTORY, record_league
+from elo_reference import (REFERENCE, compatible, load_reference, published_league,
+                           subject_games)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +114,7 @@ def standings(bots, rows):
     return dict(sorted(table.items(), key=lambda item: -item[1]["elo"]))
 
 
-def finish(batch, output):
+def finish(batch, output, *, standard=False):
     data = json.loads((batch / "league.json").read_bytes())
     bots = data["settings"]["bots"]
     if runner.checksum(batch / package_name(bots)) != data["tragedy_sha256"]:
@@ -127,20 +129,30 @@ def finish(batch, output):
             raise ValueError(f"Duplicate fixture {key}")
         results[key] = row
     expected = [key for key, _ in schedule(bots)]
+    if "reference_sha256" in data:
+        expected = [k for k in expected if k[1] == "TRAGEDY"]
+        standard = True
     if set(results) != set(expected):
         raise ValueError(f"Incomplete league, {len(results)} of {len(expected)} results")
     data["games"] = [results[key] for key in expected]
-    data["model"] = {"scale": 400, "mean": 1500, "prior_sd": 300, "method": "regularized batch Elo"}
-    data["ratings"] = standings(bots, data["games"])
-    data["ratings_by_map"] = {
-        level: standings(bots, [g for g in data["games"] if g["map"] == level])
-        for level in sorted({g["map"] for g in data["games"]})
-    }
-    path = output or batch / "ratings.json"
+    if standard:
+        ref = load_reference()
+        if data.get("reference_sha256", ref["sha256"]) != ref["sha256"]:
+            raise ValueError("Frozen stock reference changed")
+        data = published_league(data["settings"], data["date"], data["tragedy_sha256"],
+                                subject_games(data["games"]), ref)
+    else:
+        data["model"] = {"scale": 400, "mean": 1500, "prior_sd": 300, "method": "regularized batch Elo"}
+        data["ratings"] = standings(bots, data["games"])
+        data["ratings_by_map"] = {
+            level: standings(bots, [g for g in data["games"] if g["map"] == level])
+            for level in sorted({g["map"] for g in data["games"]})
+        }
+    path = output or batch / ("ratings-1680.json" if standard else "ratings.json")
     if path.suffix.lower() != ".json":
         raise ValueError("Choose a .json destination for the league results")
-    if path.resolve() == HISTORY.resolve():
-        raise ValueError("Choose an output path separate from the Elo history")
+    if path.resolve() in (HISTORY.resolve(), REFERENCE.resolve()):
+        raise ValueError("Choose an output path separate from the Elo history and reference")
     path.parent.mkdir(parents=True, exist_ok=True)
     runner.write_json(path, data)
     path.with_suffix(".svg").write_text(chart(data), encoding="utf-8")
@@ -155,19 +167,23 @@ def launch_order(fixtures, previous=None):
     jobs = list(enumerate(fixtures.items(), 1))
     if previous is not None:
         seconds = {game_key(row): row["seconds"] for row in previous["games"]}
-        if len(seconds) != len(previous["games"]) or set(seconds) != set(fixtures):
+        required = {k for k in fixtures if k[1] == "TRAGEDY"}
+        if len(seconds) != len(previous["games"]) or (set(seconds) != set(fixtures)
+                and not ("reference_sha256" in previous and set(seconds) == required)):
             raise ValueError("Expected one duration per fixture")
-        jobs.sort(key=lambda job: -seconds[job[1][0]])
+        jobs.sort(key=lambda job: -seconds.get(job[1][0], 0))
     return jobs
 
 
-def run_games(batch, engine, fixtures, cached, jobs, timeout, previous=None):
+def run_games(batch, engine, fixtures, cached, jobs, timeout, previous=None, *, subject_only=False):
     """Keep accepted results intact, even when resuming an interrupted league."""
     started = time.monotonic()
     tasks = {}
     failed = []
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for i, (key, scenario) in launch_order(fixtures, previous):
+            if subject_only and key[1] != "TRAGEDY":
+                continue  # Retain canonical directory numbers for the native audit tools.
             folder = batch / f"{i:03}"
             folder.mkdir(exist_ok=True)
             score = folder / "score.json"
@@ -204,11 +220,13 @@ def main():
                         help="Rate UNLEASHED separately, without changing the standard Elo history")
     parser.add_argument("--no-history", action="store_true",
                         help="Write the league JSON and chart without appending to the standard Elo history")
+    parser.add_argument("--legacy", action="store_true",
+                        help="Reproduce a historical 112-game league separately without updating history")
     parser.add_argument("--jobs", type=runner.positive_int, default=4)
     parser.add_argument("--wall-timeout", type=runner.positive_int, default=600)
     parser.add_argument("--order-by", type=Path, help="Start longer fixtures first using only prior game durations")
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--reuse-stock", type=Path, help="Reuse a previous identical stock sub-league")
+    source.add_argument("--reuse-stock", type=Path, help="Check a matching reference, or supply an 84-game cache in legacy mode")
     source.add_argument("--resume", type=Path, help="Retry missing games in a stopped raw league")
     parser.add_argument("--output", type=Path, help="Destination .json file, with a matching .svg bar chart")
     source.add_argument("--score", type=Path, help="Score an existing, complete raw league directory")
@@ -220,8 +238,11 @@ def main():
         if args.unleashed and not unleashed:
             parser.error("--unleashed cannot be used with a standard league batch")
         args.unleashed = unleashed
+    standard = not (args.legacy or args.unleashed)
+    if (args.resume or args.score) and "reference_sha256" in meta and not standard:
+        parser.error("A shared-reference batch cannot be converted to a legacy league")
     if args.score:
-        return publish(batch, args.output, record=not args.no_history)
+        return publish(batch, args.output, record=not args.no_history and standard, standard=standard)
     engine = runner.resolve_engine(parser, args.engine)
     bots = roster(args.unleashed)
     fixtures = dict(schedule(bots))
@@ -231,12 +252,28 @@ def main():
                 "observer_sha256": runner.checksum(runner.HERE / "observer.js")}
     cached = {}
     previous = None
+    shared = load_reference() if standard else None
+    if shared and not compatible(shared, settings):
+        parser.error("Unrecognized engine or conditions for the shared reference. Use --legacy for an isolated league.")
     if args.order_by:
         previous = json.loads(args.order_by.read_bytes())
         if previous["settings"] != settings:
             parser.error("Mismatched league settings for the scheduling reference")
     if args.reuse_stock:
-        cached = reuse_stock(json.loads(args.reuse_stock.read_bytes()), settings, fixtures)
+        supplied = json.loads(args.reuse_stock.read_bytes())
+        if shared:
+            # Existing scripts may pass one of the original 84-game sub-leagues.
+            # Keep all 20 rounds in the rating, never append the submitted games.
+            if supplied != shared and supplied.get("reference_sha256") != shared["sha256"]:
+                old = reuse_stock(supplied, settings, fixtures)
+                rounds = [shared["games"][i:i+84] for i in range(0, len(shared["games"]), 84)]
+                if not any(all(old[game_key(g)] == {k: v for k, v in g.items()
+                                                   if k not in ("round", "source_sha256")}
+                               for g in rows) for rows in rounds):
+                    parser.error("This stock cache is outside the standard pool. Use --legacy to score it separately.")
+            print("Using all 1,680 stock games from the shared reference.", file=sys.stderr)
+        else:
+            cached = reuse_stock(supplied, settings, fixtures)
     if args.resume:
         if settings != meta["settings"] or runner.checksum(batch / package_name(bots)) != meta["tragedy_sha256"]:
             parser.error("The frozen build or league settings have changed")
@@ -246,16 +283,22 @@ def main():
         batch = Path(tempfile.mkdtemp(prefix="elo-", dir=runs)).resolve()
         package = batch / package_name(bots)
         shutil.copyfile(args.package or ROOT / "dist" / package.name, package)
-        runner.write_json(batch / "league.json", {"settings": settings, "date": date.today().isoformat(),
+        meta = {"settings": settings, "date": date.today().isoformat(),
             "tragedy_sha256": runner.checksum(package),
-            "stock_source_sha256": runner.checksum(args.reuse_stock) if args.reuse_stock else None})
+            "stock_source_sha256": runner.checksum(args.reuse_stock) if args.reuse_stock else None}
+        if shared:
+            meta["reference_sha256"] = shared["sha256"]
+        runner.write_json(batch / "league.json", meta)
+    if shared and meta.get("reference_sha256", shared["sha256"]) != shared["sha256"]:
+        parser.error("Stock reference changed since this league was started")
     print(batch, flush=True)
-    run_games(batch, engine, fixtures, cached, args.jobs, args.wall_timeout, previous)
-    publish(batch, args.output, record=not args.no_history)
+    run_games(batch, engine, fixtures, cached, args.jobs, args.wall_timeout, previous,
+              subject_only="reference_sha256" in meta)
+    publish(batch, args.output, record=not args.no_history and standard, standard=standard)
 
 
-def publish(batch, output, *, record=True):
-    data = finish(batch, output)
+def publish(batch, output, *, record=True, standard=False):
+    data = finish(batch, output, standard=standard)
     if record and "UNLEASHED" not in data["settings"]["bots"]:
         record_league(data, batch)
 

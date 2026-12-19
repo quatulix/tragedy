@@ -104,7 +104,7 @@ class LeagueTests(unittest.TestCase):
     @patch.object(league, "record_league")
     def test_isolated_league_runs_and_resumes_without_recording(self, history, _print):
         def invoke(*args):
-            with patch.object(sys, "argv", ["run_elo.py", "--no-history", *map(str, args)]):
+            with patch.object(sys, "argv", ["run_elo.py", "--legacy", "--no-history", *map(str, args)]):
                 league.main()
 
         with tempfile.TemporaryDirectory() as d:
@@ -116,7 +116,8 @@ class LeagueTests(unittest.TestCase):
             cached = {key: drawn(key) for key in self.fixtures}
             run = league.run_games
 
-            def use_fixture(batch, _engine, fixtures, *_args):
+            def use_fixture(batch, _engine, fixtures, *_args, subject_only):
+                self.assertFalse(subject_only)
                 run(batch, None, fixtures, cached, 1, 600)
 
             with patch.object(league.runner, "HERE", path), patch.object(league, "run_games", use_fixture):
@@ -155,7 +156,7 @@ class LeagueTests(unittest.TestCase):
             self.assertEqual(len(bars), 8)
             self.assertEqual(len({b.get("width") for b in bars}), 1)
 
-            argv = ["run_elo.py", "--score", str(path), "--output", str(path / "isolated.json")]
+            argv = ["run_elo.py", "--legacy", "--score", str(path), "--output", str(path / "isolated.json")]
             with patch.object(league, "record_league") as history, patch("builtins.print"):
                 with patch.object(sys, "argv", [*argv, "--no-history"]):
                     league.main()
@@ -165,7 +166,7 @@ class LeagueTests(unittest.TestCase):
                                      (path / f"ratings.{suffix}").read_bytes())
                 with patch.object(sys, "argv", argv):
                     league.main()
-                history.assert_called_once_with(data, path.resolve())
+                history.assert_not_called()  # Legacy results never enter the standard series.
 
 
 if __name__ == "__main__":
