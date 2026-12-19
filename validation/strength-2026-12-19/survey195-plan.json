@@ -1,0 +1,23 @@
+{
+  "registered": "2026-12-19T12:51:01.979024+00:00",
+  "name": "survey195",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "crisscross": "02446114bd1af212e623fa2bde0eb7c8036ade9b18a379586f6d459ed29c2ace"
+  },
+  "games": 8,
+  "rounds": 1,
+  "fixtures": [
+    "GC1",
+    "GC2",
+    "MS1",
+    "MS2",
+    "GN1",
+    "GN2",
+    "MB1",
+    "MB2"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "purpose": "Fresh fixed-size replication of the result for crisscross in paths167 after screening two strategies. Same eight fixtures with stock Medium opponents and both seats, same packages, every result retained. Compare the point difference and active derricks after eight minutes. Report separately. No Elo or release decision based on this panel."
+}

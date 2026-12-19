@@ -89,12 +89,30 @@ def reproduce(historical=False, *, pages=False):
         raise ValueError("Rebuilt archives differ from the registered series")
     if pages:
         for comparison, name, file in (("field146", "bastion3", "economy.js"),
-                                       ("optics147", "glint3", "tactics.js")):
+                                       ("optics147", "glint3", "tactics.js"),
+                                       ("accord190", "pincer", "tactics.js"),
+                                       ("rescue197", "lifebuoy", "tactics.js")):
             extra = json.loads((HERE / (comparison+"-plan.json")).read_bytes())
             base = results["harbor3"]
             results[name] = replace(base, patch_modules(base, name+".patch", (file,)))
             if extra["archives"] != {name: digest(results[name]), "harbor3": digest(base)}:
                 raise ValueError(f"{name} reconstruction failed")
+        base = results["harbor3"]
+        for comparison, pair in (("refit165", ("rotation", "prospect")),
+                                 ("paths167", ("crisscross", "sextant")),
+                                 ("starts173", ("windmill", "livewire")),
+                                 ("ranks183", ("phalanx", "company"))):
+            plan = json.loads((HERE / (comparison+"-plan.json")).read_bytes())
+            for name in pair:
+                if comparison == "ranks183":
+                    files = ("tactics.js",)
+                elif name == "prospect":
+                    files = ("economy.js", "tactics.js")
+                else:
+                    files = ("economy.js",)
+                results[name] = replace(base, patch_modules(base, name+".patch", files))
+            if {k: digest(results[k]) for k in ("harbor3", *pair)} != plan["archives"]:
+                raise ValueError(f"{comparison} reconstruction failed")
     return results
 
 

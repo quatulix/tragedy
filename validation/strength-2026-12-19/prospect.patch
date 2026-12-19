@@ -1,0 +1,102 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -84,6 +84,12 @@
+             misses[order.key]={x:order.x,y:order.y,time:order.lastTick};
+         }
+     }
++    // A failed paid click requests an inspection. It never certifies
++    // terrain, vacancy or the presence or identity of an opponent.
++    if (!ok && order.stat==="A0ResourceExtractor" && intent.placementRejected) {
++        const checks=trLedger.inspections || (trLedger.inspections={});
++        checks[order.x+","+order.y]={x:order.x,y:order.y,since:order.lastTick};
++    }
+     if (!ok) { trEconRelease(order, order.lastTick, true); return; }
+     if (order.sent) return;
+     if (order.cost && Number.isFinite(trLedger.outstanding)) trLedger.outstanding += order.cost;
+@@ -93,6 +99,15 @@
+ }
+ function trEconReconcile(view) {
+     for (const k of Object.keys(trLedger.retry)) if (trLedger.retry[k] <= view.now) delete trLedger.retry[k];
++    const checks=trLedger.inspections;
++    if (checks) {
++        for (const p of view.freeOilNow || [])
++            if (checks[p.x+","+p.y] && view.now>checks[p.x+","+p.y].since) delete checks[p.x+","+p.y];
++        for (const k of Object.keys(checks)) {
++            const p=checks[k];
++            if (view.now-p.since>180000 || view.structs.some(s=>s.x===p.x && s.y===p.y)) delete checks[k];
++        }
++    }
+     const oilNow = {};
+     for (const s of view.structs) if (s.stattype === RESOURCE_EXTRACTOR) oilNow[s.x+","+s.y] = true;
+     for (const k of Object.keys(trLedger.ownedOil)) if (!oilNow[k]) trLedger.lostOil[k] = view.now;
+@@ -203,6 +218,11 @@
+         // An exposed well under recent pressure needs enough local cover
+         // before a constructor is sent back to it.
+         const frontier=trEconDistance(view.home,oil)>=12;
++        // A distant builder waits for new optical evidence. A constructor
++        // already on the spot can make another ordinary paid attempt.
++        const check=trLedger.inspections && trLedger.inspections[oil.x+","+oil.y];
++        if (frontier && check && view.now-check.since<180000 && trEconDistance(truck,oil)>5 &&
++                derricks>=3) continue;
+         const lostRecently=lost!==undefined && view.now-lost<75000;
+         const alarm=(view.alarms || []).some(a=>view.now-a.time<25000 && trEconDistance(a,oil)<=7);
+         if (frontier && guards<2 && (lostRecently || alarm)) continue;
+--- a/multiplay/skirmish/tragedy/tactics.js
++++ b/multiplay/skirmish/tragedy/tactics.js
+@@ -36,6 +36,10 @@
+     const m=trTacticalMemory, request=m.pending[key];
+     delete m.pending[key];
+     if (!request) return;
++    if (ok && m.wave && request.inspect) {
++        const visits=m.wave.inspections || (m.wave.inspections={});
++        visits[request.inspect]=m.now;
++    }
+     if (m.wave && key.startsWith("tac/groupWave/")) {
+         // A queue entry can be displaced or cancelled. Mark the recipients
+         // of a location order only after the motor confirms its final input.
+@@ -1067,6 +1071,25 @@
+     return kind==="water" || kind==="cliff" ? null : target;
+ }
+
++// Use a short stop on the existing route. Never divert a response to
++// a home alarm, or a formation with a contact near its path of departure.
++function trWaveInspect(view,command,units,goal) {
++    if (goal.relief || units.length<2 || typeof trLedger==="undefined" || !trLedger.inspections)
++        return null;
++    const from=trCenter(units), direct=trDistance(from,goal);
++    if (direct<15 || (view.alarms || []).some(a=>view.now-a.time<6000 && trDistance(a,from)<13) ||
++            (view.blips || []).some(a=>trDistance(a,from)<12)) return null;
++    let best=null, extra=Infinity;
++    for (const p of Object.values(trLedger.inspections)) {
++        const prior=command.inspections && command.inspections[trTileKey(p)];
++        if ((prior!=null && view.now-prior<60000) || view.now-p.since>150000 ||
++                trDistance(view.home,p)<12 || trDistance(from,p)<6 || trDistance(p,goal)>direct-6 ||
++                !view.oil.some(q=>q.x===p.x && q.y===p.y)) continue;
++        const delta=trDistance(from,p)+trDistance(p,goal)-direct;
++        if (delta<=6 && delta<extra) { best=p;extra=delta; }
++    }
++    return best;
++}
+ // Allocate new/recovered ground vehicles to a common attack-move. Let the
+ // engine fight on the way instead of resetting every moving formation.
+ // Only a fresh alarm in our own base can recall a marching wave.
+@@ -1142,9 +1165,18 @@
+     const units=available.length ? trWaveGroup(view,available,goal) : [];
+     if (units.length) {
+         const key="groupWave/"+units[0].id;
+-        const route=trWaveInland(view,command,units,goal) || goal;
++        const visit=trWaveInspect(view,command,units,goal);
++        const route=visit || trWaveInland(view,command,units,goal) || goal;
+         if (trTacticalIntent(view,key,"scout",units,route,null,goal.relief?0.93:0.74,5500)) {
+             m.pending["tac/"+key].relief=goal.relief;
++            if (visit) m.pending["tac/"+key].inspect=trTileKey(visit);
++        }
++    }
++    if (!goal.relief && typeof trLedger!=="undefined" && trLedger.inspections) {
++        for (const p of Object.values(trLedger.inspections)) {
++            if (view.now-p.since>150000 || trDistance(trNearest(army,p),p)>4) continue;
++            trTacticalLook(view,p,0.65);
++            return;
+         }
+     }
+     const witness=trNearest(army,goal);

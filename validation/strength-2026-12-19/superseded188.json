@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-19T12:36:38.478414+00:00",
+  "reason": "The archive name levee had already been reserved for an older controller. Snapshot protection rejected a replacement. Invalid mixed-generation four-player diagnostic stopped during the first fixture. No use of any outcome or measurement. Restart as duty189 with separate new name fieldcrew.",
+  "interrupted": 4,
+  "completed": 0,
+  "records": [
+    {
+      "run": "duty188-rigger-GC2",
+      "build": "rigger",
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "sha256": "a7da3cd922e713828e2827f43753bca1f1e8ce35c6134e9dfdcad51e366ed852",
+      "stop": 600
+    },
+    {
+      "run": "duty188-shuttle-GC2",
+      "build": "shuttle",
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "sha256": "42fb22b30135a4bbe6e13bc018b4d01d692670f131a133bcf7774c3b73565e57",
+      "stop": 600
+    },
+    {
+      "run": "duty188-harbor3-GC2",
+      "build": "harbor3",
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "sha256": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+      "stop": 600
+    },
+    {
+      "run": "duty188-levee-GC2",
+      "build": "levee",
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "sha256": "758c828537d6801cb6e02358fe58401d88c0efa1dc375491e3513492acc385d4",
+      "stop": 600
+    }
+  ]
+}

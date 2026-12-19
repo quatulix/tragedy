@@ -1,0 +1,111 @@
+--- a/multiplay/skirmish/tragedy/tactics.js
++++ b/multiplay/skirmish/tragedy/tactics.js
+@@ -11,6 +11,8 @@
+     if (!intent || !intent.key || !intent.key.startsWith("tac/")) return true;
+     const m=trTacticalMemory;
+     if (intent.policyEpoch!=null && intent.policyEpoch!==m.policyEpoch) return false;
++    if (m.joinUntil && intent.key.startsWith("tac/group") && !intent.key.startsWith("tac/groupJoin/") &&
++            intent.actors.some(id=>m.joinUntil[id]>now)) return false;
+     // Pending squad orders can outlive a member's withdrawal decision.
+     if (intent.key.startsWith("tac/group") && intent.actors.some(id=>
+         (m.hurt[id] && m.hurt[id].ground) || m.parked[id]!=null)) return false;
+@@ -36,6 +38,14 @@
+     const m=trTacticalMemory, request=m.pending[key];
+     delete m.pending[key];
+     if (!request) return;
++    if (key.startsWith("tac/groupJoin/") && m.joinUntil) {
++        const accepted=intent.applied || (ok?intent.actors:[]);
++        for (const id of accepted) m.joinUntil[id]=m.now+7200;
++        if (accepted.length && request.aid!=null) {
++            const assisted=m.assisted || (m.assisted={});
++            assisted[request.aid]=m.now+28000;
++        }
++    }
+     if (m.wave && key.startsWith("tac/groupWave/")) {
+         // A queue entry can be displaced or cancelled. Mark the recipients
+         // of a location order only after the motor confirms its final input.
+@@ -1067,6 +1077,68 @@
+     return kind==="water" || kind==="cliff" ? null : target;
+ }
+
++// A paid attack-move already covering this corridor need not be
++// reissued for a second approach to the same point. Count only live
++// scout orders with a recent receipt and a forward projection.
++function trApproaching(m,now,d,point) {
++    const order=m.wave && m.wave.sent[d.id];
++    if (!order || now-order.time>=20000 || d.order!==DORDER_SCOUT) return false;
++    const dx=order.x-d.x, dy=order.y-d.y, length=dx*dx+dy*dy;
++    if (length<16) return false;
++    const along=((point.x-d.x)*dx+(point.y-d.y)*dy)/length;
++    if (along<=0) return false;
++    const r=Math.min(1,along);
++    return trDistance({x:d.x+r*dx,y:d.y+r*dy},point)<=7;
++}
++
++// Respond to the victim of a recent hit. The alarm provides no attacker ID.
++// Bring the available rear group and the isolated gunner into contact
++// before exposing further units to the same unsupported fight.
++function trReconnect(view) {
++    const m=trTacticalMemory, now=view.now, blocked=new Set();
++    const until=m.joinUntil || (m.joinUntil={});
++    const present=new Set(view.droids.map(u=>u.id));
++    for (const id of Object.keys(until)) {
++        if (until[id]<=now || !present.has(Number(id))) delete until[id];
++        else blocked.add(Number(id));
++    }
++    const assisted=m.assisted || (m.assisted={});
++    for (const id of Object.keys(assisted)) if (assisted[id]<=now || !present.has(Number(id))) delete assisted[id];
++    const waiting=new Set();
++    for (const k of Object.keys(m.pending)) {
++        if (!k.startsWith("tac/groupJoin/")) continue;
++        for (const id of m.pending[k].actors) waiting.add(id);
++    }
++    for (const id of waiting) blocked.add(id);
++    if (now>660000 || m.joinNext>now || !(view.alarms || []).length || waiting.size) return blocked;
++    const healthy=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=34 &&
++        !m.hurt[d.id] && !blocked.has(d.id) && !(m.launchAfter[d.id]>now) && d.canHitGround!==false);
++    if (healthy.length<2) return blocked;
++    const alarms=view.alarms.filter(a=>now-a.time<3500).sort((a,b)=>b.time-a.time);
++    for (const a of alarms) {
++        const point=healthy.find(d=>a.id===d.id);
++        if (!point || assisted[point.id]>now || trDistance(point,view.home)<18 || point.health>96) continue;
++        if (healthy.filter(d=>trDistance(d,point)<=8).length>=3) continue;
++        const rear=healthy.filter(d=>d.health>=63 && trDistance(point,d)>=9 && trDistance(point,d)<25 &&
++            trDistance(d,view.home)<trDistance(point,view.home)-4 &&
++            !alarms.some(hit=>hit.id===d.id));
++        const team=trWaveGroup(view,rear,point);
++        if (!team.length) continue;
++        const anchor=trNearest(team,point);
++        function send(key,kind,units,goal,priority) {
++            if (!trTacticalIntent(view,"groupJoin/"+key+point.id,kind,units,goal,null,priority,6500)) return;
++            m.pending["tac/groupJoin/"+key+point.id].aid=point.id;
++            for (const u of units) blocked.add(u.id);
++        }
++        send("pivot/","move",[point],anchor,0.96);
++        if (!team.every(d=>trApproaching(m,now,d,point)))
++            send("cover/","scout",team,point,0.92);
++        m.joinNext=now+3200;
++        return blocked;
++    }
++    return blocked;
++}
++
+ // Allocate new/recovered ground vehicles to a common attack-move. Let the
+ // engine fight on the way instead of resetting every moving formation.
+ // Only a fresh alarm in our own base can recall a marching wave.
+@@ -1179,6 +1251,7 @@
+     const army=[], sensors=[], indirect=[], mechanics=[], reservations={}, wave=[];
+     const waves=strategy.style && typeof TR_STYLE!=="undefined" && TR_STYLE==="growth" && !TR_FIXED;
+     const aim=waves ? trWaveAssignments(view) : {};
++    const joining=waves ? trReconnect(view) : new Set();
+     for (const d of view.droids) {
+         const role=trOwnRole(d);
+         const joins=waves && role==="combat" && d.canHitGround!==false && !aim[d.id] &&
+@@ -1186,6 +1259,7 @@
+         if ((!joins || repairs.length || m.hurt[d.id]) && trWithdraw(view,d,repairs)) continue;
+         if (role==="vtol" && trServiceAircraft(view,d,pads,reservations)) continue;
+         if (typeof trReconAssigned==="function" && trReconAssigned(d.id)) continue;
++        if (joining.has(d.id)) continue;
+         if (joins) wave.push(d);
+         else if (role==="sensor") sensors.push(d);
+         else if (role==="mechanic") mechanics.push(d);

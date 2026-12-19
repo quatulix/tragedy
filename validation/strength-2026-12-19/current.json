@@ -1,0 +1,5177 @@
+{
+  "method": "Primary estimate from three separate Linux Elo fits. All reported score intervals describe paired fixture resampling. WDL is wins, draws, losses. The direct scores describe the second build. Screens and duels are unranked.",
+  "samples": {
+    "accord190-new": {
+      "games": 28,
+      "points": 16.0,
+      "wdl": [
+        15,
+        2,
+        11
+      ],
+      "inputs": 113276,
+      "seconds": 32985.056,
+      "pooled_apm": 206.049673,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "accord190-old": {
+      "games": 28,
+      "points": 15.5,
+      "wdl": [
+        15,
+        1,
+        12
+      ],
+      "inputs": 108268,
+      "seconds": 32433.056,
+      "pooled_apm": 200.291949,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "field146-new": {
+      "games": 16,
+      "points": 5.5,
+      "wdl": [
+        5,
+        1,
+        10
+      ],
+      "inputs": 60008,
+      "seconds": 19920.032,
+      "pooled_apm": 180.746698,
+      "peak_second": 10,
+      "peak_minute": 299
+    },
+    "field146-old": {
+      "games": 16,
+      "points": 6.0,
+      "wdl": [
+        5,
+        2,
+        9
+      ],
+      "inputs": 60209,
+      "seconds": 19299.032,
+      "pooled_apm": 187.187627,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "optics147-new": {
+      "games": 8,
+      "points": 3.0,
+      "wdl": [
+        2,
+        2,
+        4
+      ],
+      "inputs": 35469,
+      "seconds": 10689.016,
+      "pooled_apm": 199.095969,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "optics147-old": {
+      "games": 8,
+      "points": 1.5,
+      "wdl": [
+        1,
+        1,
+        6
+      ],
+      "inputs": 29857,
+      "seconds": 10095.016,
+      "pooled_apm": 177.455885,
+      "peak_second": 10,
+      "peak_minute": 298
+    },
+    "paths167-crisscross": {
+      "games": 8,
+      "points": 3.0,
+      "wdl": [
+        2,
+        2,
+        4
+      ],
+      "inputs": 33913,
+      "seconds": 10821.016,
+      "pooled_apm": 188.039644,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "paths167-harbor3": {
+      "games": 8,
+      "points": 1.0,
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "inputs": 33852,
+      "seconds": 11052.016,
+      "pooled_apm": 183.778236,
+      "peak_second": 10,
+      "peak_minute": 298
+    },
+    "paths167-sextant": {
+      "games": 8,
+      "points": 2.0,
+      "wdl": [
+        1,
+        2,
+        5
+      ],
+      "inputs": 33864,
+      "seconds": 10923.016,
+      "pooled_apm": 186.014559,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "ranks183-company": {
+      "games": 8,
+      "points": 0.0,
+      "wdl": [
+        0,
+        0,
+        8
+      ],
+      "inputs": 26062,
+      "seconds": 9876.016,
+      "pooled_apm": 158.335102,
+      "peak_second": 10,
+      "peak_minute": 299
+    },
+    "ranks183-harbor3": {
+      "games": 8,
+      "points": 0.5,
+      "wdl": [
+        0,
+        1,
+        7
+      ],
+      "inputs": 27312,
+      "seconds": 9786.016,
+      "pooled_apm": 167.455275,
+      "peak_second": 10,
+      "peak_minute": 297
+    },
+    "ranks183-phalanx": {
+      "games": 8,
+      "points": 0.0,
+      "wdl": [
+        0,
+        0,
+        8
+      ],
+      "inputs": 23925,
+      "seconds": 9252.016,
+      "pooled_apm": 155.155374,
+      "peak_second": 10,
+      "peak_minute": 297
+    },
+    "refit165-harbor3": {
+      "games": 28,
+      "points": 13.5,
+      "wdl": [
+        12,
+        3,
+        13
+      ],
+      "inputs": 111444,
+      "seconds": 33744.056,
+      "pooled_apm": 198.157566,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "refit165-prospect": {
+      "games": 28,
+      "points": 13.0,
+      "wdl": [
+        11,
+        4,
+        13
+      ],
+      "inputs": 95966,
+      "seconds": 30948.056,
+      "pooled_apm": 186.052397,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "refit165-rotation": {
+      "games": 28,
+      "points": 11.5,
+      "wdl": [
+        10,
+        3,
+        15
+      ],
+      "inputs": 103094,
+      "seconds": 32061.056,
+      "pooled_apm": 192.933134,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "repeat207-new": {
+      "games": 16,
+      "points": 4.0,
+      "wdl": [
+        4,
+        0,
+        12
+      ],
+      "inputs": 57971,
+      "seconds": 19620.032,
+      "pooled_apm": 177.281056,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "repeat207-old": {
+      "games": 16,
+      "points": 3.5,
+      "wdl": [
+        3,
+        1,
+        12
+      ],
+      "inputs": 61539,
+      "seconds": 20841.032,
+      "pooled_apm": 177.16685,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "rescue197-new": {
+      "games": 8,
+      "points": 1.0,
+      "wdl": [
+        0,
+        2,
+        6
+      ],
+      "inputs": 29802,
+      "seconds": 9810.016,
+      "pooled_apm": 182.274932,
+      "peak_second": 10,
+      "peak_minute": 297
+    },
+    "rescue197-old": {
+      "games": 8,
+      "points": 0.5,
+      "wdl": [
+        0,
+        1,
+        7
+      ],
+      "inputs": 28249,
+      "seconds": 9798.016,
+      "pooled_apm": 172.988082,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "starts173-harbor3": {
+      "games": 16,
+      "points": 4.0,
+      "wdl": [
+        3,
+        2,
+        11
+      ],
+      "inputs": 58986,
+      "seconds": 20178.032,
+      "pooled_apm": 175.396689,
+      "peak_second": 10,
+      "peak_minute": 299
+    },
+    "starts173-livewire": {
+      "games": 16,
+      "points": 3.0,
+      "wdl": [
+        2,
+        2,
+        12
+      ],
+      "inputs": 59434,
+      "seconds": 20328.032,
+      "pooled_apm": 175.424753,
+      "peak_second": 10,
+      "peak_minute": 298
+    },
+    "starts173-windmill": {
+      "games": 16,
+      "points": 5.5,
+      "wdl": [
+        5,
+        1,
+        10
+      ],
+      "inputs": 62027,
+      "seconds": 19314.032,
+      "pooled_apm": 192.689957,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "survey195-new": {
+      "games": 8,
+      "points": 3.0,
+      "wdl": [
+        2,
+        2,
+        4
+      ],
+      "inputs": 33493,
+      "seconds": 10149.016,
+      "pooled_apm": 198.007373,
+      "peak_second": 10,
+      "peak_minute": 300
+    },
+    "survey195-old": {
+      "games": 8,
+      "points": 2.5,
+      "wdl": [
+        2,
+        1,
+        5
+      ],
+      "inputs": 33239,
+      "seconds": 10461.016,
+      "pooled_apm": 190.644962,
+      "peak_second": 10,
+      "peak_minute": 299
+    },
+    "tabs146-harbor3": {
+      "games": 84,
+      "points": 48.0,
+      "wdl": [
+        43,
+        10,
+        31
+      ],
+      "inputs": 339285,
+      "seconds": 101772.168,
+      "pooled_apm": 200.0262,
+      "peak_second": 10,
+      "peak_minute": 300,
+      "mean_elo": 1558.046154
+    },
+    "tabs146-levy3": {
+      "games": 84,
+      "points": 44.0,
+      "wdl": [
+        40,
+        8,
+        36
+      ],
+      "inputs": 317398,
+      "seconds": 97392.168,
+      "pooled_apm": 195.538105,
+      "peak_second": 10,
+      "peak_minute": 300,
+      "mean_elo": 1508.183656
+    },
+    "tabs146-origin3": {
+      "games": 84,
+      "points": 22.5,
+      "wdl": [
+        15,
+        15,
+        54
+      ],
+      "inputs": 374425,
+      "seconds": 99963.168,
+      "pooled_apm": 224.737775,
+      "peak_second": 10,
+      "peak_minute": 300,
+      "mean_elo": 1257.274781
+    }
+  },
+  "rounds": {
+    "tabs146-harbor3": [
+      {
+        "rep": 1,
+        "elo": 1541.951205,
+        "games": 28,
+        "points": 15.5,
+        "wdl": [
+          14,
+          3,
+          11
+        ]
+      },
+      {
+        "rep": 2,
+        "elo": 1555.798828,
+        "games": 28,
+        "points": 16.0,
+        "wdl": [
+          14,
+          4,
+          10
+        ]
+      },
+      {
+        "rep": 3,
+        "elo": 1576.388429,
+        "games": 28,
+        "points": 16.5,
+        "wdl": [
+          15,
+          3,
+          10
+        ]
+      }
+    ],
+    "tabs146-levy3": [
+      {
+        "rep": 1,
+        "elo": 1502.088216,
+        "games": 28,
+        "points": 14.5,
+        "wdl": [
+          13,
+          3,
+          12
+        ]
+      },
+      {
+        "rep": 2,
+        "elo": 1503.590242,
+        "games": 28,
+        "points": 14.5,
+        "wdl": [
+          13,
+          3,
+          12
+        ]
+      },
+      {
+        "rep": 3,
+        "elo": 1518.872511,
+        "games": 28,
+        "points": 15.0,
+        "wdl": [
+          14,
+          2,
+          12
+        ]
+      }
+    ],
+    "tabs146-origin3": [
+      {
+        "rep": 1,
+        "elo": 1254.607526,
+        "games": 28,
+        "points": 7.5,
+        "wdl": [
+          5,
+          5,
+          18
+        ]
+      },
+      {
+        "rep": 2,
+        "elo": 1258.728056,
+        "games": 28,
+        "points": 7.5,
+        "wdl": [
+          5,
+          5,
+          18
+        ]
+      },
+      {
+        "rep": 3,
+        "elo": 1258.488759,
+        "games": 28,
+        "points": 7.5,
+        "wdl": [
+          5,
+          5,
+          18
+        ]
+      }
+    ]
+  },
+  "league": {
+    "origin3/harbor3": {
+      "before": "tabs146-origin3",
+      "after": "tabs146-harbor3",
+      "splits": {
+        "Gamma": [
+          5.5,
+          23.0,
+          42
+        ],
+        "BoneCrusher!": [
+          0.0,
+          4.0,
+          12
+        ],
+        "position 1": [
+          10.0,
+          27.0,
+          42
+        ],
+        "round 1": [
+          7.5,
+          15.5,
+          28
+        ],
+        "all": [
+          22.5,
+          48.0,
+          84
+        ],
+        "position 2": [
+          12.5,
+          21.0,
+          42
+        ],
+        "Cobra": [
+          0.0,
+          1.5,
+          12
+        ],
+        "Hover AI": [
+          6.5,
+          12.0,
+          12
+        ],
+        "Nexus": [
+          5.5,
+          10.0,
+          12
+        ],
+        "NullBot": [
+          1.0,
+          9.0,
+          12
+        ],
+        "SemperFi": [
+          0.0,
+          0.5,
+          12
+        ],
+        "Turtle AI": [
+          9.5,
+          11.0,
+          12
+        ],
+        "Monocot": [
+          17.0,
+          25.0,
+          42
+        ],
+        "round 2": [
+          7.5,
+          16.0,
+          28
+        ],
+        "round 3": [
+          7.5,
+          16.5,
+          28
+        ]
+      },
+      "same_seed": {
+        "before": 15.5,
+        "after": 32.5,
+        "n": 53,
+        "better": 24,
+        "worse": 0,
+        "equal": 29
+      },
+      "score_rate_change_pp": 30.357143,
+      "by_start_95_pp": [
+        18.452381,
+        42.857143
+      ],
+      "by_map_opponent_95_pp": [
+        16.071429,
+        45.833333
+      ],
+      "unshared_across_fixtures": {
+        "before_distinct": 78,
+        "after_distinct": 77,
+        "repeated_values": 1,
+        "retained": 76,
+        "before_points": 22.5,
+        "after_points": 45.0,
+        "same_seed": 46
+      },
+      "sensitivity": {
+        "all": {
+          "original": {
+            "games_per_build": 84,
+            "points": [
+              22.5,
+              48.0
+            ],
+            "mean_elo": [
+              1257.274781,
+              1558.046154
+            ],
+            "delta": 300.771373,
+            "rounds": [
+              287.343679,
+              297.070771,
+              317.89967
+            ]
+          },
+          "independent": {
+            "games_per_build": 84,
+            "points": [
+              22.5,
+              48.0
+            ],
+            "mean_elo": [
+              1245.022006,
+              1569.473689
+            ],
+            "delta": 324.451683,
+            "rounds": [
+              311.64901,
+              320.890307,
+              340.815733
+            ]
+          }
+        },
+        "without BoneCrusher!": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1312.12473,
+              1587.601751
+            ],
+            "delta": 275.477022,
+            "rounds": [
+              272.071033,
+              266.23422,
+              288.125813
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1299.725876,
+              1597.944118
+            ],
+            "delta": 298.218241,
+            "rounds": [
+              295.239155,
+              289.039275,
+              310.376294
+            ]
+          }
+        },
+        "without Cobra": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              46.5
+            ],
+            "mean_elo": [
+              1318.214755,
+              1612.775376
+            ],
+            "delta": 294.560621,
+            "rounds": [
+              278.99515,
+              312.239675,
+              292.44704
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              46.5
+            ],
+            "mean_elo": [
+              1312.434812,
+              1632.848246
+            ],
+            "delta": 320.413434,
+            "rounds": [
+              306.736461,
+              338.971256,
+              315.532584
+            ]
+          }
+        },
+        "without Hover AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              16.0,
+              36.0
+            ],
+            "mean_elo": [
+              1229.460548,
+              1490.140486
+            ],
+            "delta": 260.679939,
+            "rounds": [
+              259.790724,
+              248.095428,
+              274.153663
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              16.0,
+              36.0
+            ],
+            "mean_elo": [
+              1216.977979,
+              1496.603969
+            ],
+            "delta": 279.62599,
+            "rounds": [
+              280.74469,
+              266.904396,
+              291.228885
+            ]
+          }
+        },
+        "without Nexus": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              17.0,
+              38.0
+            ],
+            "mean_elo": [
+              1232.794285,
+              1530.281374
+            ],
+            "delta": 297.487089,
+            "rounds": [
+              261.999483,
+              316.367106,
+              314.094678
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              17.0,
+              38.0
+            ],
+            "mean_elo": [
+              1224.189588,
+              1530.981762
+            ],
+            "delta": 306.792174,
+            "rounds": [
+              271.603956,
+              325.20084,
+              323.571726
+            ]
+          }
+        },
+        "without NullBot": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              21.5,
+              39.0
+            ],
+            "mean_elo": [
+              1287.943933,
+              1533.423789
+            ],
+            "delta": 245.479856,
+            "rounds": [
+              235.128732,
+              228.350499,
+              272.960338
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              21.5,
+              39.0
+            ],
+            "mean_elo": [
+              1284.708745,
+              1537.501624
+            ],
+            "delta": 252.792879,
+            "rounds": [
+              240.563922,
+              236.471809,
+              281.342905
+            ]
+          }
+        },
+        "without SemperFi": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              47.5
+            ],
+            "mean_elo": [
+              1323.542592,
+              1630.657823
+            ],
+            "delta": 307.115231,
+            "rounds": [
+              300.295506,
+              311.254547,
+              309.79564
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              47.5
+            ],
+            "mean_elo": [
+              1307.278019,
+              1643.828742
+            ],
+            "delta": 336.550723,
+            "rounds": [
+              331.002473,
+              339.787128,
+              338.862569
+            ]
+          }
+        },
+        "without Turtle AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              13.0,
+              37.0
+            ],
+            "mean_elo": [
+              1181.658028,
+              1514.834559
+            ],
+            "delta": 333.17653,
+            "rounds": [
+              320.602481,
+              304.951651,
+              373.97546
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              13.0,
+              37.0
+            ],
+            "mean_elo": [
+              1172.617109,
+              1520.671768
+            ],
+            "delta": 348.054659,
+            "rounds": [
+              336.503051,
+              318.54771,
+              389.113216
+            ]
+          }
+        },
+        "without Gamma": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              17.0,
+              25.0
+            ],
+            "mean_elo": [
+              1409.351552,
+              1580.871153
+            ],
+            "delta": 171.519601,
+            "rounds": [
+              160.830414,
+              126.819763,
+              226.908625
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              17.0,
+              25.0
+            ],
+            "mean_elo": [
+              1408.075261,
+              1579.069921
+            ],
+            "delta": 170.99466,
+            "rounds": [
+              163.031472,
+              124.924214,
+              225.028294
+            ]
+          }
+        },
+        "without Monocot": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              5.5,
+              23.0
+            ],
+            "mean_elo": [
+              1171.935239,
+              1530.208225
+            ],
+            "delta": 358.272986,
+            "rounds": [
+              335.197574,
+              399.313717,
+              340.307667
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              5.5,
+              23.0
+            ],
+            "mean_elo": [
+              1159.673976,
+              1543.330004
+            ],
+            "delta": 383.656029,
+            "rounds": [
+              357.984515,
+              429.550796,
+              363.432774
+            ]
+          }
+        }
+      },
+      "at_eight_minutes": {
+        "total_pairs": 84,
+        "observed": 84,
+        "completed_oil_8": [
+          {
+            "own": 8.785714,
+            "opponent": 16.97619,
+            "balance": -8.190476
+          },
+          {
+            "own": 14.380952,
+            "opponent": 12.72619,
+            "balance": 1.654762
+          }
+        ],
+        "units_8": [
+          {
+            "own": 18.107143,
+            "opponent": 13.988095,
+            "balance": 4.119048
+          },
+          {
+            "own": 19.404762,
+            "opponent": 11.928571,
+            "balance": 7.47619
+          }
+        ],
+        "built_8": [
+          {
+            "own": 20.059524,
+            "opponent": 15.75,
+            "balance": 4.309524
+          },
+          {
+            "own": 24.880952,
+            "opponent": 16.083333,
+            "balance": 8.797619
+          }
+        ],
+        "credited_losses_8": [
+          {
+            "own": 3.833333,
+            "opponent": 3.642857,
+            "balance": 0.190476
+          },
+          {
+            "own": 7.392857,
+            "opponent": 5.833333,
+            "balance": 1.559524
+          }
+        ],
+        "lost_trucks_8": [
+          {
+            "own": 0.690476,
+            "opponent": 0.416667,
+            "balance": 0.27381
+          },
+          {
+            "own": 0.583333,
+            "opponent": 1.27381,
+            "balance": -0.690476
+          }
+        ],
+        "research_8": [
+          {
+            "own": 12.392857,
+            "opponent": 15.107143,
+            "balance": -2.714286
+          },
+          {
+            "own": 11.488095,
+            "opponent": 15.238095,
+            "balance": -3.75
+          }
+        ]
+      },
+      "against": {
+        "BoneCrusher!": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 6.166667,
+              "opponent": 21.25,
+              "balance": -15.083333
+            },
+            {
+              "own": 12.25,
+              "opponent": 13.666667,
+              "balance": -1.416667
+            }
+          ],
+          "units_8": [
+            {
+              "own": 15.916667,
+              "opponent": 18.666667,
+              "balance": -2.75
+            },
+            {
+              "own": 16.916667,
+              "opponent": 14.166667,
+              "balance": 2.75
+            }
+          ],
+          "built_8": [
+            {
+              "own": 18.416667,
+              "opponent": 20.166667,
+              "balance": -1.75
+            },
+            {
+              "own": 24.583333,
+              "opponent": 19.75,
+              "balance": 4.833333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 4.5,
+              "opponent": 2.916667,
+              "balance": 1.583333
+            },
+            {
+              "own": 9.5,
+              "opponent": 5.5,
+              "balance": 4.0
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0.916667,
+              "opponent": 1.333333,
+              "balance": -0.416667
+            },
+            {
+              "own": 1,
+              "opponent": 2,
+              "balance": -1
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.666667,
+              "opponent": 14.833333,
+              "balance": -2.166667
+            },
+            {
+              "own": 11.75,
+              "opponent": 15.166667,
+              "balance": -3.416667
+            }
+          ]
+        },
+        "Cobra": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 7.166667,
+              "opponent": 21.666667,
+              "balance": -14.5
+            },
+            {
+              "own": 11.25,
+              "opponent": 17.666667,
+              "balance": -6.416667
+            }
+          ],
+          "units_8": [
+            {
+              "own": 14.25,
+              "opponent": 20.583333,
+              "balance": -6.333333
+            },
+            {
+              "own": 13.916667,
+              "opponent": 15.833333,
+              "balance": -1.916667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 19.916667,
+              "opponent": 22.583333,
+              "balance": -2.666667
+            },
+            {
+              "own": 25.333333,
+              "opponent": 21,
+              "balance": 4.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 7.583333,
+              "opponent": 4,
+              "balance": 3.583333
+            },
+            {
+              "own": 13.416667,
+              "opponent": 7.083333,
+              "balance": 6.333333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.166667,
+              "opponent": 0.083333,
+              "balance": 1.083333
+            },
+            {
+              "own": 1.5,
+              "opponent": 0.5,
+              "balance": 1.0
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.25,
+              "opponent": 17.083333,
+              "balance": -4.833333
+            },
+            {
+              "own": 11.25,
+              "opponent": 16.916667,
+              "balance": -5.666667
+            }
+          ]
+        },
+        "Hover AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 12.583333,
+              "opponent": 7.583333,
+              "balance": 5.0
+            },
+            {
+              "own": 21.583333,
+              "opponent": 4.25,
+              "balance": 17.333333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 23.333333,
+              "opponent": 3.166667,
+              "balance": 20.166667
+            },
+            {
+              "own": 26,
+              "opponent": 1.666667,
+              "balance": 24.333333
+            }
+          ],
+          "built_8": [
+            {
+              "own": 21.5,
+              "opponent": 2.583333,
+              "balance": 18.916667
+            },
+            {
+              "own": 24.333333,
+              "opponent": 2.416667,
+              "balance": 21.916667
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0.166667,
+              "opponent": 1.416667,
+              "balance": -1.25
+            },
+            {
+              "own": 0.333333,
+              "opponent": 2.75,
+              "balance": -2.416667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.25,
+              "balance": -0.25
+            },
+            {
+              "own": 0,
+              "opponent": 1.5,
+              "balance": -1.5
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.083333,
+              "opponent": 18,
+              "balance": -5.916667
+            },
+            {
+              "own": 11.5,
+              "opponent": 17.916667,
+              "balance": -6.416667
+            }
+          ]
+        },
+        "Nexus": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 9.25,
+              "opponent": 18.75,
+              "balance": -9.5
+            },
+            {
+              "own": 13.333333,
+              "opponent": 14.416667,
+              "balance": -1.083333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 22.25,
+              "opponent": 18,
+              "balance": 4.25
+            },
+            {
+              "own": 26.75,
+              "opponent": 17.666667,
+              "balance": 9.083333
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.25,
+              "opponent": 16.666667,
+              "balance": 3.583333
+            },
+            {
+              "own": 24.75,
+              "opponent": 17.416667,
+              "balance": 7.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0,
+              "opponent": 0.666667,
+              "balance": -0.666667
+            },
+            {
+              "own": 0,
+              "opponent": 1.75,
+              "balance": -1.75
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.666667,
+              "balance": -0.666667
+            },
+            {
+              "own": 0,
+              "opponent": 1.666667,
+              "balance": -1.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.75,
+              "opponent": 14.083333,
+              "balance": -1.333333
+            },
+            {
+              "own": 11.666667,
+              "opponent": 13.75,
+              "balance": -2.083333
+            }
+          ]
+        },
+        "NullBot": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 8.833333,
+              "opponent": 17.166667,
+              "balance": -8.333333
+            },
+            {
+              "own": 14.5,
+              "opponent": 12.916667,
+              "balance": 1.583333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 15.166667,
+              "opponent": 14.666667,
+              "balance": 0.5
+            },
+            {
+              "own": 17,
+              "opponent": 13.083333,
+              "balance": 3.916667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.333333,
+              "opponent": 21.166667,
+              "balance": -0.833333
+            },
+            {
+              "own": 25.416667,
+              "opponent": 23.25,
+              "balance": 2.166667
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 6.583333,
+              "opponent": 8.416667,
+              "balance": -1.833333
+            },
+            {
+              "own": 10.166667,
+              "opponent": 12.166667,
+              "balance": -2.0
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.25,
+              "opponent": 0.166667,
+              "balance": 1.083333
+            },
+            {
+              "own": 0.25,
+              "opponent": 0.916667,
+              "balance": -0.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12,
+              "opponent": 11.666667,
+              "balance": 0.333333
+            },
+            {
+              "own": 11.416667,
+              "opponent": 11.083333,
+              "balance": 0.333333
+            }
+          ]
+        },
+        "SemperFi": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 5.416667,
+              "opponent": 22.5,
+              "balance": -17.083333
+            },
+            {
+              "own": 9.916667,
+              "opponent": 18.666667,
+              "balance": -8.75
+            }
+          ],
+          "units_8": [
+            {
+              "own": 13.416667,
+              "opponent": 16.25,
+              "balance": -2.833333
+            },
+            {
+              "own": 12.25,
+              "opponent": 15.416667,
+              "balance": -3.166667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 19.416667,
+              "opponent": 22.25,
+              "balance": -2.833333
+            },
+            {
+              "own": 25.166667,
+              "opponent": 23.666667,
+              "balance": 1.5
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 7.833333,
+              "opponent": 7.833333,
+              "balance": 0.0
+            },
+            {
+              "own": 14.75,
+              "opponent": 10.166667,
+              "balance": 4.583333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.5,
+              "opponent": 0.166667,
+              "balance": 1.333333
+            },
+            {
+              "own": 1.25,
+              "opponent": 0.916667,
+              "balance": 0.333333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.666667,
+              "opponent": 15.916667,
+              "balance": -3.25
+            },
+            {
+              "own": 11.583333,
+              "opponent": 17.083333,
+              "balance": -5.5
+            }
+          ]
+        },
+        "Turtle AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 12.083333,
+              "opponent": 9.916667,
+              "balance": 2.166667
+            },
+            {
+              "own": 17.833333,
+              "opponent": 7.5,
+              "balance": 10.333333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 22.416667,
+              "opponent": 6.583333,
+              "balance": 15.833333
+            },
+            {
+              "own": 23,
+              "opponent": 5.666667,
+              "balance": 17.333333
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.583333,
+              "opponent": 4.833333,
+              "balance": 15.75
+            },
+            {
+              "own": 24.583333,
+              "opponent": 5.083333,
+              "balance": 19.5
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0.166667,
+              "opponent": 0.25,
+              "balance": -0.083333
+            },
+            {
+              "own": 3.583333,
+              "opponent": 1.416667,
+              "balance": 2.166667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.25,
+              "balance": -0.25
+            },
+            {
+              "own": 0.083333,
+              "opponent": 1.416667,
+              "balance": -1.333333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.333333,
+              "opponent": 14.166667,
+              "balance": -1.833333
+            },
+            {
+              "own": 11.25,
+              "opponent": 14.75,
+              "balance": -3.5
+            }
+          ]
+        }
+      }
+    },
+    "harbor3/levy3": {
+      "before": "tabs146-harbor3",
+      "after": "tabs146-levy3",
+      "splits": {
+        "Gamma": [
+          23.0,
+          20.0,
+          42
+        ],
+        "BoneCrusher!": [
+          4.0,
+          2.5,
+          12
+        ],
+        "position 1": [
+          27.0,
+          24.0,
+          42
+        ],
+        "round 1": [
+          15.5,
+          14.5,
+          28
+        ],
+        "all": [
+          48.0,
+          44.0,
+          84
+        ],
+        "position 2": [
+          21.0,
+          20.0,
+          42
+        ],
+        "Cobra": [
+          1.5,
+          0.0,
+          12
+        ],
+        "Hover AI": [
+          12.0,
+          11.5,
+          12
+        ],
+        "Nexus": [
+          10.0,
+          11.0,
+          12
+        ],
+        "NullBot": [
+          9.0,
+          8.0,
+          12
+        ],
+        "SemperFi": [
+          0.5,
+          0.0,
+          12
+        ],
+        "Turtle AI": [
+          11.0,
+          11.0,
+          12
+        ],
+        "Monocot": [
+          25.0,
+          24.0,
+          42
+        ],
+        "round 2": [
+          16.0,
+          14.5,
+          28
+        ],
+        "round 3": [
+          16.5,
+          15.0,
+          28
+        ]
+      },
+      "same_seed": {
+        "before": 34.5,
+        "after": 34.0,
+        "n": 59,
+        "better": 6,
+        "worse": 7,
+        "equal": 46
+      },
+      "score_rate_change_pp": -4.761905,
+      "by_start_95_pp": [
+        -10.119048,
+        0.0
+      ],
+      "by_map_opponent_95_pp": [
+        -10.119048,
+        0.595238
+      ],
+      "unshared_across_fixtures": {
+        "before_distinct": 77,
+        "after_distinct": 77,
+        "repeated_values": 1,
+        "retained": 76,
+        "before_points": 45.0,
+        "after_points": 42.5,
+        "same_seed": 51
+      },
+      "sensitivity": {
+        "all": {
+          "original": {
+            "games_per_build": 84,
+            "points": [
+              48.0,
+              44.0
+            ],
+            "mean_elo": [
+              1558.046154,
+              1508.183656
+            ],
+            "delta": -49.862498,
+            "rounds": [
+              -39.862988,
+              -52.208586,
+              -57.515919
+            ]
+          },
+          "independent": {
+            "games_per_build": 84,
+            "points": [
+              48.0,
+              44.0
+            ],
+            "mean_elo": [
+              1569.473689,
+              1517.855148
+            ],
+            "delta": -51.618541,
+            "rounds": [
+              -41.487728,
+              -54.749353,
+              -58.618542
+            ]
+          }
+        },
+        "without BoneCrusher!": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              44.0,
+              41.5
+            ],
+            "mean_elo": [
+              1587.601751,
+              1550.049736
+            ],
+            "delta": -37.552015,
+            "rounds": [
+              -25.195123,
+              -42.023016,
+              -45.437906
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              44.0,
+              41.5
+            ],
+            "mean_elo": [
+              1597.944118,
+              1558.779827
+            ],
+            "delta": -39.164291,
+            "rounds": [
+              -26.244461,
+              -44.349138,
+              -46.899273
+            ]
+          }
+        },
+        "without Cobra": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              46.5,
+              44.0
+            ],
+            "mean_elo": [
+              1612.775376,
+              1580.472606
+            ],
+            "delta": -32.30277,
+            "rounds": [
+              -20.462656,
+              -56.047986,
+              -20.397667
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              46.5,
+              44.0
+            ],
+            "mean_elo": [
+              1632.848246,
+              1599.957046
+            ],
+            "delta": -32.8912,
+            "rounds": [
+              -22.109271,
+              -57.925465,
+              -18.638864
+            ]
+          }
+        },
+        "without Hover AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              36.0,
+              32.5
+            ],
+            "mean_elo": [
+              1490.140486,
+              1443.4294
+            ],
+            "delta": -46.711086,
+            "rounds": [
+              -23.412678,
+              -53.542535,
+              -63.178045
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              36.0,
+              32.5
+            ],
+            "mean_elo": [
+              1496.603969,
+              1449.132287
+            ],
+            "delta": -47.471682,
+            "rounds": [
+              -21.943758,
+              -56.325034,
+              -64.146254
+            ]
+          }
+        },
+        "without Nexus": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              38.0,
+              33.0
+            ],
+            "mean_elo": [
+              1530.281374,
+              1460.504733
+            ],
+            "delta": -69.776641,
+            "rounds": [
+              -21.099033,
+              -103.478571,
+              -84.75232
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              38.0,
+              33.0
+            ],
+            "mean_elo": [
+              1530.981762,
+              1459.739615
+            ],
+            "delta": -71.242147,
+            "rounds": [
+              -22.565321,
+              -105.202746,
+              -85.958374
+            ]
+          }
+        },
+        "without NullBot": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              39.0,
+              36.0
+            ],
+            "mean_elo": [
+              1533.423789,
+              1487.299258
+            ],
+            "delta": -46.124531,
+            "rounds": [
+              -70.043588,
+              -0.036461,
+              -68.293543
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              39.0,
+              36.0
+            ],
+            "mean_elo": [
+              1537.501624,
+              1490.188633
+            ],
+            "delta": -47.312991,
+            "rounds": [
+              -70.347921,
+              -2.087038,
+              -69.504012
+            ]
+          }
+        },
+        "without SemperFi": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              47.5,
+              44.0
+            ],
+            "mean_elo": [
+              1630.657823,
+              1585.540679
+            ],
+            "delta": -45.117145,
+            "rounds": [
+              -41.974098,
+              -55.253407,
+              -38.12393
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              47.5,
+              44.0
+            ],
+            "mean_elo": [
+              1643.828742,
+              1594.884015
+            ],
+            "delta": -48.944727,
+            "rounds": [
+              -46.341015,
+              -58.727612,
+              -41.765556
+            ]
+          }
+        },
+        "without Turtle AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              37.0,
+              33.0
+            ],
+            "mean_elo": [
+              1514.834559,
+              1459.506189
+            ],
+            "delta": -55.328369,
+            "rounds": [
+              -69.016774,
+              -33.522544,
+              -63.44579
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              37.0,
+              33.0
+            ],
+            "mean_elo": [
+              1520.671768,
+              1464.358999
+            ],
+            "delta": -56.312769,
+            "rounds": [
+              -72.06937,
+              -33.034829,
+              -63.834108
+            ]
+          }
+        },
+        "without Gamma": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              25.0,
+              24.0
+            ],
+            "mean_elo": [
+              1580.871153,
+              1558.548413
+            ],
+            "delta": -22.322739,
+            "rounds": [
+              -2.178332,
+              -64.789886,
+              0.0
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              25.0,
+              24.0
+            ],
+            "mean_elo": [
+              1579.069921,
+              1556.790627
+            ],
+            "delta": -22.279294,
+            "rounds": [
+              -3.894991,
+              -62.942891,
+              0.0
+            ]
+          }
+        },
+        "without Monocot": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              23.0,
+              20.0
+            ],
+            "mean_elo": [
+              1530.208225,
+              1469.271008
+            ],
+            "delta": -60.937217,
+            "rounds": [
+              -61.035294,
+              -27.449801,
+              -94.326555
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              23.0,
+              20.0
+            ],
+            "mean_elo": [
+              1543.330004,
+              1481.285489
+            ],
+            "delta": -62.044515,
+            "rounds": [
+              -61.210617,
+              -28.264171,
+              -96.658757
+            ]
+          }
+        }
+      },
+      "at_eight_minutes": {
+        "total_pairs": 84,
+        "observed": 84,
+        "completed_oil_8": [
+          {
+            "own": 14.380952,
+            "opponent": 12.72619,
+            "balance": 1.654762
+          },
+          {
+            "own": 14.535714,
+            "opponent": 12.511905,
+            "balance": 2.02381
+          }
+        ],
+        "units_8": [
+          {
+            "own": 19.404762,
+            "opponent": 11.928571,
+            "balance": 7.47619
+          },
+          {
+            "own": 19.809524,
+            "opponent": 11.214286,
+            "balance": 8.595238
+          }
+        ],
+        "built_8": [
+          {
+            "own": 24.880952,
+            "opponent": 16.083333,
+            "balance": 8.797619
+          },
+          {
+            "own": 25.309524,
+            "opponent": 15.738095,
+            "balance": 9.571429
+          }
+        ],
+        "credited_losses_8": [
+          {
+            "own": 7.392857,
+            "opponent": 5.833333,
+            "balance": 1.559524
+          },
+          {
+            "own": 7.321429,
+            "opponent": 6.297619,
+            "balance": 1.02381
+          }
+        ],
+        "lost_trucks_8": [
+          {
+            "own": 0.583333,
+            "opponent": 1.27381,
+            "balance": -0.690476
+          },
+          {
+            "own": 0.380952,
+            "opponent": 1.464286,
+            "balance": -1.083333
+          }
+        ],
+        "research_8": [
+          {
+            "own": 11.488095,
+            "opponent": 15.238095,
+            "balance": -3.75
+          },
+          {
+            "own": 11.571429,
+            "opponent": 15.333333,
+            "balance": -3.761905
+          }
+        ]
+      },
+      "against": {
+        "BoneCrusher!": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 12.25,
+              "opponent": 13.666667,
+              "balance": -1.416667
+            },
+            {
+              "own": 12.333333,
+              "opponent": 14.166667,
+              "balance": -1.833333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 16.916667,
+              "opponent": 14.166667,
+              "balance": 2.75
+            },
+            {
+              "own": 19.5,
+              "opponent": 13.75,
+              "balance": 5.75
+            }
+          ],
+          "built_8": [
+            {
+              "own": 24.583333,
+              "opponent": 19.75,
+              "balance": 4.833333
+            },
+            {
+              "own": 25.083333,
+              "opponent": 18.75,
+              "balance": 6.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 9.5,
+              "opponent": 5.5,
+              "balance": 4.0
+            },
+            {
+              "own": 7.5,
+              "opponent": 5.583333,
+              "balance": 1.916667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1,
+              "opponent": 2,
+              "balance": -1
+            },
+            {
+              "own": 0.25,
+              "opponent": 2.583333,
+              "balance": -2.333333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.75,
+              "opponent": 15.166667,
+              "balance": -3.416667
+            },
+            {
+              "own": 12,
+              "opponent": 14.333333,
+              "balance": -2.333333
+            }
+          ]
+        },
+        "Cobra": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 11.25,
+              "opponent": 17.666667,
+              "balance": -6.416667
+            },
+            {
+              "own": 12.25,
+              "opponent": 16.25,
+              "balance": -4.0
+            }
+          ],
+          "units_8": [
+            {
+              "own": 13.916667,
+              "opponent": 15.833333,
+              "balance": -1.916667
+            },
+            {
+              "own": 14.083333,
+              "opponent": 15.25,
+              "balance": -1.166667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 25.333333,
+              "opponent": 21,
+              "balance": 4.333333
+            },
+            {
+              "own": 25.416667,
+              "opponent": 21.083333,
+              "balance": 4.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 13.416667,
+              "opponent": 7.083333,
+              "balance": 6.333333
+            },
+            {
+              "own": 13.25,
+              "opponent": 7.75,
+              "balance": 5.5
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.5,
+              "opponent": 0.5,
+              "balance": 1.0
+            },
+            {
+              "own": 0.916667,
+              "opponent": 0.25,
+              "balance": 0.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.25,
+              "opponent": 16.916667,
+              "balance": -5.666667
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17,
+              "balance": -5.333333
+            }
+          ]
+        },
+        "Hover AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 21.583333,
+              "opponent": 4.25,
+              "balance": 17.333333
+            },
+            {
+              "own": 19.416667,
+              "opponent": 4.833333,
+              "balance": 14.583333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 26,
+              "opponent": 1.666667,
+              "balance": 24.333333
+            },
+            {
+              "own": 26,
+              "opponent": 1.166667,
+              "balance": 24.833333
+            }
+          ],
+          "built_8": [
+            {
+              "own": 24.333333,
+              "opponent": 2.416667,
+              "balance": 21.916667
+            },
+            {
+              "own": 24.666667,
+              "opponent": 2.5,
+              "balance": 22.166667
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0.333333,
+              "opponent": 2.75,
+              "balance": -2.416667
+            },
+            {
+              "own": 0.666667,
+              "opponent": 3.333333,
+              "balance": -2.666667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 1.5,
+              "balance": -1.5
+            },
+            {
+              "own": 0,
+              "opponent": 1.5,
+              "balance": -1.5
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.5,
+              "opponent": 17.916667,
+              "balance": -6.416667
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17.416667,
+              "balance": -5.75
+            }
+          ]
+        },
+        "Nexus": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 13.333333,
+              "opponent": 14.416667,
+              "balance": -1.083333
+            },
+            {
+              "own": 14.583333,
+              "opponent": 13.666667,
+              "balance": 0.916667
+            }
+          ],
+          "units_8": [
+            {
+              "own": 26.75,
+              "opponent": 17.666667,
+              "balance": 9.083333
+            },
+            {
+              "own": 28,
+              "opponent": 17.333333,
+              "balance": 10.666667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 24.75,
+              "opponent": 17.416667,
+              "balance": 7.333333
+            },
+            {
+              "own": 26.083333,
+              "opponent": 18,
+              "balance": 8.083333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0,
+              "opponent": 1.75,
+              "balance": -1.75
+            },
+            {
+              "own": 0.083333,
+              "opponent": 2.666667,
+              "balance": -2.583333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 1.666667,
+              "balance": -1.666667
+            },
+            {
+              "own": 0,
+              "opponent": 2.416667,
+              "balance": -2.416667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.666667,
+              "opponent": 13.75,
+              "balance": -2.083333
+            },
+            {
+              "own": 11.25,
+              "opponent": 14.416667,
+              "balance": -3.166667
+            }
+          ]
+        },
+        "NullBot": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 14.5,
+              "opponent": 12.916667,
+              "balance": 1.583333
+            },
+            {
+              "own": 14.583333,
+              "opponent": 12.833333,
+              "balance": 1.75
+            }
+          ],
+          "units_8": [
+            {
+              "own": 17,
+              "opponent": 13.083333,
+              "balance": 3.916667
+            },
+            {
+              "own": 17,
+              "opponent": 11.083333,
+              "balance": 5.916667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 25.416667,
+              "opponent": 23.25,
+              "balance": 2.166667
+            },
+            {
+              "own": 25.166667,
+              "opponent": 21.166667,
+              "balance": 4.0
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 10.166667,
+              "opponent": 12.166667,
+              "balance": -2.0
+            },
+            {
+              "own": 9.25,
+              "opponent": 12.083333,
+              "balance": -2.833333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0.25,
+              "opponent": 0.916667,
+              "balance": -0.666667
+            },
+            {
+              "own": 0.583333,
+              "opponent": 1.25,
+              "balance": -0.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.416667,
+              "opponent": 11.083333,
+              "balance": 0.333333
+            },
+            {
+              "own": 11.333333,
+              "opponent": 12.083333,
+              "balance": -0.75
+            }
+          ]
+        },
+        "SemperFi": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 9.916667,
+              "opponent": 18.666667,
+              "balance": -8.75
+            },
+            {
+              "own": 10.833333,
+              "opponent": 18.833333,
+              "balance": -8.0
+            }
+          ],
+          "units_8": [
+            {
+              "own": 12.25,
+              "opponent": 15.416667,
+              "balance": -3.166667
+            },
+            {
+              "own": 12.25,
+              "opponent": 14.5,
+              "balance": -2.25
+            }
+          ],
+          "built_8": [
+            {
+              "own": 25.166667,
+              "opponent": 23.666667,
+              "balance": 1.5
+            },
+            {
+              "own": 25.666667,
+              "opponent": 23.666667,
+              "balance": 2.0
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 14.75,
+              "opponent": 10.166667,
+              "balance": 4.583333
+            },
+            {
+              "own": 15.25,
+              "opponent": 11.083333,
+              "balance": 4.166667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.25,
+              "opponent": 0.916667,
+              "balance": 0.333333
+            },
+            {
+              "own": 0.75,
+              "opponent": 0.666667,
+              "balance": 0.083333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.583333,
+              "opponent": 17.083333,
+              "balance": -5.5
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17.416667,
+              "balance": -5.75
+            }
+          ]
+        },
+        "Turtle AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 17.833333,
+              "opponent": 7.5,
+              "balance": 10.333333
+            },
+            {
+              "own": 17.75,
+              "opponent": 7,
+              "balance": 10.75
+            }
+          ],
+          "units_8": [
+            {
+              "own": 23,
+              "opponent": 5.666667,
+              "balance": 17.333333
+            },
+            {
+              "own": 21.833333,
+              "opponent": 5.416667,
+              "balance": 16.416667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 24.583333,
+              "opponent": 5.083333,
+              "balance": 19.5
+            },
+            {
+              "own": 25.083333,
+              "opponent": 5,
+              "balance": 20.083333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 3.583333,
+              "opponent": 1.416667,
+              "balance": 2.166667
+            },
+            {
+              "own": 5.25,
+              "opponent": 1.583333,
+              "balance": 3.666667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0.083333,
+              "opponent": 1.416667,
+              "balance": -1.333333
+            },
+            {
+              "own": 0.166667,
+              "opponent": 1.583333,
+              "balance": -1.416667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 11.25,
+              "opponent": 14.75,
+              "balance": -3.5
+            },
+            {
+              "own": 11.416667,
+              "opponent": 14.666667,
+              "balance": -3.25
+            }
+          ]
+        }
+      }
+    },
+    "origin3/levy3": {
+      "before": "tabs146-origin3",
+      "after": "tabs146-levy3",
+      "splits": {
+        "Gamma": [
+          5.5,
+          20.0,
+          42
+        ],
+        "BoneCrusher!": [
+          0.0,
+          2.5,
+          12
+        ],
+        "position 1": [
+          10.0,
+          24.0,
+          42
+        ],
+        "round 1": [
+          7.5,
+          14.5,
+          28
+        ],
+        "all": [
+          22.5,
+          44.0,
+          84
+        ],
+        "position 2": [
+          12.5,
+          20.0,
+          42
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          12
+        ],
+        "Hover AI": [
+          6.5,
+          11.5,
+          12
+        ],
+        "Nexus": [
+          5.5,
+          11.0,
+          12
+        ],
+        "NullBot": [
+          1.0,
+          8.0,
+          12
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          12
+        ],
+        "Turtle AI": [
+          9.5,
+          11.0,
+          12
+        ],
+        "Monocot": [
+          17.0,
+          24.0,
+          42
+        ],
+        "round 2": [
+          7.5,
+          14.5,
+          28
+        ],
+        "round 3": [
+          7.5,
+          15.0,
+          28
+        ]
+      },
+      "same_seed": {
+        "before": 14.0,
+        "after": 28.0,
+        "n": 50,
+        "better": 19,
+        "worse": 0,
+        "equal": 31
+      },
+      "score_rate_change_pp": 25.595238,
+      "by_start_95_pp": [
+        13.690476,
+        38.095238
+      ],
+      "by_map_opponent_95_pp": [
+        10.714286,
+        41.666667
+      ],
+      "unshared_across_fixtures": {
+        "before_distinct": 78,
+        "after_distinct": 77,
+        "repeated_values": 1,
+        "retained": 76,
+        "before_points": 22.5,
+        "after_points": 42.5,
+        "same_seed": 43
+      },
+      "sensitivity": {
+        "all": {
+          "original": {
+            "games_per_build": 84,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1257.274781,
+              1508.183656
+            ],
+            "delta": 250.908876,
+            "rounds": [
+              247.48069,
+              244.862186,
+              260.383752
+            ]
+          },
+          "independent": {
+            "games_per_build": 84,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1245.022006,
+              1517.855148
+            ],
+            "delta": 272.833143,
+            "rounds": [
+              270.161283,
+              266.140954,
+              282.197191
+            ]
+          }
+        },
+        "without BoneCrusher!": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              41.5
+            ],
+            "mean_elo": [
+              1312.12473,
+              1550.049736
+            ],
+            "delta": 237.925007,
+            "rounds": [
+              246.875909,
+              224.211204,
+              242.687907
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              41.5
+            ],
+            "mean_elo": [
+              1299.725876,
+              1558.779827
+            ],
+            "delta": 259.05395,
+            "rounds": [
+              268.994694,
+              244.690137,
+              263.477021
+            ]
+          }
+        },
+        "without Cobra": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1318.214755,
+              1580.472606
+            ],
+            "delta": 262.257852,
+            "rounds": [
+              258.532494,
+              256.191689,
+              272.049373
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1312.434812,
+              1599.957046
+            ],
+            "delta": 287.522234,
+            "rounds": [
+              284.62719,
+              281.045791,
+              296.89372
+            ]
+          }
+        },
+        "without Hover AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              16.0,
+              32.5
+            ],
+            "mean_elo": [
+              1229.460548,
+              1443.4294
+            ],
+            "delta": 213.968853,
+            "rounds": [
+              236.378046,
+              194.552893,
+              210.975619
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              16.0,
+              32.5
+            ],
+            "mean_elo": [
+              1216.977979,
+              1449.132287
+            ],
+            "delta": 232.154308,
+            "rounds": [
+              258.800932,
+              210.579361,
+              227.08263
+            ]
+          }
+        },
+        "without Nexus": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              17.0,
+              33.0
+            ],
+            "mean_elo": [
+              1232.794285,
+              1460.504733
+            ],
+            "delta": 227.710448,
+            "rounds": [
+              240.90045,
+              212.888536,
+              229.342358
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              17.0,
+              33.0
+            ],
+            "mean_elo": [
+              1224.189588,
+              1459.739615
+            ],
+            "delta": 235.550027,
+            "rounds": [
+              249.038635,
+              219.998095,
+              237.613352
+            ]
+          }
+        },
+        "without NullBot": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              21.5,
+              36.0
+            ],
+            "mean_elo": [
+              1287.943933,
+              1487.299258
+            ],
+            "delta": 199.355325,
+            "rounds": [
+              165.085144,
+              228.314037,
+              204.666795
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              21.5,
+              36.0
+            ],
+            "mean_elo": [
+              1284.708745,
+              1490.188633
+            ],
+            "delta": 205.479888,
+            "rounds": [
+              170.216001,
+              234.384771,
+              211.838893
+            ]
+          }
+        },
+        "without SemperFi": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1323.542592,
+              1585.540679
+            ],
+            "delta": 261.998086,
+            "rounds": [
+              258.321408,
+              256.001141,
+              271.67171
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              22.5,
+              44.0
+            ],
+            "mean_elo": [
+              1307.278019,
+              1594.884015
+            ],
+            "delta": 287.605996,
+            "rounds": [
+              284.661459,
+              281.059517,
+              297.097013
+            ]
+          }
+        },
+        "without Turtle AI": {
+          "original": {
+            "games_per_build": 72,
+            "points": [
+              13.0,
+              33.0
+            ],
+            "mean_elo": [
+              1181.658028,
+              1459.506189
+            ],
+            "delta": 277.848161,
+            "rounds": [
+              251.585708,
+              271.429106,
+              310.52967
+            ]
+          },
+          "independent": {
+            "games_per_build": 72,
+            "points": [
+              13.0,
+              33.0
+            ],
+            "mean_elo": [
+              1172.617109,
+              1464.358999
+            ],
+            "delta": 291.74189,
+            "rounds": [
+              264.433681,
+              285.512881,
+              325.279108
+            ]
+          }
+        },
+        "without Gamma": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              17.0,
+              24.0
+            ],
+            "mean_elo": [
+              1409.351552,
+              1558.548413
+            ],
+            "delta": 149.196861,
+            "rounds": [
+              158.652082,
+              62.029877,
+              226.908625
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              17.0,
+              24.0
+            ],
+            "mean_elo": [
+              1408.075261,
+              1556.790627
+            ],
+            "delta": 148.715366,
+            "rounds": [
+              159.136481,
+              61.981324,
+              225.028294
+            ]
+          }
+        },
+        "without Monocot": {
+          "original": {
+            "games_per_build": 42,
+            "points": [
+              5.5,
+              20.0
+            ],
+            "mean_elo": [
+              1171.935239,
+              1469.271008
+            ],
+            "delta": 297.33577,
+            "rounds": [
+              274.16228,
+              371.863916,
+              245.981112
+            ]
+          },
+          "independent": {
+            "games_per_build": 42,
+            "points": [
+              5.5,
+              20.0
+            ],
+            "mean_elo": [
+              1159.673976,
+              1481.285489
+            ],
+            "delta": 321.611514,
+            "rounds": [
+              296.773898,
+              401.286626,
+              266.774018
+            ]
+          }
+        }
+      },
+      "at_eight_minutes": {
+        "total_pairs": 84,
+        "observed": 84,
+        "completed_oil_8": [
+          {
+            "own": 8.785714,
+            "opponent": 16.97619,
+            "balance": -8.190476
+          },
+          {
+            "own": 14.535714,
+            "opponent": 12.511905,
+            "balance": 2.02381
+          }
+        ],
+        "units_8": [
+          {
+            "own": 18.107143,
+            "opponent": 13.988095,
+            "balance": 4.119048
+          },
+          {
+            "own": 19.809524,
+            "opponent": 11.214286,
+            "balance": 8.595238
+          }
+        ],
+        "built_8": [
+          {
+            "own": 20.059524,
+            "opponent": 15.75,
+            "balance": 4.309524
+          },
+          {
+            "own": 25.309524,
+            "opponent": 15.738095,
+            "balance": 9.571429
+          }
+        ],
+        "credited_losses_8": [
+          {
+            "own": 3.833333,
+            "opponent": 3.642857,
+            "balance": 0.190476
+          },
+          {
+            "own": 7.321429,
+            "opponent": 6.297619,
+            "balance": 1.02381
+          }
+        ],
+        "lost_trucks_8": [
+          {
+            "own": 0.690476,
+            "opponent": 0.416667,
+            "balance": 0.27381
+          },
+          {
+            "own": 0.380952,
+            "opponent": 1.464286,
+            "balance": -1.083333
+          }
+        ],
+        "research_8": [
+          {
+            "own": 12.392857,
+            "opponent": 15.107143,
+            "balance": -2.714286
+          },
+          {
+            "own": 11.571429,
+            "opponent": 15.333333,
+            "balance": -3.761905
+          }
+        ]
+      },
+      "against": {
+        "BoneCrusher!": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 6.166667,
+              "opponent": 21.25,
+              "balance": -15.083333
+            },
+            {
+              "own": 12.333333,
+              "opponent": 14.166667,
+              "balance": -1.833333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 15.916667,
+              "opponent": 18.666667,
+              "balance": -2.75
+            },
+            {
+              "own": 19.5,
+              "opponent": 13.75,
+              "balance": 5.75
+            }
+          ],
+          "built_8": [
+            {
+              "own": 18.416667,
+              "opponent": 20.166667,
+              "balance": -1.75
+            },
+            {
+              "own": 25.083333,
+              "opponent": 18.75,
+              "balance": 6.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 4.5,
+              "opponent": 2.916667,
+              "balance": 1.583333
+            },
+            {
+              "own": 7.5,
+              "opponent": 5.583333,
+              "balance": 1.916667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0.916667,
+              "opponent": 1.333333,
+              "balance": -0.416667
+            },
+            {
+              "own": 0.25,
+              "opponent": 2.583333,
+              "balance": -2.333333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.666667,
+              "opponent": 14.833333,
+              "balance": -2.166667
+            },
+            {
+              "own": 12,
+              "opponent": 14.333333,
+              "balance": -2.333333
+            }
+          ]
+        },
+        "Cobra": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 7.166667,
+              "opponent": 21.666667,
+              "balance": -14.5
+            },
+            {
+              "own": 12.25,
+              "opponent": 16.25,
+              "balance": -4.0
+            }
+          ],
+          "units_8": [
+            {
+              "own": 14.25,
+              "opponent": 20.583333,
+              "balance": -6.333333
+            },
+            {
+              "own": 14.083333,
+              "opponent": 15.25,
+              "balance": -1.166667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 19.916667,
+              "opponent": 22.583333,
+              "balance": -2.666667
+            },
+            {
+              "own": 25.416667,
+              "opponent": 21.083333,
+              "balance": 4.333333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 7.583333,
+              "opponent": 4,
+              "balance": 3.583333
+            },
+            {
+              "own": 13.25,
+              "opponent": 7.75,
+              "balance": 5.5
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.166667,
+              "opponent": 0.083333,
+              "balance": 1.083333
+            },
+            {
+              "own": 0.916667,
+              "opponent": 0.25,
+              "balance": 0.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.25,
+              "opponent": 17.083333,
+              "balance": -4.833333
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17,
+              "balance": -5.333333
+            }
+          ]
+        },
+        "Hover AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 12.583333,
+              "opponent": 7.583333,
+              "balance": 5.0
+            },
+            {
+              "own": 19.416667,
+              "opponent": 4.833333,
+              "balance": 14.583333
+            }
+          ],
+          "units_8": [
+            {
+              "own": 23.333333,
+              "opponent": 3.166667,
+              "balance": 20.166667
+            },
+            {
+              "own": 26,
+              "opponent": 1.166667,
+              "balance": 24.833333
+            }
+          ],
+          "built_8": [
+            {
+              "own": 21.5,
+              "opponent": 2.583333,
+              "balance": 18.916667
+            },
+            {
+              "own": 24.666667,
+              "opponent": 2.5,
+              "balance": 22.166667
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0.166667,
+              "opponent": 1.416667,
+              "balance": -1.25
+            },
+            {
+              "own": 0.666667,
+              "opponent": 3.333333,
+              "balance": -2.666667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.25,
+              "balance": -0.25
+            },
+            {
+              "own": 0,
+              "opponent": 1.5,
+              "balance": -1.5
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.083333,
+              "opponent": 18,
+              "balance": -5.916667
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17.416667,
+              "balance": -5.75
+            }
+          ]
+        },
+        "Nexus": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 9.25,
+              "opponent": 18.75,
+              "balance": -9.5
+            },
+            {
+              "own": 14.583333,
+              "opponent": 13.666667,
+              "balance": 0.916667
+            }
+          ],
+          "units_8": [
+            {
+              "own": 22.25,
+              "opponent": 18,
+              "balance": 4.25
+            },
+            {
+              "own": 28,
+              "opponent": 17.333333,
+              "balance": 10.666667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.25,
+              "opponent": 16.666667,
+              "balance": 3.583333
+            },
+            {
+              "own": 26.083333,
+              "opponent": 18,
+              "balance": 8.083333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0,
+              "opponent": 0.666667,
+              "balance": -0.666667
+            },
+            {
+              "own": 0.083333,
+              "opponent": 2.666667,
+              "balance": -2.583333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.666667,
+              "balance": -0.666667
+            },
+            {
+              "own": 0,
+              "opponent": 2.416667,
+              "balance": -2.416667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.75,
+              "opponent": 14.083333,
+              "balance": -1.333333
+            },
+            {
+              "own": 11.25,
+              "opponent": 14.416667,
+              "balance": -3.166667
+            }
+          ]
+        },
+        "NullBot": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 8.833333,
+              "opponent": 17.166667,
+              "balance": -8.333333
+            },
+            {
+              "own": 14.583333,
+              "opponent": 12.833333,
+              "balance": 1.75
+            }
+          ],
+          "units_8": [
+            {
+              "own": 15.166667,
+              "opponent": 14.666667,
+              "balance": 0.5
+            },
+            {
+              "own": 17,
+              "opponent": 11.083333,
+              "balance": 5.916667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.333333,
+              "opponent": 21.166667,
+              "balance": -0.833333
+            },
+            {
+              "own": 25.166667,
+              "opponent": 21.166667,
+              "balance": 4.0
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 6.583333,
+              "opponent": 8.416667,
+              "balance": -1.833333
+            },
+            {
+              "own": 9.25,
+              "opponent": 12.083333,
+              "balance": -2.833333
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.25,
+              "opponent": 0.166667,
+              "balance": 1.083333
+            },
+            {
+              "own": 0.583333,
+              "opponent": 1.25,
+              "balance": -0.666667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12,
+              "opponent": 11.666667,
+              "balance": 0.333333
+            },
+            {
+              "own": 11.333333,
+              "opponent": 12.083333,
+              "balance": -0.75
+            }
+          ]
+        },
+        "SemperFi": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 5.416667,
+              "opponent": 22.5,
+              "balance": -17.083333
+            },
+            {
+              "own": 10.833333,
+              "opponent": 18.833333,
+              "balance": -8.0
+            }
+          ],
+          "units_8": [
+            {
+              "own": 13.416667,
+              "opponent": 16.25,
+              "balance": -2.833333
+            },
+            {
+              "own": 12.25,
+              "opponent": 14.5,
+              "balance": -2.25
+            }
+          ],
+          "built_8": [
+            {
+              "own": 19.416667,
+              "opponent": 22.25,
+              "balance": -2.833333
+            },
+            {
+              "own": 25.666667,
+              "opponent": 23.666667,
+              "balance": 2.0
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 7.833333,
+              "opponent": 7.833333,
+              "balance": 0.0
+            },
+            {
+              "own": 15.25,
+              "opponent": 11.083333,
+              "balance": 4.166667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 1.5,
+              "opponent": 0.166667,
+              "balance": 1.333333
+            },
+            {
+              "own": 0.75,
+              "opponent": 0.666667,
+              "balance": 0.083333
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.666667,
+              "opponent": 15.916667,
+              "balance": -3.25
+            },
+            {
+              "own": 11.666667,
+              "opponent": 17.416667,
+              "balance": -5.75
+            }
+          ]
+        },
+        "Turtle AI": {
+          "total_pairs": 12,
+          "observed": 12,
+          "completed_oil_8": [
+            {
+              "own": 12.083333,
+              "opponent": 9.916667,
+              "balance": 2.166667
+            },
+            {
+              "own": 17.75,
+              "opponent": 7,
+              "balance": 10.75
+            }
+          ],
+          "units_8": [
+            {
+              "own": 22.416667,
+              "opponent": 6.583333,
+              "balance": 15.833333
+            },
+            {
+              "own": 21.833333,
+              "opponent": 5.416667,
+              "balance": 16.416667
+            }
+          ],
+          "built_8": [
+            {
+              "own": 20.583333,
+              "opponent": 4.833333,
+              "balance": 15.75
+            },
+            {
+              "own": 25.083333,
+              "opponent": 5,
+              "balance": 20.083333
+            }
+          ],
+          "credited_losses_8": [
+            {
+              "own": 0.166667,
+              "opponent": 0.25,
+              "balance": -0.083333
+            },
+            {
+              "own": 5.25,
+              "opponent": 1.583333,
+              "balance": 3.666667
+            }
+          ],
+          "lost_trucks_8": [
+            {
+              "own": 0,
+              "opponent": 0.25,
+              "balance": -0.25
+            },
+            {
+              "own": 0.166667,
+              "opponent": 1.583333,
+              "balance": -1.416667
+            }
+          ],
+          "research_8": [
+            {
+              "own": 12.333333,
+              "opponent": 14.166667,
+              "balance": -1.833333
+            },
+            {
+              "own": 11.416667,
+              "opponent": 14.666667,
+              "balance": -3.25
+            }
+          ]
+        }
+      }
+    }
+  },
+  "screens": {
+    "field146-new": {
+      "before": "field146-old",
+      "after": "field146-new",
+      "splits": {
+        "Gamma": [
+          2.0,
+          2.5,
+          8
+        ],
+        "BoneCrusher!": [
+          1.0,
+          1.5,
+          4
+        ],
+        "position 1": [
+          4.5,
+          3.0,
+          8
+        ],
+        "round 1": [
+          6.0,
+          5.5,
+          16
+        ],
+        "all": [
+          6.0,
+          5.5,
+          16
+        ],
+        "position 2": [
+          1.5,
+          2.5,
+          8
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "NullBot": [
+          3.5,
+          4.0,
+          4
+        ],
+        "SemperFi": [
+          1.5,
+          0.0,
+          4
+        ],
+        "Monocot": [
+          4.0,
+          3.0,
+          8
+        ]
+      },
+      "same_seed": {
+        "before": 2.5,
+        "after": 3.5,
+        "n": 9,
+        "better": 2,
+        "worse": 0,
+        "equal": 7
+      },
+      "score_rate_change_pp": -3.125,
+      "by_start_95_pp": [
+        -21.875,
+        12.5
+      ],
+      "by_map_opponent_95_pp": [
+        -18.75,
+        12.5
+      ]
+    },
+    "optics147-new": {
+      "before": "optics147-old",
+      "after": "optics147-new",
+      "splits": {
+        "Gamma": [
+          0.5,
+          2.0,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.5,
+          2
+        ],
+        "position 1": [
+          1.0,
+          2.0,
+          4
+        ],
+        "round 1": [
+          1.5,
+          3.0,
+          8
+        ],
+        "all": [
+          1.5,
+          3.0,
+          8
+        ],
+        "position 2": [
+          0.5,
+          1.0,
+          4
+        ],
+        "NullBot": [
+          0.5,
+          1.5,
+          2
+        ],
+        "Monocot": [
+          1.0,
+          1.0,
+          4
+        ],
+        "BoneCrusher!": [
+          1.0,
+          1.0,
+          2
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          2
+        ]
+      },
+      "same_seed": {
+        "before": 0.5,
+        "after": 1.5,
+        "n": 3,
+        "better": 2,
+        "worse": 0,
+        "equal": 1
+      },
+      "score_rate_change_pp": 18.75,
+      "by_start_95_pp": [
+        6.25,
+        37.5
+      ],
+      "by_map_opponent_95_pp": [
+        0.0,
+        37.5
+      ]
+    },
+    "refit165-prospect": {
+      "before": "refit165-harbor3",
+      "after": "refit165-prospect",
+      "splits": {
+        "Gamma": [
+          6.0,
+          6.5,
+          14
+        ],
+        "BoneCrusher!": [
+          1.0,
+          0.5,
+          4
+        ],
+        "position 1": [
+          8.5,
+          7.5,
+          14
+        ],
+        "round 1": [
+          13.5,
+          13.0,
+          28
+        ],
+        "all": [
+          13.5,
+          13.0,
+          28
+        ],
+        "position 2": [
+          5.0,
+          5.5,
+          14
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "Hover AI": [
+          4.0,
+          4.0,
+          4
+        ],
+        "Nexus": [
+          3.0,
+          3.0,
+          4
+        ],
+        "NullBot": [
+          2.0,
+          1.5,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          4
+        ],
+        "Turtle AI": [
+          3.5,
+          4.0,
+          4
+        ],
+        "Monocot": [
+          7.5,
+          6.5,
+          14
+        ]
+      },
+      "same_seed": {
+        "before": 7.5,
+        "after": 7.5,
+        "n": 15,
+        "better": 4,
+        "worse": 3,
+        "equal": 8
+      },
+      "score_rate_change_pp": -1.785714,
+      "by_start_95_pp": [
+        -14.285714,
+        8.928571
+      ],
+      "by_map_opponent_95_pp": [
+        -10.714286,
+        7.142857
+      ]
+    },
+    "refit165-rotation": {
+      "before": "refit165-harbor3",
+      "after": "refit165-rotation",
+      "splits": {
+        "Gamma": [
+          6.0,
+          4.5,
+          14
+        ],
+        "BoneCrusher!": [
+          1.0,
+          0.0,
+          4
+        ],
+        "position 1": [
+          8.5,
+          5.0,
+          14
+        ],
+        "round 1": [
+          13.5,
+          11.5,
+          28
+        ],
+        "all": [
+          13.5,
+          11.5,
+          28
+        ],
+        "position 2": [
+          5.0,
+          6.5,
+          14
+        ],
+        "Cobra": [
+          0.0,
+          0.5,
+          4
+        ],
+        "Hover AI": [
+          4.0,
+          3.5,
+          4
+        ],
+        "Nexus": [
+          3.0,
+          3.0,
+          4
+        ],
+        "NullBot": [
+          2.0,
+          1.0,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          4
+        ],
+        "Turtle AI": [
+          3.5,
+          3.5,
+          4
+        ],
+        "Monocot": [
+          7.5,
+          7.0,
+          14
+        ]
+      },
+      "same_seed": {
+        "before": 9.0,
+        "after": 6.0,
+        "n": 17,
+        "better": 2,
+        "worse": 5,
+        "equal": 10
+      },
+      "score_rate_change_pp": -7.142857,
+      "by_start_95_pp": [
+        -21.428571,
+        7.142857
+      ],
+      "by_map_opponent_95_pp": [
+        -19.642857,
+        3.571429
+      ]
+    },
+    "paths167-crisscross": {
+      "before": "paths167-harbor3",
+      "after": "paths167-crisscross",
+      "splits": {
+        "Gamma": [
+          1.0,
+          2.0,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.5,
+          2
+        ],
+        "position 1": [
+          0.5,
+          2.0,
+          4
+        ],
+        "round 1": [
+          1.0,
+          3.0,
+          8
+        ],
+        "all": [
+          1.0,
+          3.0,
+          8
+        ],
+        "position 2": [
+          0.5,
+          1.0,
+          4
+        ],
+        "NullBot": [
+          1.0,
+          1.5,
+          2
+        ],
+        "Monocot": [
+          0.0,
+          1.0,
+          4
+        ],
+        "BoneCrusher!": [
+          0.0,
+          1.0,
+          2
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          2
+        ]
+      },
+      "same_seed": {
+        "before": 1.0,
+        "after": 3.0,
+        "n": 7,
+        "better": 3,
+        "worse": 0,
+        "equal": 4
+      },
+      "score_rate_change_pp": 25.0,
+      "by_start_95_pp": [
+        6.25,
+        50.0
+      ],
+      "by_map_opponent_95_pp": [
+        6.25,
+        43.75
+      ]
+    },
+    "paths167-sextant": {
+      "before": "paths167-harbor3",
+      "after": "paths167-sextant",
+      "splits": {
+        "Gamma": [
+          1.0,
+          1.5,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          2
+        ],
+        "position 1": [
+          0.5,
+          1.5,
+          4
+        ],
+        "round 1": [
+          1.0,
+          2.0,
+          8
+        ],
+        "all": [
+          1.0,
+          2.0,
+          8
+        ],
+        "position 2": [
+          0.5,
+          0.5,
+          4
+        ],
+        "NullBot": [
+          1.0,
+          1.5,
+          2
+        ],
+        "Monocot": [
+          0.0,
+          0.5,
+          4
+        ],
+        "BoneCrusher!": [
+          0.0,
+          0.5,
+          2
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          2
+        ]
+      },
+      "same_seed": {
+        "before": 0.5,
+        "after": 1.0,
+        "n": 5,
+        "better": 1,
+        "worse": 0,
+        "equal": 4
+      },
+      "score_rate_change_pp": 12.5,
+      "by_start_95_pp": [
+        0.0,
+        31.25
+      ],
+      "by_map_opponent_95_pp": [
+        0.0,
+        25.0
+      ]
+    },
+    "starts173-livewire": {
+      "before": "starts173-harbor3",
+      "after": "starts173-livewire",
+      "splits": {
+        "Gamma": [
+          2.0,
+          1.5,
+          8
+        ],
+        "BoneCrusher!": [
+          0.5,
+          1.0,
+          4
+        ],
+        "position 1": [
+          2.0,
+          0.5,
+          8
+        ],
+        "round 1": [
+          4.0,
+          3.0,
+          16
+        ],
+        "all": [
+          4.0,
+          3.0,
+          16
+        ],
+        "position 2": [
+          2.0,
+          2.5,
+          8
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "NullBot": [
+          3.5,
+          2.0,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          4
+        ],
+        "Monocot": [
+          2.0,
+          1.5,
+          8
+        ]
+      },
+      "same_seed": {
+        "before": 3.0,
+        "after": 3.0,
+        "n": 12,
+        "better": 2,
+        "worse": 2,
+        "equal": 8
+      },
+      "score_rate_change_pp": -6.25,
+      "by_start_95_pp": [
+        -25.0,
+        9.375
+      ],
+      "by_map_opponent_95_pp": [
+        -21.875,
+        6.25
+      ]
+    },
+    "starts173-windmill": {
+      "before": "starts173-harbor3",
+      "after": "starts173-windmill",
+      "splits": {
+        "Gamma": [
+          2.0,
+          3.5,
+          8
+        ],
+        "BoneCrusher!": [
+          0.5,
+          1.0,
+          4
+        ],
+        "position 1": [
+          2.0,
+          1.5,
+          8
+        ],
+        "round 1": [
+          4.0,
+          5.5,
+          16
+        ],
+        "all": [
+          4.0,
+          5.5,
+          16
+        ],
+        "position 2": [
+          2.0,
+          4.0,
+          8
+        ],
+        "Cobra": [
+          0.0,
+          1.0,
+          4
+        ],
+        "NullBot": [
+          3.5,
+          2.5,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          1.0,
+          4
+        ],
+        "Monocot": [
+          2.0,
+          2.0,
+          8
+        ]
+      },
+      "same_seed": {
+        "before": 2.5,
+        "after": 3.0,
+        "n": 7,
+        "better": 2,
+        "worse": 2,
+        "equal": 3
+      },
+      "score_rate_change_pp": 9.375,
+      "by_start_95_pp": [
+        -15.625,
+        34.375
+      ],
+      "by_map_opponent_95_pp": [
+        -12.5,
+        31.25
+      ]
+    },
+    "ranks183-company": {
+      "before": "ranks183-harbor3",
+      "after": "ranks183-company",
+      "splits": {
+        "Gamma": [
+          0.5,
+          0.0,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "position 1": [
+          0.5,
+          0.0,
+          4
+        ],
+        "round 1": [
+          0.5,
+          0.0,
+          8
+        ],
+        "all": [
+          0.5,
+          0.0,
+          8
+        ],
+        "position 2": [
+          0.0,
+          0.0,
+          4
+        ],
+        "SemperFi": [
+          0.5,
+          0.0,
+          4
+        ],
+        "Monocot": [
+          0.0,
+          0.0,
+          4
+        ]
+      },
+      "same_seed": {
+        "before": 0.5,
+        "after": 0.0,
+        "n": 3,
+        "better": 0,
+        "worse": 1,
+        "equal": 2
+      },
+      "score_rate_change_pp": -6.25,
+      "by_start_95_pp": [
+        -18.75,
+        0.0
+      ],
+      "by_map_opponent_95_pp": [
+        -18.75,
+        0.0
+      ]
+    },
+    "ranks183-phalanx": {
+      "before": "ranks183-harbor3",
+      "after": "ranks183-phalanx",
+      "splits": {
+        "Gamma": [
+          0.5,
+          0.0,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "position 1": [
+          0.5,
+          0.0,
+          4
+        ],
+        "round 1": [
+          0.5,
+          0.0,
+          8
+        ],
+        "all": [
+          0.5,
+          0.0,
+          8
+        ],
+        "position 2": [
+          0.0,
+          0.0,
+          4
+        ],
+        "SemperFi": [
+          0.5,
+          0.0,
+          4
+        ],
+        "Monocot": [
+          0.0,
+          0.0,
+          4
+        ]
+      },
+      "same_seed": {
+        "before": 0.5,
+        "after": 0.0,
+        "n": 6,
+        "better": 0,
+        "worse": 1,
+        "equal": 5
+      },
+      "score_rate_change_pp": -6.25,
+      "by_start_95_pp": [
+        -18.75,
+        0.0
+      ],
+      "by_map_opponent_95_pp": [
+        -18.75,
+        0.0
+      ]
+    },
+    "accord190-new": {
+      "before": "accord190-old",
+      "after": "accord190-new",
+      "splits": {
+        "Gamma": [
+          7.5,
+          6.5,
+          14
+        ],
+        "BoneCrusher!": [
+          1.0,
+          1.0,
+          4
+        ],
+        "position 1": [
+          9.5,
+          9.5,
+          14
+        ],
+        "round 1": [
+          15.5,
+          16.0,
+          28
+        ],
+        "all": [
+          15.5,
+          16.0,
+          28
+        ],
+        "position 2": [
+          6.0,
+          6.5,
+          14
+        ],
+        "Cobra": [
+          0.5,
+          1.0,
+          4
+        ],
+        "Hover AI": [
+          4.0,
+          4.0,
+          4
+        ],
+        "Nexus": [
+          4.0,
+          3.5,
+          4
+        ],
+        "NullBot": [
+          2.0,
+          3.0,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          4
+        ],
+        "Turtle AI": [
+          4.0,
+          3.5,
+          4
+        ],
+        "Monocot": [
+          8.0,
+          9.5,
+          14
+        ]
+      },
+      "same_seed": {
+        "before": 11.5,
+        "after": 12.0,
+        "n": 19,
+        "better": 2,
+        "worse": 3,
+        "equal": 14
+      },
+      "score_rate_change_pp": 1.785714,
+      "by_start_95_pp": [
+        -8.928571,
+        14.285714
+      ],
+      "by_map_opponent_95_pp": [
+        -8.928571,
+        14.285714
+      ]
+    },
+    "survey195-new": {
+      "before": "survey195-old",
+      "after": "survey195-new",
+      "splits": {
+        "Gamma": [
+          2.0,
+          2.0,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.5,
+          2
+        ],
+        "position 1": [
+          1.5,
+          2.0,
+          4
+        ],
+        "round 1": [
+          2.5,
+          3.0,
+          8
+        ],
+        "all": [
+          2.5,
+          3.0,
+          8
+        ],
+        "position 2": [
+          1.0,
+          1.0,
+          4
+        ],
+        "NullBot": [
+          2.0,
+          1.5,
+          2
+        ],
+        "Monocot": [
+          0.5,
+          1.0,
+          4
+        ],
+        "BoneCrusher!": [
+          0.5,
+          1.0,
+          2
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          2
+        ]
+      },
+      "same_seed": {
+        "before": 1.5,
+        "after": 2.0,
+        "n": 5,
+        "better": 2,
+        "worse": 1,
+        "equal": 2
+      },
+      "score_rate_change_pp": 6.25,
+      "by_start_95_pp": [
+        -12.5,
+        25.0
+      ],
+      "by_map_opponent_95_pp": [
+        -12.5,
+        25.0
+      ]
+    },
+    "rescue197-new": {
+      "before": "rescue197-old",
+      "after": "rescue197-new",
+      "splits": {
+        "Gamma": [
+          0.5,
+          0.5,
+          4
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          2
+        ],
+        "position 1": [
+          0.0,
+          0.5,
+          4
+        ],
+        "round 1": [
+          0.5,
+          1.0,
+          8
+        ],
+        "all": [
+          0.5,
+          1.0,
+          8
+        ],
+        "position 2": [
+          0.5,
+          0.5,
+          4
+        ],
+        "NullBot": [
+          0.5,
+          0.5,
+          2
+        ],
+        "Monocot": [
+          0.0,
+          0.5,
+          4
+        ],
+        "BoneCrusher!": [
+          0.0,
+          0.5,
+          2
+        ],
+        "SemperFi": [
+          0.0,
+          0.0,
+          2
+        ]
+      },
+      "same_seed": {
+        "before": 0.0,
+        "after": 0.5,
+        "n": 2,
+        "better": 1,
+        "worse": 0,
+        "equal": 1
+      },
+      "score_rate_change_pp": 6.25,
+      "by_start_95_pp": [
+        0.0,
+        18.75
+      ],
+      "by_map_opponent_95_pp": [
+        0.0,
+        18.75
+      ]
+    },
+    "repeat207-new": {
+      "before": "repeat207-old",
+      "after": "repeat207-new",
+      "splits": {
+        "Gamma": [
+          1.5,
+          3.0,
+          8
+        ],
+        "BoneCrusher!": [
+          0.5,
+          1.0,
+          4
+        ],
+        "position 1": [
+          2.5,
+          1.0,
+          8
+        ],
+        "round 1": [
+          3.5,
+          4.0,
+          16
+        ],
+        "all": [
+          3.5,
+          4.0,
+          16
+        ],
+        "position 2": [
+          1.0,
+          3.0,
+          8
+        ],
+        "Cobra": [
+          0.0,
+          0.0,
+          4
+        ],
+        "NullBot": [
+          3.0,
+          2.0,
+          4
+        ],
+        "SemperFi": [
+          0.0,
+          1.0,
+          4
+        ],
+        "Monocot": [
+          2.0,
+          1.0,
+          8
+        ]
+      },
+      "same_seed": {
+        "before": 1.0,
+        "after": 3.0,
+        "n": 11,
+        "better": 3,
+        "worse": 1,
+        "equal": 7
+      },
+      "score_rate_change_pp": 3.125,
+      "by_start_95_pp": [
+        -25.0,
+        31.25
+      ],
+      "by_map_opponent_95_pp": [
+        -15.625,
+        21.875
+      ]
+    }
+  },
+  "direct": {
+    "tabs-direct": {
+      "before": "origin3",
+      "after": "harbor3",
+      "maps": {
+        "Gamma": {
+          "games": 8,
+          "points": 7.0,
+          "wdl": [
+            6,
+            2,
+            0
+          ]
+        },
+        "Monocot": {
+          "games": 8,
+          "points": 8.0,
+          "wdl": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "games": 16,
+      "points": 15.0,
+      "wdl": [
+        14,
+        2,
+        0
+      ]
+    },
+    "tabs-extra": {
+      "before": "origin3",
+      "after": "harbor3",
+      "maps": {
+        "Sk-FishNets": {
+          "games": 8,
+          "points": 5.0,
+          "wdl": [
+            3,
+            4,
+            1
+          ]
+        },
+        "Sk-Mountain": {
+          "games": 8,
+          "points": 3.5,
+          "wdl": [
+            3,
+            1,
+            4
+          ]
+        },
+        "Sk-Rush": {
+          "games": 8,
+          "points": 8.0,
+          "wdl": [
+            8,
+            0,
+            0
+          ]
+        }
+      },
+      "games": 24,
+      "points": 16.5,
+      "wdl": [
+        14,
+        5,
+        5
+      ]
+    },
+    "tabs-rival": {
+      "before": "harbor3",
+      "after": "levy3",
+      "maps": {
+        "Gamma": {
+          "games": 8,
+          "points": 4.5,
+          "wdl": [
+            3,
+            3,
+            2
+          ]
+        },
+        "Monocot": {
+          "games": 8,
+          "points": 4.0,
+          "wdl": [
+            4,
+            0,
+            4
+          ]
+        }
+      },
+      "games": 16,
+      "points": 8.5,
+      "wdl": [
+        7,
+        3,
+        6
+      ]
+    }
+  },
+  "formation_orders": {
+    "ranks183-company": {
+      "inputs": 304,
+      "commands": 54,
+      "success": 54,
+      "recipients": 70,
+      "unique": 59,
+      "repeated": 11,
+      "games": 8,
+      "with_wave": 8,
+      "first_wave_ms": 2173416,
+      "peak": 4
+    },
+    "ranks183-harbor3": {
+      "inputs": 0,
+      "commands": 0,
+      "success": 0,
+      "recipients": 0,
+      "unique": 0,
+      "repeated": 0,
+      "games": 8,
+      "with_wave": 8,
+      "first_wave_ms": 1562816,
+      "peak": 0
+    },
+    "ranks183-phalanx": {
+      "inputs": 2266,
+      "commands": 468,
+      "success": 468,
+      "recipients": 897,
+      "unique": 100,
+      "repeated": 797,
+      "games": 8,
+      "with_wave": 8,
+      "first_wave_ms": 2619216,
+      "peak": 32
+    }
+  },
+  "at_eight_minutes_by_cohort": {
+    "tabs146-harbor3": {
+      "cobra_and_semperfi": {
+        "games": 24,
+        "points": 2.0,
+        "wdl": [
+          1,
+          2,
+          21
+        ],
+        "observed": 24,
+        "built_at_least_as_many_but_fewer_alive": 14,
+        "completed_oil_8": {
+          "lower": 21,
+          "higher": 2,
+          "equal": 1,
+          "mean_gap": -7.583333
+        },
+        "units_8": {
+          "lower": 16,
+          "higher": 8,
+          "equal": 0,
+          "mean_gap": -2.541667
+        },
+        "built_8": {
+          "lower": 2,
+          "higher": 19,
+          "equal": 3,
+          "mean_gap": 2.916667
+        },
+        "research_8": {
+          "lower": 24,
+          "higher": 0,
+          "equal": 0,
+          "mean_gap": -5.583333
+        },
+        "lost_trucks_8": {
+          "lower": 7,
+          "higher": 13,
+          "equal": 4,
+          "mean_gap": 0.666667
+        }
+      },
+      "losses": {
+        "games": 31,
+        "points": 0.0,
+        "wdl": [
+          0,
+          0,
+          31
+        ],
+        "observed": 31,
+        "built_at_least_as_many_but_fewer_alive": 15,
+        "completed_oil_8": {
+          "lower": 28,
+          "higher": 1,
+          "equal": 2,
+          "mean_gap": -7.806452
+        },
+        "units_8": {
+          "lower": 20,
+          "higher": 10,
+          "equal": 1,
+          "mean_gap": -2.645161
+        },
+        "built_8": {
+          "lower": 6,
+          "higher": 22,
+          "equal": 3,
+          "mean_gap": 2.580645
+        },
+        "research_8": {
+          "lower": 29,
+          "higher": 1,
+          "equal": 1,
+          "mean_gap": -4.451613
+        },
+        "lost_trucks_8": {
+          "lower": 6,
+          "higher": 15,
+          "equal": 10,
+          "mean_gap": 0.580645
+        }
+      }
+    },
+    "tabs146-levy3": {
+      "cobra_and_semperfi": {
+        "games": 24,
+        "points": 0.0,
+        "wdl": [
+          0,
+          0,
+          24
+        ],
+        "observed": 24,
+        "built_at_least_as_many_but_fewer_alive": 11,
+        "completed_oil_8": {
+          "lower": 20,
+          "higher": 2,
+          "equal": 2,
+          "mean_gap": -6.0
+        },
+        "units_8": {
+          "lower": 14,
+          "higher": 8,
+          "equal": 2,
+          "mean_gap": -1.708333
+        },
+        "built_8": {
+          "lower": 3,
+          "higher": 20,
+          "equal": 1,
+          "mean_gap": 3.166667
+        },
+        "research_8": {
+          "lower": 24,
+          "higher": 0,
+          "equal": 0,
+          "mean_gap": -5.541667
+        },
+        "lost_trucks_8": {
+          "lower": 6,
+          "higher": 12,
+          "equal": 6,
+          "mean_gap": 0.375
+        }
+      },
+      "losses": {
+        "games": 36,
+        "points": 0.0,
+        "wdl": [
+          0,
+          0,
+          36
+        ],
+        "observed": 36,
+        "built_at_least_as_many_but_fewer_alive": 13,
+        "completed_oil_8": {
+          "lower": 29,
+          "higher": 3,
+          "equal": 4,
+          "mean_gap": -5.305556
+        },
+        "units_8": {
+          "lower": 17,
+          "higher": 16,
+          "equal": 3,
+          "mean_gap": -0.138889
+        },
+        "built_8": {
+          "lower": 5,
+          "higher": 29,
+          "equal": 2,
+          "mean_gap": 3.111111
+        },
+        "research_8": {
+          "lower": 32,
+          "higher": 2,
+          "equal": 2,
+          "mean_gap": -4.305556
+        },
+        "lost_trucks_8": {
+          "lower": 15,
+          "higher": 14,
+          "equal": 7,
+          "mean_gap": -0.166667
+        }
+      }
+    },
+    "tabs146-origin3": {
+      "cobra_and_semperfi": {
+        "games": 24,
+        "points": 0.0,
+        "wdl": [
+          0,
+          0,
+          24
+        ],
+        "observed": 24,
+        "built_at_least_as_many_but_fewer_alive": 2,
+        "completed_oil_8": {
+          "lower": 24,
+          "higher": 0,
+          "equal": 0,
+          "mean_gap": -15.791667
+        },
+        "units_8": {
+          "lower": 16,
+          "higher": 4,
+          "equal": 4,
+          "mean_gap": -4.583333
+        },
+        "built_8": {
+          "lower": 20,
+          "higher": 2,
+          "equal": 2,
+          "mean_gap": -2.75
+        },
+        "research_8": {
+          "lower": 22,
+          "higher": 1,
+          "equal": 1,
+          "mean_gap": -4.041667
+        },
+        "lost_trucks_8": {
+          "lower": 0,
+          "higher": 19,
+          "equal": 5,
+          "mean_gap": 1.208333
+        }
+      },
+      "losses": {
+        "games": 54,
+        "points": 0.0,
+        "wdl": [
+          0,
+          0,
+          54
+        ],
+        "observed": 54,
+        "built_at_least_as_many_but_fewer_alive": 5,
+        "completed_oil_8": {
+          "lower": 49,
+          "higher": 4,
+          "equal": 1,
+          "mean_gap": -12.759259
+        },
+        "units_8": {
+          "lower": 32,
+          "higher": 17,
+          "equal": 5,
+          "mean_gap": -0.962963
+        },
+        "built_8": {
+          "lower": 36,
+          "higher": 14,
+          "equal": 4,
+          "mean_gap": -0.296296
+        },
+        "research_8": {
+          "lower": 41,
+          "higher": 8,
+          "equal": 5,
+          "mean_gap": -2.555556
+        },
+        "lost_trucks_8": {
+          "lower": 4,
+          "higher": 31,
+          "equal": 19,
+          "mean_gap": 0.685185
+        }
+      }
+    }
+  }
+}

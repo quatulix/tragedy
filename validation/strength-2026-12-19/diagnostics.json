@@ -1,0 +1,2863 @@
+{
+  "method": "Retrospective inventory of short, unscored development games. The first player is the reference within each stopped panel. Keep all requested fixtures. The 840 s sample in early92 is below the earliest terminal result. Instrumented scripts are diagnostic packages only.",
+  "instrumented": {
+    "labtrace": "1f722001c85a50c44874f10286c791e9076e7d246631c0b28983233fdad6d4eb",
+    "plotcam": "ff542160745d6ac3db6b5b19a6e9b485f66b5f8fbd749465eef94203375387d2",
+    "vision31obsreticle": "6bcc0de43a87330886353d604412c42f20fa9ba0793edd0d97706fa6957ea3f8",
+    "vision31obsquay": "5bb12084f7431fb559144be1b7bd12d83b3f897ad46dd39cf774e3bf51c06895",
+    "vision31obssentry": "8efcb1d35b4b675147d37ce4e5c37e59c556da3ddf52660e4f0a8c19bb76d9f9"
+  },
+  "schedules": {
+    "arch22": {
+      "arms": [
+        "redoubt",
+        "arch"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "arcs161": {
+      "arms": [
+        "harbor3",
+        "crisscross",
+        "sextant",
+        "mosaic"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "bench11": {
+      "arms": [
+        "grade",
+        "scaffold",
+        "terrace"
+      ],
+      "cutoff": 180,
+      "planned": 180,
+      "observer": "d192a6b672c72625e17abe7cc58e5e589afed65464f6834995800dd250f96464",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "bench13": {
+      "arms": [
+        "grade",
+        "balcony",
+        "plinth"
+      ],
+      "cutoff": 180,
+      "planned": 180,
+      "observer": "d192a6b672c72625e17abe7cc58e5e589afed65464f6834995800dd250f96464",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "bends33": {
+      "arms": [
+        "quay",
+        "contour",
+        "crossbeam",
+        "curve"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "beyond39": {
+      "arms": [
+        "crossbeam",
+        "span",
+        "slip",
+        "ferry"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "blocks83": {
+      "arms": [
+        "quay",
+        "permit",
+        "zoning",
+        "sidestep",
+        "plat"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "capacity62": {
+      "arms": [
+        "quay",
+        "reservoir",
+        "abacus",
+        "quartet"
+      ],
+      "cutoff": 720,
+      "planned": 720,
+      "observer": "c05efc2197d14176a834bbf81be3a1dee789ba4131410271a1cc5d15fc9cec60",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "chain19": {
+      "arms": [
+        "rivet",
+        "relaylab"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "chain68": {
+      "arms": [
+        "quay",
+        "laminate",
+        "ribbon",
+        "tensile"
+      ],
+      "cutoff": 840,
+      "planned": 840,
+      "observer": "9d09b037dc596ae306c210ecde7bbf796fa4730d2ef2a4b0999edfbf7e05e82c",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "coast44": {
+      "arms": [
+        "quay",
+        "skirt",
+        "rampart",
+        "levee"
+      ],
+      "cutoff": 540,
+      "planned": 540,
+      "observer": "53d64db00479450b5564ab82c36a7830f673692ee8715223ef7f1d1ba3b46ee8",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "course87": {
+      "arms": [
+        "dividend",
+        "seminar",
+        "practicum",
+        "graduate"
+      ],
+      "cutoff": 900,
+      "planned": 900,
+      "observer": "928562d692af0af3837e3be4c0eb5cfb3fc4fe5ab50bc6b4e099d08b493611f1",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "courses32": {
+      "arms": [
+        "quay",
+        "crossbeam",
+        "detour",
+        "outrigger"
+      ],
+      "cutoff": 330,
+      "planned": 330,
+      "observer": "de1fea135bfa574d3d7301661f4aeb234121d1122083196085d85b3dcbebd086",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "cover196": {
+      "arms": [
+        "crisscross",
+        "dory",
+        "brigade",
+        "bivouac"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "cover25": {
+      "arms": [
+        "arch",
+        "blockhouse"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "crew23": {
+      "arms": [
+        "quay",
+        "billet",
+        "coupling",
+        "cadre"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "crowd06": {
+      "arms": [
+        "convoy",
+        "lanes",
+        "freight",
+        "bypass"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Turtle AI",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "dock42": {
+      "arms": [
+        "quay",
+        "flotilla",
+        "broadside",
+        "gunboat"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "docks90": {
+      "arms": [
+        "quay",
+        "leeward",
+        "clutch",
+        "tandem",
+        "gantry"
+      ],
+      "cutoff": 780,
+      "planned": 780,
+      "observer": "935444d37e82b4a0205430835068c67d0805c81ffa589fd59b87e5022c04e936",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "duty189": {
+      "arms": [
+        "harbor3",
+        "rigger",
+        "shuttle",
+        "fieldcrew"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "early92": {
+      "arms": [
+        "graduate",
+        "elective",
+        "major",
+        "stipend",
+        "charter"
+      ],
+      "cutoff": 840,
+      "planned": 900,
+      "observer": "928562d692af0af3837e3be4c0eb5cfb3fc4fe5ab50bc6b4e099d08b493611f1",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "escort20": {
+      "arms": [
+        "quay",
+        "escort"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "extra38": {
+      "arms": [
+        "crossbeam",
+        "reach",
+        "tangent"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "front37": {
+      "arms": [
+        "quay",
+        "shelf",
+        "crossbeam",
+        "shoal"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "gate07": {
+      "arms": [
+        "tiles",
+        "trailhead"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Turtle AI",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "grid15": {
+      "arms": [
+        "quay",
+        "gridline"
+      ],
+      "cutoff": 300,
+      "planned": 300,
+      "observer": "8de39d2e1ae779f5177b721a20b56d9e3ff520d958ab203d828b0cbc008a33a6",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "grid17": {
+      "arms": [
+        "quay",
+        "busbar"
+      ],
+      "cutoff": 300,
+      "planned": 300,
+      "observer": "8de39d2e1ae779f5177b721a20b56d9e3ff520d958ab203d828b0cbc008a33a6",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "hills10": {
+      "arms": [
+        "quay",
+        "grade"
+      ],
+      "cutoff": 180,
+      "planned": 180,
+      "observer": "d192a6b672c72625e17abe7cc58e5e589afed65464f6834995800dd250f96464",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "industry131": {
+      "arms": [
+        "harbor",
+        "bastion2",
+        "canton",
+        "academy131"
+      ],
+      "cutoff": 720,
+      "planned": 720,
+      "observer": "c05efc2197d14176a834bbf81be3a1dee789ba4131410271a1cc5d15fc9cec60",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "junction200": {
+      "arms": [
+        "lifebuoy",
+        "midway",
+        "shepherd",
+        "footbridge"
+      ],
+      "cutoff": 540,
+      "planned": 540,
+      "observer": "53d64db00479450b5564ab82c36a7830f673692ee8715223ef7f1d1ba3b46ee8",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "labtrace": {
+      "arms": [
+        "labtrace"
+      ],
+      "cutoff": 240,
+      "planned": 240,
+      "observer": "9a962d57c5c16231b1f41ce71ae083197f9d4e96b55414ee57f46cb0918445bf",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ]
+      ]
+    },
+    "lanes29": {
+      "arms": [
+        "quay",
+        "crossbeam",
+        "splice",
+        "crossing"
+      ],
+      "cutoff": 330,
+      "planned": 330,
+      "observer": "de1fea135bfa574d3d7301661f4aeb234121d1122083196085d85b3dcbebd086",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "lease109": {
+      "arms": [
+        "berth",
+        "bond",
+        "inspector",
+        "excise",
+        "license"
+      ],
+      "cutoff": 720,
+      "planned": 720,
+      "observer": "c05efc2197d14176a834bbf81be3a1dee789ba4131410271a1cc5d15fc9cec60",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "link182": {
+      "arms": [
+        "harbor3",
+        "slipway",
+        "tether",
+        "pincer"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "march78": {
+      "arms": [
+        "quay",
+        "ranger",
+        "battalion",
+        "cadet"
+      ],
+      "cutoff": 780,
+      "planned": 780,
+      "observer": "935444d37e82b4a0205430835068c67d0805c81ffa589fd59b87e5022c04e936",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "mixing55": {
+      "arms": [
+        "shoal",
+        "channel",
+        "navy",
+        "inlet"
+      ],
+      "cutoff": 540,
+      "planned": 540,
+      "observer": "53d64db00479450b5564ab82c36a7830f673692ee8715223ef7f1d1ba3b46ee8",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "muster179": {
+      "arms": [
+        "harbor3",
+        "citadel",
+        "forecourt",
+        "phalanx"
+      ],
+      "cutoff": 540,
+      "planned": 540,
+      "observer": "53d64db00479450b5564ab82c36a7830f673692ee8715223ef7f1d1ba3b46ee8",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "opening03": {
+      "arms": [
+        "coach",
+        "migration"
+      ],
+      "cutoff": 180,
+      "planned": 180,
+      "observer": "d192a6b672c72625e17abe7cc58e5e589afed65464f6834995800dd250f96464",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "opening04": {
+      "arms": [
+        "apron"
+      ],
+      "cutoff": 180,
+      "planned": 180,
+      "observer": "d192a6b672c72625e17abe7cc58e5e589afed65464f6834995800dd250f96464",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "opening05": {
+      "arms": [
+        "coach",
+        "baton",
+        "courier"
+      ],
+      "cutoff": 300,
+      "planned": 300,
+      "observer": "8de39d2e1ae779f5177b721a20b56d9e3ff520d958ab203d828b0cbc008a33a6",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "optics136": {
+      "arms": [
+        "harbor",
+        "duelist",
+        "clinch",
+        "aperture",
+        "glint"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "outset47": {
+      "arms": [
+        "quay",
+        "soundings",
+        "launch",
+        "outset"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "parcels127": {
+      "arms": [
+        "harbor",
+        "plotter",
+        "partition",
+        "annex2",
+        "levy",
+        "parquet"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "payload74": {
+      "arms": [
+        "quay",
+        "bolt",
+        "dart",
+        "fletch"
+      ],
+      "cutoff": 780,
+      "planned": 780,
+      "observer": "935444d37e82b4a0205430835068c67d0805c81ffa589fd59b87e5022c04e936",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "plant26": {
+      "arms": [
+        "quay",
+        "gunline",
+        "mill",
+        "salient"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "plant27": {
+      "arms": [
+        "mill",
+        "yardline"
+      ],
+      "cutoff": 300,
+      "planned": 300,
+      "observer": "8de39d2e1ae779f5177b721a20b56d9e3ff520d958ab203d828b0cbc008a33a6",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "plate08": {
+      "arms": [
+        "tiles",
+        "anchor",
+        "spark"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "posts162": {
+      "arms": [
+        "harbor3",
+        "parapet",
+        "outpost",
+        "screenline"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "rallies123": {
+      "arms": [
+        "harbor",
+        "cohort",
+        "marshal",
+        "levy",
+        "union",
+        "sortie"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "relief192": {
+      "arms": [
+        "harbor3",
+        "pincer",
+        "lifebuoy",
+        "regiment",
+        "pennant"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "relief72": {
+      "arms": [
+        "quay",
+        "flare",
+        "lantern",
+        "cordon"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "retreat41": {
+      "arms": [
+        "quay",
+        "rescue",
+        "shoal",
+        "lifeboat"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "ride16": {
+      "arms": [
+        "quay",
+        "outrider"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "riders85": {
+      "arms": [
+        "quay",
+        "convener",
+        "outwalk",
+        "havenward",
+        "patrol"
+      ],
+      "cutoff": 660,
+      "planned": 660,
+      "observer": "09a00a9030f782647c785a6f6525838fececb97bfb864557d822986fdd8fa11b",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "river99": {
+      "arms": [
+        "quay",
+        "shoals",
+        "buoy",
+        "bankside",
+        "moor"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "rotors105": {
+      "arms": [
+        "berth",
+        "rudder",
+        "turntable",
+        "excise",
+        "fairway",
+        "trade"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "rush35": {
+      "arms": [
+        "crossbeam",
+        "forte",
+        "portage",
+        "rapids"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "shifts156": {
+      "arms": [
+        "harbor3",
+        "halfday",
+        "clockout",
+        "rotation"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "sight14": {
+      "arms": [
+        "quay",
+        "beacon",
+        "radio"
+      ],
+      "cutoff": 300,
+      "planned": 300,
+      "observer": "8de39d2e1ae779f5177b721a20b56d9e3ff520d958ab203d828b0cbc008a33a6",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "site09": {
+      "arms": [
+        "plotcam"
+      ],
+      "cutoff": 90,
+      "planned": 90,
+      "observer": "deb05b017c4fc12f3d27598bd6729ad914581b6fb8c33032dd3b5fb31333acad",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "sites76": {
+      "arms": [
+        "quay",
+        "stamp",
+        "parcel",
+        "registry",
+        "seam"
+      ],
+      "cutoff": 660,
+      "planned": 660,
+      "observer": "09a00a9030f782647c785a6f6525838fececb97bfb864557d822986fdd8fa11b",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "starter52": {
+      "arms": [
+        "quay",
+        "priming",
+        "pioneer",
+        "forward"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "stations96": {
+      "arms": [
+        "quay",
+        "ebb",
+        "turnout",
+        "reserve",
+        "standin"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "stop34": {
+      "arms": [
+        "quay",
+        "layover",
+        "crossbeam",
+        "waystation"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "street58": {
+      "arms": [
+        "quay",
+        "arcade",
+        "avenue",
+        "boulevard"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "NullBot",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "NullBot",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "study28": {
+      "arms": [
+        "quay",
+        "annex",
+        "flux",
+        "institute"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "supply164": {
+      "arms": [
+        "harbor3",
+        "alternator",
+        "windmill",
+        "livewire"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "support24": {
+      "arms": [
+        "quay",
+        "relief"
+      ],
+      "cutoff": 420,
+      "planned": 420,
+      "observer": "b5e63739d1acb54ef52e80c12c0d2f671ae61f718da4b4e2e763bba86367608e",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "tempo49": {
+      "arms": [
+        "quay",
+        "tempo",
+        "shoal",
+        "concert"
+      ],
+      "cutoff": 480,
+      "planned": 480,
+      "observer": "0d4af1618261ef278a08af75fc9b360f24f5349ae96e878ebe903f24c79efdf7",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "topics21": {
+      "arms": [
+        "quay",
+        "handoff",
+        "brace",
+        "coupling"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "tracks18": {
+      "arms": [
+        "quay",
+        "rivet",
+        "brace"
+      ],
+      "cutoff": 360,
+      "planned": 360,
+      "observer": "b25eb976ce18245a77d8fc0633a0502c90c075c016dc8e447cc4d68efbe651ba",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "trades168": {
+      "arms": [
+        "harbor3",
+        "ranger3",
+        "guild",
+        "enlist"
+      ],
+      "cutoff": 660,
+      "planned": 660,
+      "observer": "09a00a9030f782647c785a6f6525838fececb97bfb864557d822986fdd8fa11b",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "vision31": {
+      "arms": [
+        "vision31obsquay",
+        "vision31obsreticle",
+        "vision31obssentry"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "watch171": {
+      "arms": [
+        "harbor3",
+        "screenline",
+        "perch",
+        "bulwark",
+        "palisade"
+      ],
+      "cutoff": 600,
+      "planned": 600,
+      "observer": "eeac64a0e48c93480767be1e5661ff4bb2c6d5196c528407000b0773e9835c4f",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "weather40": {
+      "arms": [
+        "quay",
+        "skirt",
+        "siphon",
+        "plume"
+      ],
+      "cutoff": 540,
+      "planned": 540,
+      "observer": "53d64db00479450b5564ab82c36a7830f673692ee8715223ef7f1d1ba3b46ee8",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "wells153": {
+      "arms": [
+        "harbor3",
+        "cairn",
+        "scoutwell",
+        "prospect"
+      ],
+      "cutoff": 720,
+      "planned": 720,
+      "observer": "c05efc2197d14176a834bbf81be3a1dee789ba4131410271a1cc5d15fc9cec60",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "workshop69": {
+      "arms": [
+        "quay",
+        "folio",
+        "mandrel",
+        "dividend"
+      ],
+      "cutoff": 840,
+      "planned": 840,
+      "observer": "9d09b037dc596ae306c210ecde7bbf796fa4730d2ef2a4b0999edfbf7e05e82c",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    },
+    "workshop81": {
+      "arms": [
+        "quay",
+        "handyman",
+        "foreman",
+        "circuit",
+        "caretaker"
+      ],
+      "cutoff": 780,
+      "planned": 780,
+      "observer": "935444d37e82b4a0205430835068c67d0805c81ffa589fd59b87e5022c04e936",
+      "fixtures": [
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          1
+        ],
+        [
+          "Gamma",
+          "TRAGEDY",
+          "Cobra",
+          2
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          1
+        ],
+        [
+          "Monocot",
+          "TRAGEDY",
+          "SemperFi",
+          2
+        ]
+      ]
+    }
+  }
+}

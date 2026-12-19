@@ -1,0 +1,14 @@
+code,body,propulsion,turret,cost
+A,Body5REC,HalfTrack,Rocket-MRL,180
+C,Body5REC,HalfTrack,Cannon1Mk1,155
+T,Body5REC,HalfTrack,MG3Mk1,130
+b,CyborgLightBody,CyborgLegs,CyborgChaingun,67
+c,Body1REC,HalfTrack,Cannon1Mk1,127
+e,CyborgLightBody,CyborgLegs,CyborgFlamer01,82
+g,Body1REC,HalfTrack,MG1Mk1,62
+i,CyborgLightBody,CyborgLegs,CyborgCannon,87
+m,Body1REC,HalfTrack,MG2Mk1,77
+o,Body1REC,HalfTrack,Mortar1Mk1,157
+r,Body1REC,HalfTrack,Rocket-Pod,122
+s,Body1REC,HalfTrack,Rocket-MRL,152
+t,Body1REC,HalfTrack,MG3Mk1,102

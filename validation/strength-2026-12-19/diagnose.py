@@ -2,18 +2,19 @@
 import argparse
 from statistics import mean
 
+from paired_scores import add_pair_arguments, batch_names
 from verify import require, table
 
 
 FIELDS = ("completed_oil_8", "units_8", "built_8", "credited_losses_8", "lost_trucks_8", "research_8")
 
 
-def groups(label):
+def groups(label, arms=("old", "new")):
     profiles = []
-    for side in ("old", "new"):
+    for name in batch_names(label, arms):
         games = {}
         for r in table("matches.csv"):
-            if r["batch"] != f"{label}-{side}":
+            if r["batch"] != name:
                 continue
             key = (int(r["rep"]), r["map"], r["opponent"], int(r["position"]))
             require(key not in games, "Game listed twice")
@@ -40,8 +41,8 @@ def summarize(pairs):
     return result
 
 
-def breakdown(label):
-    pairs = groups(label)
+def breakdown(label, arms=("old", "new")):
+    pairs = groups(label, arms)
     matched = [(a, b) for a, b in pairs if a["seed"] == b["seed"]]
     report = {"all": summarize(pairs), "same seed": summarize(matched)}
     for condition, left, right in [("better", 0, 1), ("worse", 1, 0)]:
@@ -55,13 +56,13 @@ def breakdown(label):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("label", help="Prefix shared by the -old and -new batches")
+    add_pair_arguments(parser)
     args = parser.parse_args()
     print("Mean difference from the opposing force at 8 minutes. Counts include constructors.")
     print("Each column shows old / new. Kill credits against us and observed truck losses are separate counts.")
     print("Better and worse refer to final scores on same-seed pairs only. Descriptive, not causal.")
     print(f"{'group':17}{'n / total':>12}", *(f"{k:>16}" for k in ("wells", "units", "built", "enemy kills", "trucks lost", "research")))
-    for name, result in breakdown(args.label).items():
+    for name, result in breakdown(args.label, args.arms).items():
         n = result["observed"]
         values = []
         for field in FIELDS:

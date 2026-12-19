@@ -1,0 +1,14 @@
+{
+  "registered": "2026-12-19T12:38:33.978744+00:00",
+  "name": "accord190",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "pincer": "fef6f573cad6156b1f4757bc7916d752828e09e08ca5c2f1afa1562963741d3e"
+  },
+  "games": 28,
+  "rounds": 1,
+  "fixtures": "One full 28-game round per player, both starting positions on Gamma and Monocot against all seven stock Medium opponents, 30 min each.",
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "purpose": "Follow up the short alarm and reinforcement test. Move an isolated gunner back and a reserve forward on a recent friendly hit. Compare all points and score share with harbor3. Single exploratory league, see separate paired results. No promotion or change to the primary rating from a single screen."
+}

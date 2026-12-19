@@ -1,0 +1,29 @@
+{
+  "registered": "2026-12-19T11:47:43.028050+00:00",
+  "name": "paths167",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "crisscross": "02446114bd1af212e623fa2bde0eb7c8036ade9b18a379586f6d459ed29c2ace",
+    "sextant": "526dd45a661e5ee86733e6c357f3fe4b9e12669a21b2263a0a49c0ab5402ebdd"
+  },
+  "rounds": 1,
+  "games_per_arm_per_round": 8,
+  "fixtures": [
+    "GC1",
+    "GC2",
+    "MS1",
+    "MS2",
+    "GN1",
+    "GN2",
+    "MB1",
+    "MB2"
+  ],
+  "roster": "Gamma vs Cobra and NullBot, Monocot vs SemperFi and BoneCrusher!, both starting positions. Stock Medium, 30 min each.",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "purpose": "Exploratory screen of two separate implementations of route coverage after the first short diagnostic. Use either local routes or six prospective headings for the three long survey trips. All results, no rating, no selection for release on this single screen."
+}

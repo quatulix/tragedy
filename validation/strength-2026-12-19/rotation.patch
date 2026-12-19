@@ -1,0 +1,44 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -887,8 +887,41 @@
+     return trEconSurveyWing(view,truck) || trEconSurveyYard(view,truck);
+ }
+
++// Release a helper when the original constructor is still working
++// on a friendly structure near completion. Commit new work only if
++// a surveyed well is available and the ordinary dispatcher accepts it.
++function trEconShift(view) {
++    if (!TR_ECON_GROWTH || view.now>=130000 || trLedger.shiftUsed ||
++            (view.alarms || []).some(a=>view.now-a.time<10000)) return false;
++    const jobs=trEconOrders();
++    if (!jobs.some(o=>o.kind==="help" && o.sent)) return false;
++    const plants=view.structs.filter(s=>s.stattype===FACTORY && s.status===BUILT).length;
++    if (plants!==2) return false;
++    for (const helper of jobs) {
++        if (helper.kind!=="help" || !helper.sent) continue;
++        const site=view.structs.find(s=>s.id===helper.target && s.stattype===RESEARCH_LAB &&
++            s.status!==BUILT && s.health>=65 && s.health<99);
++        if (!site || !jobs.some(o=>o.kind==="build" && o.actor!==helper.actor && o.sent &&
++                o.x===site.x && o.y===site.y && view.droids.some(d=>d.id===o.actor &&
++                    d.order===DORDER_BUILD && trEconDistance(d,site)<5))) continue;
++        const truck=view.droids.find(d=>d.id===helper.actor && d.health>=70);
++        if (!truck || !trHasStructure("A0ResourceExtractor")) continue;
++        for (const point of trEconOil(view,truck)) {
++            if (trEconDistance(truck,point)>12 || trEconDistance(view.home,point)>15) continue;
++            delete trLedger.orders[helper.key];
++            if (trEconBuild(view,truck,{stat:"A0ResourceExtractor",priority:0.95,point:point})) {
++                trLedger.shiftUsed=true;
++                return true;
++            }
++            trLedger.orders[helper.key]=helper;
++        }
++    }
++    return false;
++}
++
+ function trEconomy(view, strategy) {
+     trEconReconcile(view);
++    trEconShift(view);
+     if (view.now<600000) trEconTrail(view);
+     if (!trLedger.oilDiscovery || trLedger.oilDiscovery.count!==view.oil.length) {
+         trLedger.oilDiscovery={count:view.oil.length,time:view.now};

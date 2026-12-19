@@ -7,6 +7,17 @@ from statistics import mean
 from verify import calculate, require, table
 
 
+def batch_names(label, arms=("old", "new")):
+    require(len(arms) == 2 and len(set(arms)) == 2, "Two different arms required")
+    return [f"{label}-{suffix}" for suffix in arms]
+
+
+def add_pair_arguments(parser):
+    parser.add_argument("label", help="Prefix shared by the compared batches")
+    parser.add_argument("--arms", nargs=2, default=("old", "new"), metavar=("BASELINE", "TRIAL"),
+                        help="Batch suffixes from the same headless panel (default old new)")
+
+
 def grouped_scores(batch):
     result = {}
     seeds = set()
@@ -74,10 +85,11 @@ def paired(old, new):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("label", help="Prefix shared by the -old and -new batches")
+    add_pair_arguments(parser)
     args = parser.parse_args()
     estimates = calculate()
-    names = [f"{args.label}-{suffix}" for suffix in ("old", "new")]
+    names = batch_names(args.label, args.arms)
+    print(*names)
     results = paired(*(grouped_scores(name) for name in names))
     print("All repeats stay together. The second grouping combines both starting positions.")
     print("The 95% resampling range describes variation across that set of opponents and maps.")
