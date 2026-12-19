@@ -1,0 +1,74 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -586,6 +586,49 @@
+     }
+ }
+
++// Project only our own travel and our other outstanding surveys into
++// coarse cells. A route is a hypothesis, never a new terrain observation.
++function trEconProjected(from,to,collect) {
++    const n=Math.max(1,Math.ceil(trEconDistance(from,to)/5));
++    let last="";
++    for (let i=1;i<=n;++i) {
++        const c=Math.round((from.x+(to.x-from.x)*i/n)/6);
++        const r=Math.round((from.y+(to.y-from.y)*i/n)/6);
++        const k=c+","+r;
++        if (k!==last) collect(k,c,r);
++        last=k;
++    }
++}
++function trEconCorridors(view,truck) {
++    const reserved=new Set();
++    for (const o of trEconOrders()) {
++        if (!o.survey || o.actor===truck.id) continue;
++        const unit=view.droids.find(d=>d.id===o.actor);
++        if (!unit) continue;
++        trEconProjected(unit,o,(k,c,r)=>{
++            reserved.add(k);
++            for (const d of [-1,1]) {
++                reserved.add((c+d)+","+r);
++                reserved.add(c+","+(r+d));
++            }
++        });
++    }
++    const seen=trLedger.trail || {};
++    return p=>{
++        let gain=0,steps=0;
++        trEconProjected(truck,p,(k,c,r)=>{
++            ++steps;
++            if (reserved.has(k) || seen[k]>view.now-170000) return;
++            let nearby=0;
++            for (const d of [-1,1]) {
++                if (seen[(c+d)+","+r]>view.now-170000) ++nearby;
++                if (seen[c+","+(r+d)]>view.now-170000) ++nearby;
++            }
++            gain+=1-0.18*nearby;
++        });
++        return gain/(steps+1);
++    };
++}
+ function trEconSweep(view,truck) {
+     // Six-tile cells overlap the adjacent routes. Prefer a fresh corridor
+     // but fall back to the radial survey if every approach is unsafe.
+@@ -596,6 +639,7 @@
+     const limit=Math.max(46,Math.hypot(view.width,view.height)*0.46);
+     const departing=TR_ECON_GROWTH && view.now<330000 && trEconDistance(view.home,truck)<14;
+     const center={x:view.width/2,y:view.height/2};
++    const rate=trEconCorridors(view,truck);
+     let best=null, cheapest=Infinity;
+     for (let dy=-5;dy<=5;++dy) for (let dx=-5;dx<=5;++dx) {
+         const col=column+dx, line=row+dy;
+@@ -608,10 +652,9 @@
+         // Cross the already busy yard in one trip when there is a safe
+         // alternative. A newly discovered well can still interrupt the trip.
+         if (departing) score+=Math.max(0,20-d)+Math.max(0,22-depth);
+-        if (score>=cheapest) continue;
+-        for (let i=-1;i<=1;++i) for (let j=-1;j<=1;++j) {
+-            if (seen[(col+i)+","+(line+j)]>view.now-180000) score+=7;
+-        }
++        // Reward fresh travel per surveyed segment. Two destinations can
++        // be far apart yet duplicate almost all of the earlier approach.
++        score+=30*(1-rate(p));
+         if (score>=cheapest || previous.some(o=>trEconDistance(o,p)<16) || !trEconRouteOpen(view,truck,p)) continue;
+         const vx=p.x-truck.x,vy=p.y-truck.y;
+         if (danger.some(a=>{

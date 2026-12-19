@@ -1,0 +1,72 @@
+{
+  "registered": "2026-12-19T06:22:22.775093+00:00",
+  "purpose": "Independent evaluation on a new map and opponent combination, with the three nominated packages frozen before play. Results are excluded from development, selection and the league rating.",
+  "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+  "observer": "d9e268d584049e4639140f8ceae4fe541b032b4435901ea4679c8a2805d2490d",
+  "opponent": "NullBot",
+  "map": "Sk-FishNets",
+  "scenario": {
+    "challenge": {
+      "name": "Independent stock-opponent series",
+      "map": "Sk-FishNets",
+      "maxPlayers": 4,
+      "alliances": 2,
+      "techLevel": 1,
+      "bases": 1,
+      "powerLevel": 1,
+      "scavengers": 0
+    },
+    "scripts": {
+      "extra": "observer.js"
+    },
+    "player_0": {
+      "position": 0,
+      "team": 0
+    },
+    "player_1": {
+      "ai": "multiplay/skirmish/tragedy.js",
+      "difficulty": "Medium",
+      "team": 1,
+      "position": 1,
+      "name": "tragedy"
+    },
+    "player_2": {
+      "ai": "multiplay/skirmish/nb_generic.js",
+      "difficulty": "Medium",
+      "team": 2,
+      "position": 2,
+      "name": "NullBot"
+    },
+    "player_3": {
+      "closed": true,
+      "position": 3,
+      "team": 3
+    }
+  },
+  "rounds": 20,
+  "positions": [
+    1,
+    2
+  ],
+  "builds": {
+    "fixed": {
+      "script": "tragedy_base.js",
+      "filename": "TRAGEDY-Fixed.wz",
+      "sha256": "e1afe35dfd678c11ad1da807dbfc96782a8bc39cb4d103adbebd1b5449fdf065"
+    },
+    "origin": {
+      "script": "tragedy.js",
+      "filename": "TRAGEDY.wz",
+      "sha256": "4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1"
+    },
+    "quay": {
+      "script": "tragedy.js",
+      "filename": "TRAGEDY.wz",
+      "sha256": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1"
+    }
+  },
+  "games_per_archive": 40,
+  "total": 120,
+  "primary": "For each package, play 20 pairs with starting positions swapped against stock NullBot. Compare the candidate score rate with the matching fixed package and with the incoming standard package. Fit no Elo. Keep both positions together within each repetition for 20,000 percentile resamples of the paired difference. Show all three outcomes and inputs by position, timeouts and technical failure counts. Use every scheduled game. Report the naturally matched seed subsets as secondary only.",
+  "protocol": "Use the regular 4.7.0 project runner at Medium. The observer remains in slot 0. Slot 3 stays closed. Use the script in the package record for slot 1, keep its display name constant. Swap positions in even legs. Interleave all three builds and rotate their launch order. Allow engine seeds to vary. Use one point for victory, zero for defeat, half for a normal draw or a timeout with both players in contention. Score a native victory at the limit normally. Retain all technical failures in the record and replay the missing fixtures only. Use independent input audits and validate actual packages against the replay. A safety limit of 2400 real seconds does not change the 30-minute game clock."
+}

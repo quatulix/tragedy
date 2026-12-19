@@ -1,0 +1,10 @@
+{
+  "registered": "2026-12-19T10:48:19.620744+00:00",
+  "name": "estuary134",
+  "purpose": "Exploratory screen of remote scouting after stalled moves, all 28 league games per build with full costs. No promotion without a fresh replication.",
+  "builds": {
+    "harbor": "d52c98b76401c9d8f92a8e904c617b2d87a7749e3d361ae3909236bd893cb1f6",
+    "jetty2": "dccb8a2f37a5ce99a9b8f214024aa11f7b30f0f0033ab6423d2fd5827a94921b"
+  },
+  "settings": "Same frozen stock field and rules as full116, one round. Record all games. Any timeouts refer to wall time and are technical retries only."
+}

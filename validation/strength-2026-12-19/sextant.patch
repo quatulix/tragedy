@@ -1,0 +1,75 @@
+--- a/multiplay/skirmish/tragedy/economy.js
++++ b/multiplay/skirmish/tragedy/economy.js
+@@ -586,6 +586,49 @@
+     }
+ }
+
++// Project only our own travel and our other outstanding surveys into
++// coarse cells. A route is a hypothesis, never a new terrain observation.
++function trEconProjected(from,to,collect) {
++    const n=Math.max(1,Math.ceil(trEconDistance(from,to)/5));
++    let last="";
++    for (let i=1;i<=n;++i) {
++        const c=Math.round((from.x+(to.x-from.x)*i/n)/6);
++        const r=Math.round((from.y+(to.y-from.y)*i/n)/6);
++        const k=c+","+r;
++        if (k!==last) collect(k,c,r);
++        last=k;
++    }
++}
++function trEconCorridors(view,truck) {
++    const reserved=new Set();
++    for (const o of trEconOrders()) {
++        if (!o.survey || o.actor===truck.id) continue;
++        const unit=view.droids.find(d=>d.id===o.actor);
++        if (!unit) continue;
++        trEconProjected(unit,o,(k,c,r)=>{
++            reserved.add(k);
++            for (const d of [-1,1]) {
++                reserved.add((c+d)+","+r);
++                reserved.add(c+","+(r+d));
++            }
++        });
++    }
++    const seen=trLedger.trail || {};
++    return p=>{
++        let gain=0,steps=0;
++        trEconProjected(truck,p,(k,c,r)=>{
++            ++steps;
++            if (reserved.has(k) || seen[k]>view.now-170000) return;
++            let nearby=0;
++            for (const d of [-1,1]) {
++                if (seen[(c+d)+","+r]>view.now-170000) ++nearby;
++                if (seen[c+","+(r+d)]>view.now-170000) ++nearby;
++            }
++            gain+=1-0.18*nearby;
++        });
++        return gain/(steps+1);
++    };
++}
+ function trEconSweep(view,truck) {
+     // Six-tile cells overlap the adjacent routes. Prefer a fresh corridor
+     // but fall back to the radial survey if every approach is unsafe.
+@@ -632,7 +675,21 @@
+     const goals=[{x:Math.round(w/2),y:Math.round(h*(view.home.y<h/2 ? 0.9 : 0.1))},
+         {x:Math.round(w*(view.home.x<w/2 ? 0.9 : 0.1)),y:Math.round(h/2)},
+         {x:Math.round(w/2),y:Math.round(h/2)}];
+-    for (const p of goals) {
++    // Keep at most three long surveys. Each can also head across
++    // a nearer edge or along the other diagonal of the home sector.
++    const extra=[{x:Math.round(w/2),y:Math.round(0.75*view.home.y+0.125*h)},
++        {x:Math.round(0.75*view.home.x+0.125*w),y:Math.round(h/2)},
++        {x:Math.round(0.38*w+0.24*view.home.x),y:Math.round(0.38*h+0.24*view.home.y)}];
++    const budget=goals.concat(extra);
++    const used=budget.filter(p=>trLedger.explored[p.x+","+p.y]!=null ||
++        trEconOrders().some(o=>o.expedition && o.x===p.x && o.y===p.y));
++    if (used.length>=3) return false;
++    const rate=trEconCorridors(view,truck);
++    const options=budget.filter(p=>!used.some(q=>trEconDistance(p,q)<12))
++        .map(p=>({p:p,value:rate(p)-trEconDistance(p,truck)/360}))
++        .sort((a,b)=>b.value-a.value);
++    for (const entry of options) {
++        const p=entry.p;
+         const key=p.x+","+p.y;
+         if (trLedger.explored[key]!=null || trKnownTile(p.x,p.y) ||
+             trEconOrders().some(o=>o.survey && o.x===p.x && o.y===p.y) ||

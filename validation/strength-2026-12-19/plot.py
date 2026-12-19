@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from statistics import mean
 
-from paired_scores import grouped_scores, paired
+from paired_scores import add_pair_arguments, batch_names, grouped_scores, paired
 from verify import calculate, require, table
 
 NAVY = "#152C41"
@@ -19,8 +19,8 @@ def difference(d):
     return f"{d:+.1f}" if abs(d) > 1e-8 else "0.0"
 
 
-def draw(label, path):
-    names = [f"{label}-{suffix}" for suffix in ("old", "new")]
+def draw(label, path, arms=("old", "new")):
+    names = batch_names(label, arms)
     ratings = calculate()
     require(all(b in ratings for b in names), "A complete paired league is required")
     old, new = (grouped_scores(name) for name in names)
@@ -113,7 +113,7 @@ def draw(label, path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("label")
+    add_pair_arguments(parser)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    draw(args.label, args.output)
+    draw(args.label, args.output, args.arms)

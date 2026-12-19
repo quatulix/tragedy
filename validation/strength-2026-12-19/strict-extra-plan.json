@@ -1,0 +1,32 @@
+{
+  "registered": "2026-12-19T09:45:37.975262+00:00",
+  "stage": "Independent duels between previously nominated purchases control and released strategy on three additional maps and two league maps. No tuning on additional maps, no ratings.",
+  "parent": "strict104-plan.json",
+  "archives": {
+    "entry": "565b0d63282517e4205866bf17d622ac8261f9fb35503fd962a2bc3b30ff2208",
+    "berth": "75e48a6fb1ab632b4d0a47fa81afbffc60d43630300e458be0b2351cf3150706"
+  },
+  "extra": [
+    "Sk-Rush",
+    "Sk-Mountain",
+    "Sk-FishNets"
+  ],
+  "ordinary": [
+    "Gamma",
+    "Monocot"
+  ],
+  "rounds": 2,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": {
+    "extra": 24,
+    "ordinary": 16
+  },
+  "settings": "Unmodified 4.7.0 Medium headless. Both seats and engine slots exchanged independently, no score selection, strict purchase audit for both. Spectator 0 and slot 3 closed on the four player maps. No rating."
+}

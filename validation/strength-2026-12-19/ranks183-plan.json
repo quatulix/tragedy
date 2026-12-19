@@ -1,0 +1,29 @@
+{
+  "registered": "2026-12-19T12:26:01.546734+00:00",
+  "name": "ranks183",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "phalanx": "57dc6efa4e16c6152209dddcc26bb4c666b02647dbf8093dea30e5abe1916b0b",
+    "company": "1aa453bb708e0972bc64c13f67f90a2a15f7c3c8f67c31c6e59bf3e2a15b8452"
+  },
+  "rounds": 1,
+  "games_per_arm_per_round": 8,
+  "fixtures": [
+    "GC1",
+    "GC2",
+    "MS1",
+    "MS2",
+    "MC1",
+    "MC2",
+    "GS1",
+    "GS2"
+  ],
+  "roster": "Gamma and Monocot against Cobra and SemperFi, both starting positions. Stock Medium, 30 min each.",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "purpose": "Exploratory test of a forward gathering area before advancing with an armoured gunner or eight nearby units. Company also limits repeated orders and uses a friendly position as a fallback. Follow up on losses on first contact. All results, no rating or release decision based on a single screen."
+}

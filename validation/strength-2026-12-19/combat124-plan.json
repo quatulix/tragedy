@@ -1,0 +1,33 @@
+{
+  "registered": "2026-12-19T10:19:49.035375+00:00",
+  "stage": "Separate direct comparison between harbor and levy. Register after 9 of 84 full116 triples. No direct games from this series started before registration. No adjustment of these archived strategies based on the reserved maps.",
+  "parent": "full116-plan.json",
+  "archives": {
+    "harbor": "d52c98b76401c9d8f92a8e904c617b2d87a7749e3d361ae3909236bd893cb1f6",
+    "levy": "b43199635c415132bcca16c06997ba39a138282b16a24b6a94f06426ff54b27e"
+  },
+  "extra": [
+    "Sk-Rush",
+    "Sk-Mountain",
+    "Sk-FishNets"
+  ],
+  "ordinary": [
+    "Gamma",
+    "Monocot"
+  ],
+  "rounds": 2,
+  "positions": [
+    1,
+    2
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "games": {
+    "extra": 24,
+    "ordinary": 16
+  },
+  "settings": "Unmodified 4.7.0 Medium headless. Both seats and engine slots exchanged independently, no score selection, strict purchase audit for both. Spectator 0 and slot 3 closed on the four player maps. No rating.",
+  "batch": "combat124"
+}

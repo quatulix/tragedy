@@ -1,0 +1,118 @@
+--- a/multiplay/skirmish/tragedy/tactics.js
++++ b/multiplay/skirmish/tragedy/tactics.js
+@@ -36,6 +36,14 @@
+     const m=trTacticalMemory, request=m.pending[key];
+     delete m.pending[key];
+     if (!request) return;
++    if (m.wave && key.startsWith("tac/groupWave/") && key.endsWith("/form")) {
++        const formed=m.wave.formed || (m.wave.formed={});
++        for (const id of (intent.applied || (ok?intent.actors:[]))) {
++            const last=formed[id];
++            const count=last && trDistance(last,intent)<=2 ? last.count+1 : 1;
++            formed[id]={x:intent.x,y:intent.y,time:m.now,count:count};
++        }
++    }
+     if (m.wave && key.startsWith("tac/groupWave/")) {
+         // A queue entry can be displaced or cancelled. Mark the recipients
+         // of a location order only after the motor confirms its final input.
+@@ -1051,7 +1059,7 @@
+ // click. Before repeating that same far-away destination, try an inland
+ // waypoint. No failed movement is treated as a sighting or a terrain fact.
+ function trWaveInland(view,command,units,goal) {
+-    if (goal.relief || units.length<2 || !units.every(u=>{
++    if (goal.relief || goal.forming || units.length<2 || !units.every(u=>{
+         const prior=command.sent[u.id];
+         return prior && !prior.relief && view.now-prior.time>=4700 &&
+             trDistance(prior,goal)<4 && trDistance(u,goal)>18 && u.order!==DORDER_SCOUT &&
+@@ -1067,6 +1075,63 @@
+     return kind==="water" || kind==="cliff" ? null : target;
+ }
+
++// A gathering area is nine tiles wide in all directions. An order
++// already delivered there need not be paid again to hit the exact centre.
++// A failed advance by three members moves the gathering area to an
++// observed friendly position once. Do not infer the contents of the fog.
++function trWaveReady(now,command,unit,goal) {
++    if (trDistance(unit,goal)<=9) return false;
++    const paid=command.formed && command.formed[unit.id];
++    return !paid || trDistance(paid,goal)>2 || (paid.count<2 && now-paid.time>=24000);
++}
++
++function trWaveReform(view,command,active,goal) {
++    if (!command.rally || !command.formed || command.shifted) return;
++    const stalled=active.filter(d=>{
++        const paid=command.formed[d.id];
++        return paid && view.now-paid.time>=21000 && trDistance(d,command.rally)>9 &&
++            trDistance(d,view.home)<22 && d.order!==DORDER_SCOUT;
++    });
++    if (stalled.length<3) return;
++    const point=trNearest(stalled,goal);
++    command.rally={x:point.x,y:point.y,forming:true};
++    command.shifted=true;
++}
++
++// Assemble the first wheeled vehicles before risking them on a long
++// advance. Count actual friendly half-tracks, never a future factory job.
++// The release is permanent, even when the armoured point unit is lost.
++function trWaveOpening(view,command,goal) {
++    if (!goal || command.launched || view.now>=390000) return goal;
++    const active=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=55 && d.canHitGround!==false);
++    const protectedUnits=active.filter(d=>d.propulsion==="HalfTrack" || d.propulsion==="tracked01");
++    if (goal.relief || trDistance(goal,view.home)<18 ||
++            (view.alarms || []).some(a=>view.now-a.time<=6000 && trDistance(view.home,a)<17)) return goal;
++    if (!active.some(u=>u.propulsion==="wheeled01")) return goal;
++    const local=(view.blips || []).find(p=>trDistance(view.home,p)<18);
++    if (local) return {x:local.x,y:local.y,relief:true};
++    trWaveReform(view,command,active,goal);
++    const nearby=command.rally ? active.filter(d=>trDistance(command.rally,d)<=9) : [];
++    const ready=nearby.length>=8 || nearby.length>=5 && protectedUnits.some(d=>trDistance(command.rally,d)<=9);
++    if (ready || active.length>=14) {
++        command.launched=true;
++        delete command.rally;
++        return goal;
++    }
++    if (!command.rally) {
++        const a=Math.atan2(goal.y-view.home.y,goal.x-view.home.x);
++        for (const delta of [0,0.28,-0.28,0.56,-0.56]) {
++            const post={x:Math.round(view.home.x+19*Math.cos(a+delta)),
++                y:Math.round(view.home.y+19*Math.sin(a+delta)),forming:true};
++            if (post.x<3 || post.x>=view.width-3 || post.y<3 || post.y>=view.height-3 ||
++                    ["water","cliff"].includes(trTerrainClass(post.x,post.y))) continue;
++            command.rally=post;
++            break;
++        }
++    }
++    return command.rally || null;
++}
++
+ // Allocate new/recovered ground vehicles to a common attack-move. Let the
+ // engine fight on the way instead of resetting every moving formation.
+ // Only a fresh alarm in our own base can recall a marching wave.
+@@ -1123,7 +1188,7 @@
+             else command.goal={x:point.x,y:point.y,relief:relief,started:now,review:now+12000,moved:now,best:view.width+view.height};
+         }
+     }
+-    const goal=command.goal;
++    const goal=trWaveOpening(view,command,command.goal);
+     if (!goal) return;
+     const engaged=army.some(u=>trDistance(home,u)>23);
+     if (!goal.relief && !engaged && !marks.some(p=>trDistance(p,home)<22) &&
+@@ -1134,14 +1199,17 @@
+     const available=army.filter(u=>{
+         if (waiting.has(u.id) || command.retry[u.id]>now || m.launchAfter[u.id]>now ||
+                 trDistance(u,goal)<4) return false;
++        if (goal.forming && !trWaveReady(now,command,u,goal)) return false;
+         const last=command.sent[u.id], age=last ? now-last.time : Infinity;
++        if (!goal.forming && last && command.formed && command.formed[u.id] &&
++                last.time===command.formed[u.id].time && age>1400) return true;
+         if (!last || goal.relief && !last.relief && age>1400) return true;
+         if (age<4700 || (u.order===DORDER_SCOUT && (age<27000 || trDistance(last,goal)<9))) return false;
+         return !alarms.some(a=>a.id===u.id && now-a.time<3000);
+     });
+     const units=available.length ? trWaveGroup(view,available,goal) : [];
+     if (units.length) {
+-        const key="groupWave/"+units[0].id;
++        const key="groupWave/"+units[0].id+(goal.forming?"/form":"");
+         const route=trWaveInland(view,command,units,goal) || goal;
+         if (trTacticalIntent(view,key,"scout",units,route,null,goal.relief?0.93:0.74,5500)) {
+             m.pending["tac/"+key].relief=goal.relief;

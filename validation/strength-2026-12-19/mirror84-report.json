@@ -1,0 +1,658 @@
+{
+  "plan": {
+    "registered": "2026-12-19T07:47:10.340247+00:00",
+    "purpose": "A/A control. Native 4.7.0 Medium. Both trial labels use the same release archive. Identical schedules against four strong stock opponents. Both positions and both maps. Original engines choose seeds, pairing is by opening fixture, with shared-seed subset specified in advance. No strategy receives any of these results. Do not rank, tune or pool these 32 games.",
+    "sha256": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1",
+    "arms": 2,
+    "pairs": 16,
+    "measure": "Count differences in points, complete gestures, first differing gesture time, and end time. Use both the entire schedule and the common-seed subset. Check all replay seeds, profile and digest records."
+  },
+  "all": {
+    "n": 16,
+    "identical_scores": 14,
+    "identical_duration": 0,
+    "identical_inputs": 0,
+    "median_change_s": 115.352,
+    "points": [
+      7,
+      7
+    ]
+  },
+  "common": {
+    "n": 11,
+    "identical_scores": 10,
+    "identical_duration": 0,
+    "identical_inputs": 0,
+    "median_change_s": 107.702,
+    "points": [
+      3,
+      4
+    ]
+  },
+  "rows": [
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "BoneCrusher!",
+        1
+      ],
+      "shared_seed": false,
+      "first_change_ms": 59602,
+      "same_prefix": 22,
+      "games": [
+        {
+          "seed": 170478380,
+          "points": 1,
+          "seconds": 1374.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "1ea930d22004e0f42bf3641964a174ac69c8d4ff0e67517fe98e5bdb2fcf4742",
+          "journal": "949ed1a0785d44c355d8e90fed3526d7d06c9e11af10454e42a54dd6ab4f79c9",
+          "inputs": 4177,
+          "second": 10,
+          "minute": 299
+        },
+        {
+          "seed": 2145116896,
+          "points": 0,
+          "seconds": 1182.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "d31b0004241eb2167bceb4f0defa7a8c030d77b30632563e64a894937bda52bd",
+          "journal": "9d5e94ccdb32d5c3d45fc2cf495cbd8d7fc1d08c507c31625de7d98db13355d2",
+          "inputs": 3174,
+          "second": 10,
+          "minute": 296
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "BoneCrusher!",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 123002,
+      "same_prefix": 107,
+      "games": [
+        {
+          "seed": 598857887,
+          "points": 1,
+          "seconds": 1176.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "01419358935ff0e2888d77921f1f159274e2694cbb4d4e681ebd645be539b1d9",
+          "journal": "d30562eed421d1390ebdcfaa4366f63c9b903fc20f5eb82764a04f51153b2c6b",
+          "inputs": 3791,
+          "second": 10,
+          "minute": 300
+        },
+        {
+          "seed": 598857887,
+          "points": 1,
+          "seconds": 1137.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "6e805bdadde427c48b136b057db796b634a6c896f8550e3bf2cb5d89944cb866",
+          "journal": "1ab28abc11f3138df60be2691beeaff13dba2cef3b79235891035b140ed5ca67",
+          "inputs": 3709,
+          "second": 10,
+          "minute": 300
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        1
+      ],
+      "shared_seed": true,
+      "first_change_ms": 209602,
+      "same_prefix": 439,
+      "games": [
+        {
+          "seed": 2034236246,
+          "points": 0,
+          "seconds": 1638.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "a23c1ae2bef72fdd580b5df5982a5052abc3631d615dc3caa1d1f3b51ac4d1ca",
+          "journal": "068fa4339436ece18227896854ac2b78fc8c12c471481d9a99555c7bdd7d7cbb",
+          "inputs": 4321,
+          "second": 10,
+          "minute": 291
+        },
+        {
+          "seed": 2034236246,
+          "points": 1,
+          "seconds": 1554.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "29ea164cbd70a0e6f18513f5a3ae29f356a9923def4122f1ef07310e1ebd310e",
+          "journal": "d15af49ae826ee55b0691d3cfa494336310d40614b88954bd7ae6780ef772b2a",
+          "inputs": 5581,
+          "second": 10,
+          "minute": 300
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 97002,
+      "same_prefix": 43,
+      "games": [
+        {
+          "seed": 2034236246,
+          "points": 0,
+          "seconds": 1266.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "f19384aa833aa6890f8f465f97d6c7a7d0e5378ae62a0dcf82ac6f4e79d6e786",
+          "journal": "7ec890a2362131c8874deb15256e8e614b81f58ee6c9b64d18977b0d862507c9",
+          "inputs": 2931,
+          "second": 10,
+          "minute": 259
+        },
+        {
+          "seed": 2034236246,
+          "points": 0,
+          "seconds": 954.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "fe4fa46f80895049533379de8378b621b0cd3972512a85a8f67b5143cd4e3f6d",
+          "journal": "5a82152ab93464569e9acd5bad95ff039ded2714d63b910fc3672fda96238f7b",
+          "inputs": 2079,
+          "second": 10,
+          "minute": 232
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "NullBot",
+        1
+      ],
+      "shared_seed": false,
+      "first_change_ms": 156002,
+      "same_prefix": 241,
+      "games": [
+        {
+          "seed": 1639001718,
+          "points": 1,
+          "seconds": 807.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "e28e183c63fe76730132b9a6bf134c3cb5105267d498e3554b7f038a0d2dd35a",
+          "journal": "7ae1c94c3c84ba945c2fd6242678c46c9844da4ba2b3476b4998a14d38803b43",
+          "inputs": 2665,
+          "second": 10,
+          "minute": 296
+        },
+        {
+          "seed": 2031313473,
+          "points": 1,
+          "seconds": 909.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "88f86f92ca3405b4de8d797e384c412e3a176b794077506bd8197b163b181dab",
+          "journal": "bf4aaccb563332e0ea4cc49184edf476d70d17ab0da2152fbfcf70b13a46d4b1",
+          "inputs": 3250,
+          "second": 10,
+          "minute": 296
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "NullBot",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 70002,
+      "same_prefix": 36,
+      "games": [
+        {
+          "seed": 753047291,
+          "points": 1,
+          "seconds": 939.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "66b708dacda8d0bde74a9f71cd92ad560982f74c9760598a0e4de36dc788fb86",
+          "journal": "b56471d34de8a42d6e4cf45117e0f77c531c42e3a53d4f00f5df0fd269e293c0",
+          "inputs": 2970,
+          "second": 10,
+          "minute": 298
+        },
+        {
+          "seed": 753047291,
+          "points": 1,
+          "seconds": 921.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "c4c4bf946a14e73a5f0a3b330476ddb291ebdf8fb94531420499b1fd08990058",
+          "journal": "e90f85ce8a421b2d783c59eec2b3368d826723ad86281085dfaf77f74c7630a1",
+          "inputs": 3124,
+          "second": 10,
+          "minute": 296
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "SemperFi",
+        1
+      ],
+      "shared_seed": false,
+      "first_change_ms": 156002,
+      "same_prefix": 241,
+      "games": [
+        {
+          "seed": 1619333447,
+          "points": 0,
+          "seconds": 960.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "dc42b9ce471cb3c41ddda4e1b605a3998a28be1f23634a51fadc65efde0ebf0c",
+          "journal": "c04e12aa7c3c5feb68d7ee9a79e2667aa4ab2c636c4cc27c198e77393613d36d",
+          "inputs": 2309,
+          "second": 10,
+          "minute": 238
+        },
+        {
+          "seed": 1570967900,
+          "points": 0,
+          "seconds": 1086.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "ec6d840164ff70f1b214dbb0abfe54e3bd5573037b9b80a8752b0fc00571aad1",
+          "journal": "9344b7b9f469a55ce12c7a1afd80d9fe21b8713d04439f3d85e9c9fd0cb34e80",
+          "inputs": 2330,
+          "second": 10,
+          "minute": 247
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Gamma",
+        "TRAGEDY",
+        "SemperFi",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 123002,
+      "same_prefix": 107,
+      "games": [
+        {
+          "seed": 1366476804,
+          "points": 0,
+          "seconds": 1371.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "6092c919ea593fddd0c4e1b93ddb6a2157bd5517769c1d843a82fcbd58ada3a5",
+          "journal": "907c6a9b0d07888f8bad3dea66741b3ebb61d3f1b0602c9cb4b059b8b9df5c05",
+          "inputs": 2865,
+          "second": 10,
+          "minute": 229
+        },
+        {
+          "seed": 1366476804,
+          "points": 0,
+          "seconds": 1524.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "e426e35df2493da9cd32d60cc07ea570fb4295ff51d0302bd4e1886929224f2c",
+          "journal": "c4285dd118dcda5ae3f098d127bb1320c2d2bbde6ecb88afd71159fb129cdc5e",
+          "inputs": 3186,
+          "second": 10,
+          "minute": 282
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "BoneCrusher!",
+        1
+      ],
+      "shared_seed": false,
+      "first_change_ms": 66902,
+      "same_prefix": 44,
+      "games": [
+        {
+          "seed": 442937485,
+          "points": 1,
+          "seconds": 1401.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "b01fec89b402a46ee76f6c77004d032cccb67c0755d0c1c4eb275158f1205b86",
+          "journal": "fe17e11ea4b2078a9676db1dae330e300fb067dc4d604773ecb5090412292c50",
+          "inputs": 4557,
+          "second": 10,
+          "minute": 300
+        },
+        {
+          "seed": 1320065845,
+          "points": 1,
+          "seconds": 1134.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "57cdde2a21e700f0452612f1da26ecd02ce0ff3ac24bf35fc0db41b4318f4b42",
+          "journal": "d4ae504c58dde3772ee5c2f2375cda1bc6405af0c868e8c2d6f624ec8acac39a",
+          "inputs": 3894,
+          "second": 10,
+          "minute": 299
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "BoneCrusher!",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 107702,
+      "same_prefix": 126,
+      "games": [
+        {
+          "seed": 1905726008,
+          "points": 0,
+          "seconds": 1320.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "61e6071f295d2d59d69b54b07285d1994f8e6752c1ff32e45ac3e1a0ad818c56",
+          "journal": "2311063febafc20fbe8a6a36a32f7f50d0f9015db62bf3b6dc45b61303baeadc",
+          "inputs": 3907,
+          "second": 10,
+          "minute": 286
+        },
+        {
+          "seed": 1905726008,
+          "points": 0,
+          "seconds": 1101.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "44bd409abfdad81ab92cf3ecab434aa12cc0c91811c6bccee45e7fc7cb723a41",
+          "journal": "368c0e1d95cbed647cc1df51d03cdd4d24e147a4ddbdc62a76755cb918eda1b0",
+          "inputs": 2937,
+          "second": 10,
+          "minute": 254
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "Cobra",
+        1
+      ],
+      "shared_seed": true,
+      "first_change_ms": 99002,
+      "same_prefix": 85,
+      "games": [
+        {
+          "seed": 2078895882,
+          "points": 0,
+          "seconds": 1359.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "d7a78cd9a39207b17c98f4057c31ff09d3472ae15b2fbfa8f6b1e2013b1b750e",
+          "journal": "1e563847bc03a3a4f4963e92c9570aa69afc012ae4196194304f18ca8cbef6b6",
+          "inputs": 3765,
+          "second": 10,
+          "minute": 285
+        },
+        {
+          "seed": 2078895882,
+          "points": 0,
+          "seconds": 1215.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "f83bce550428ebebbfccfbc5d19226ac513e5b42d30b2c2e635592e5fa6c2bb6",
+          "journal": "5eb7ac702f56a106b57d143b22314f4814d101757b376af37ea2c059efb318d8",
+          "inputs": 3008,
+          "second": 10,
+          "minute": 243
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 77802,
+      "same_prefix": 75,
+      "games": [
+        {
+          "seed": 733463515,
+          "points": 0,
+          "seconds": 1011.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "d6b261e919499a9ef67c090716b6f8b7dfe4193e7c40d9dc70c118a0ea3c3613",
+          "journal": "3304d07c61e1a5d9e8d218ed3ab9306ca207476d221d9e7ee58d443280a7c9cb",
+          "inputs": 2621,
+          "second": 10,
+          "minute": 263
+        },
+        {
+          "seed": 733463515,
+          "points": 0,
+          "seconds": 1062.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "86bd848edc6e61827b5bf4397f987f7ee9d12415f46c6bf7b06c3b18ddf4f0e8",
+          "journal": "502cd8ba10a310a488adc9647f58d9add02237db0be08a1b8ac62c6095fb21ed",
+          "inputs": 2403,
+          "second": 10,
+          "minute": 249
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "NullBot",
+        1
+      ],
+      "shared_seed": true,
+      "first_change_ms": 66902,
+      "same_prefix": 44,
+      "games": [
+        {
+          "seed": 173688615,
+          "points": 1,
+          "seconds": 1137.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "68eddf543db48d1ff562d87b00f10a8653abdd39997a4b5d40507af187eb34dc",
+          "journal": "4a6fd4aa282bc48cddf1b94dea0d0d3230b43e1f5254a59ff990189c8b7b7d5e",
+          "inputs": 3569,
+          "second": 10,
+          "minute": 294
+        },
+        {
+          "seed": 173688615,
+          "points": 1,
+          "seconds": 975.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "ed81cda48e0d893746f306e1a25e637575710c634fc59765eef266dc37047539",
+          "journal": "cd82d6e109d03a52e39a6169c3d55b5e8477805407aec9143dad4ec7cce877b6",
+          "inputs": 2693,
+          "second": 10,
+          "minute": 283
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "NullBot",
+        2
+      ],
+      "shared_seed": false,
+      "first_change_ms": 140102,
+      "same_prefix": 183,
+      "games": [
+        {
+          "seed": 323901264,
+          "points": 1,
+          "seconds": 1026.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "e205a79c77e950703214cfb87c1057a3ce78b96af547972de94fd030dc4344b6",
+          "journal": "3e9fc12904121b3a10444f38585855b16100b4482f00a381eeafc9924ea3522d",
+          "inputs": 3768,
+          "second": 10,
+          "minute": 296
+        },
+        {
+          "seed": 1566722197,
+          "points": 1,
+          "seconds": 837.002,
+          "status": "finished",
+          "us": "winner",
+          "them": "loser",
+          "profile": "5753e1d1093c8f97b0981656ed199015f13e8e6b5390f592efa99dedbbbea971",
+          "journal": "3ee222a26045a5b7a2edd20d982ec44a92d751c17bd251ead841c86751e40acf",
+          "inputs": 2707,
+          "second": 10,
+          "minute": 283
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "SemperFi",
+        1
+      ],
+      "shared_seed": true,
+      "first_change_ms": 204602,
+      "same_prefix": 334,
+      "games": [
+        {
+          "seed": 553500022,
+          "points": 0,
+          "seconds": 1398.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "48427927acc9020d48a87b0f81f079de425c3b8c7e0d372d9d8d59ceccf450e0",
+          "journal": "5e776eb4a2f5d1965b2e2b9996a60c6b050f3a3dc6e144ae82eb2942c0d051fc",
+          "inputs": 3345,
+          "second": 10,
+          "minute": 273
+        },
+        {
+          "seed": 553500022,
+          "points": 0,
+          "seconds": 1338.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "e875b7cf2101976e37149e43d783e16e8966c87eadb8e5df0e3f12262ef35f34",
+          "journal": "e23137e08e476f49606e5e00cd2f766e57e2f22d813844b2a5ed46cdbea788f9",
+          "inputs": 3781,
+          "second": 10,
+          "minute": 294
+        }
+      ]
+    },
+    {
+      "fixture": [
+        "Monocot",
+        "TRAGEDY",
+        "SemperFi",
+        2
+      ],
+      "shared_seed": true,
+      "first_change_ms": 140102,
+      "same_prefix": 183,
+      "games": [
+        {
+          "seed": 1194862288,
+          "points": 0,
+          "seconds": 1542.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "d17955daf5d781179b96b7c3f1a49f23253fe1675aa7caeb08c010a1535fb450",
+          "journal": "da135ab3091d94785cef0c044c0fdddf357a4a42de62fba28da455cdc9ad1125",
+          "inputs": 4296,
+          "second": 10,
+          "minute": 281
+        },
+        {
+          "seed": 1194862288,
+          "points": 0,
+          "seconds": 1278.002,
+          "status": "finished",
+          "us": "loser",
+          "them": "winner",
+          "profile": "719f1d7419f10eb343833e343bb6d0eb7aab6e159cc44c7b0bcd6d3c0a071782",
+          "journal": "e279508cb1d530872f8c431b40b0253a3e9040c7be6d930c062cafb410c7011d",
+          "inputs": 2939,
+          "second": 10,
+          "minute": 239
+        }
+      ]
+    }
+  ]
+}

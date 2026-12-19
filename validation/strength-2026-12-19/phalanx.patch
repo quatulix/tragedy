@@ -1,0 +1,69 @@
+--- a/multiplay/skirmish/tragedy/tactics.js
++++ b/multiplay/skirmish/tragedy/tactics.js
+@@ -1051,7 +1051,7 @@
+ // click. Before repeating that same far-away destination, try an inland
+ // waypoint. No failed movement is treated as a sighting or a terrain fact.
+ function trWaveInland(view,command,units,goal) {
+-    if (goal.relief || units.length<2 || !units.every(u=>{
++    if (goal.relief || goal.forming || units.length<2 || !units.every(u=>{
+         const prior=command.sent[u.id];
+         return prior && !prior.relief && view.now-prior.time>=4700 &&
+             trDistance(prior,goal)<4 && trDistance(u,goal)>18 && u.order!==DORDER_SCOUT &&
+@@ -1067,6 +1067,39 @@
+     return kind==="water" || kind==="cliff" ? null : target;
+ }
+
++// Assemble the first wheeled vehicles before risking them on a long
++// advance. Count actual friendly half-tracks, never a future factory job.
++// The release is permanent, even when the armoured point unit is lost.
++function trWaveOpening(view,command,goal) {
++    if (!goal || command.launched || view.now>=390000) return goal;
++    const active=view.droids.filter(d=>trOwnRole(d)==="combat" && d.health>=55 && d.canHitGround!==false);
++    const protectedUnits=active.filter(d=>d.propulsion==="HalfTrack" || d.propulsion==="tracked01");
++    if (goal.relief || trDistance(goal,view.home)<18 ||
++            (view.alarms || []).some(a=>view.now-a.time<=6000 && trDistance(view.home,a)<17)) return goal;
++    if (!active.some(u=>u.propulsion==="wheeled01")) return goal;
++    const local=(view.blips || []).find(p=>trDistance(view.home,p)<18);
++    if (local) return {x:local.x,y:local.y,relief:true};
++    const nearby=command.rally ? active.filter(d=>trDistance(command.rally,d)<=9) : [];
++    const ready=nearby.length>=8 || nearby.length>=5 && protectedUnits.some(d=>trDistance(command.rally,d)<=9);
++    if (ready || active.length>=14) {
++        command.launched=true;
++        delete command.rally;
++        return goal;
++    }
++    if (!command.rally) {
++        const a=Math.atan2(goal.y-view.home.y,goal.x-view.home.x);
++        for (const delta of [0,0.28,-0.28,0.56,-0.56]) {
++            const post={x:Math.round(view.home.x+19*Math.cos(a+delta)),
++                y:Math.round(view.home.y+19*Math.sin(a+delta)),forming:true};
++            if (post.x<3 || post.x>=view.width-3 || post.y<3 || post.y>=view.height-3 ||
++                    ["water","cliff"].includes(trTerrainClass(post.x,post.y))) continue;
++            command.rally=post;
++            break;
++        }
++    }
++    return command.rally || null;
++}
++
+ // Allocate new/recovered ground vehicles to a common attack-move. Let the
+ // engine fight on the way instead of resetting every moving formation.
+ // Only a fresh alarm in our own base can recall a marching wave.
+@@ -1123,7 +1156,7 @@
+             else command.goal={x:point.x,y:point.y,relief:relief,started:now,review:now+12000,moved:now,best:view.width+view.height};
+         }
+     }
+-    const goal=command.goal;
++    const goal=trWaveOpening(view,command,command.goal);
+     if (!goal) return;
+     const engaged=army.some(u=>trDistance(home,u)>23);
+     if (!goal.relief && !engaged && !marks.some(p=>trDistance(p,home)<22) &&
+@@ -1141,7 +1174,7 @@
+     });
+     const units=available.length ? trWaveGroup(view,available,goal) : [];
+     if (units.length) {
+-        const key="groupWave/"+units[0].id;
++        const key="groupWave/"+units[0].id+(goal.forming?"/form":"");
+         const route=trWaveInland(view,command,units,goal) || goal;
+         if (trTacticalIntent(view,key,"scout",units,route,null,goal.relief?0.93:0.74,5500)) {
+             m.pending["tac/"+key].relief=goal.relief;

@@ -1,0 +1,1069 @@
+{
+  "league": "7723f35937421f199a6e6c5afacd9d504348de935073a8464d166480438d58cc",
+  "records": [
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "BoneCrusher!",
+        1
+      ],
+      "digest": "c11e4d4301d179d74ed95ea54f7350c067ec8f1d7b1d4e9978b969001d03a600",
+      "inputs": "f440d31288faf223348ac30e61ddfd395c386b6f1930a900ae4515d3b041e1d3",
+      "seed": 1869379737
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "BoneCrusher!",
+        2
+      ],
+      "digest": "76172efba65ec443ae6f40412e8f57a72cd8c7d18c30192025294090a8eb90e5",
+      "inputs": "06f5e13c030dc621af87c6e7b4f2c14e1a1112b7a83cedee0f1389bb4c3dc10c",
+      "seed": 161687796
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        1
+      ],
+      "digest": "883c380d1d3364bec566591c876e1b07eb021aa016f1aa730dc4949750f0d691",
+      "inputs": "c470d5640d5b4d0eda3e12d0da3e35778fa64f33d1c39d4710763b615a58a1a6",
+      "seed": 1690589603
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "digest": "1b79c4f44ee6a9e6bef8c847dcf351f8460be13672d5942c1ab8fd3f13604ee4",
+      "inputs": "1331eee480e0c14321e2f0dea103d468520ee3f8562276cc000a461061b35db2",
+      "seed": 455150501
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "NullBot",
+        1
+      ],
+      "digest": "bf4a17f52b41f0787ab70f86fde1dbba14d352ac21d0127d96d8aa85a225c420",
+      "inputs": "261c2fa080f977f8fbdee90a319f82d73f9377c9dc013dfc1bd62cb5b568b0bb",
+      "seed": 2144150405
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "NullBot",
+        2
+      ],
+      "digest": "f2fa195f4124fee109a62830873a0cc4cf4e5799e76bb25186ffe8fc15b34a12",
+      "inputs": "98ac948a6320e1c7f6b68f28d5f2c487e9322672df73fec77bab61e1c193d5e0",
+      "seed": 892850081
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Hover AI",
+        1
+      ],
+      "digest": "26c5f67e9c88af8c65f678e5c80b9e7fa06072f180be91e7f6777f78ac20fac3",
+      "inputs": "1452343ee78e184078ead6720b11159d113ee248cb0025063ed4646dae3d7b70",
+      "seed": 1971946843
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Hover AI",
+        2
+      ],
+      "digest": "efa5f5817753b2d38d6508d4f6f82923f1fcafd2efca8e55d89be833a0db7364",
+      "inputs": "c6be22adb8ba8293a031fb7e005acc26a4713e9049f8850d3197a3eb04ef822a",
+      "seed": 1294934538
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Turtle AI",
+        1
+      ],
+      "digest": "d592acaac5b71770d5a372796010c61ac9f4829326aa0bb0957d513bedeea249",
+      "inputs": "66dfb575392fb8cff24eb2c3521e19d4304372d3851e7d58d0751fd7e5f3db34",
+      "seed": 276097768
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Turtle AI",
+        2
+      ],
+      "digest": "7171f16cf4d4781900a6f919e7973ce82e32f4143bfbb4ce4cd4ecd7425ee638",
+      "inputs": "08aeaa2bf11c48774c25af03ceb8c75a50f16ecc88b6dc155f2e90aa8d990231",
+      "seed": 777327705
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Nexus",
+        1
+      ],
+      "digest": "792eb4fd8d624a56f679e137ad880ad285330f4e5c5d3012a1ac0b98f7568a7c",
+      "inputs": "915647b6dd4cab7d3ba8c5dcff2937113625fb3d0fb633167aad59d252c08a49",
+      "seed": 729836944
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "Nexus",
+        2
+      ],
+      "digest": "5a9384754998e7496e3d97e04db54236db1b87b768e60977b50365d3ed649726",
+      "inputs": "e77c6dc55883ecb3c6ced80a1039a8089f58424e79bc9f734973881de536ec60",
+      "seed": 1499778820
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "SemperFi",
+        1
+      ],
+      "digest": "51eabf169b98618334152c94df9fcb4d46a3f5fc1824d6ddeb3aa7a2535e4610",
+      "inputs": "cc8ba314d5a80d7baa955852fc58d34d0e53b4637458a51f1e5695b5ca9c894c",
+      "seed": 1945852818
+    },
+    {
+      "key": [
+        "Gamma",
+        "TRAGEDY",
+        "SemperFi",
+        2
+      ],
+      "digest": "d8c24b075639fb2078e283f616a115542911bcbea10c88832ecc7c42dc729bc5",
+      "inputs": "188b4c71aa58cc73fa7656c3bf8204c10c5f3ec596381914e12093e71c8a5e56",
+      "seed": 1396430062
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Cobra",
+        1
+      ],
+      "digest": "26852f5213113a93aeddd57da5d8d12df0c2f9b088c1145743684fb5921a73a0"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Cobra",
+        2
+      ],
+      "digest": "43582a933b198d8dd4ece099048e145d706ce88521297b2671973e3d1bf50b7e"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "NullBot",
+        1
+      ],
+      "digest": "256de4384c9156b5b5aaabb33f727c137e33ec334426e8d49a7ad53fbe4e97a7"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "NullBot",
+        2
+      ],
+      "digest": "3ef460f39f636965b984902a122e62a60dc949dd8642ff7c2c81dd861494f3e1"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Hover AI",
+        1
+      ],
+      "digest": "9297005343d21ca67680f31f1eb2f78c5000ae9473e5aa31a31b5e0ac9b7d494"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Hover AI",
+        2
+      ],
+      "digest": "1b3328b130d5b3abf897e88d2e2d613f0cfe49b86640c42612cc47a01d6cb5a8"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Turtle AI",
+        1
+      ],
+      "digest": "886348a22d27be6aab58aa925b90eb11ca681d607fc93d7cf8e156d101615eab"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Turtle AI",
+        2
+      ],
+      "digest": "6d73050458bd35b33258826441c4190e1edde7a8e200d7524638015127dd7399"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Nexus",
+        1
+      ],
+      "digest": "1775e0d9921fa2271d59e5bbf8ec7ca443de3e7360e10d19290fd68edbb24748"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "Nexus",
+        2
+      ],
+      "digest": "eb9cac5ea2ba17cfc545200eb50a4afc88d11e303468564f4497e40188da1cad"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "SemperFi",
+        1
+      ],
+      "digest": "9f68d314491e1f0f39d90e03521b30aca46f7e6fe276cc6ea8d36110299f824d"
+    },
+    {
+      "key": [
+        "Gamma",
+        "BoneCrusher!",
+        "SemperFi",
+        2
+      ],
+      "digest": "933d56cc495cc5f37dfa6289f0fbc6fb48341efd416f1ed9bc769da048bf2b37"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "NullBot",
+        1
+      ],
+      "digest": "b86de759858180ceb74fb640c50b7999a84e74203014c73b0ff9e6f3249a51a1"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "NullBot",
+        2
+      ],
+      "digest": "9958f09195dbd34f36c75c9629af41f4a6cadc8c14ca7954830170f46d0f0fa7"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Hover AI",
+        1
+      ],
+      "digest": "081272189c05d0c848698f638f9c96c746dcfd778cb7740ad8515ca9aba764bc"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Hover AI",
+        2
+      ],
+      "digest": "8a230008dad4d3e4f24479067200028cdf83d20ea2150a1ffef58a91cb0e65ff"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Turtle AI",
+        1
+      ],
+      "digest": "8663acae2d72e46b8da65b92e200e74ae85b516ae9e0b3996ef9866bb92b014a"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Turtle AI",
+        2
+      ],
+      "digest": "7bd0466ae0b9ae203b3d23d9c5ee4389fef24aa1b8aa5f0a858d68252164d239"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Nexus",
+        1
+      ],
+      "digest": "1d692c23e1a13a6d9221fe95324ff4df33624d8a181f50e7f2d72dabd73b88a1"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "Nexus",
+        2
+      ],
+      "digest": "fe44bdebfbe6859fa824c8a6d8983df5752b78ea432dcb67710fe1eac09568fa"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "SemperFi",
+        1
+      ],
+      "digest": "1c6b5a4a6becfde2188165e5aaa40ea94924f8c2c1d3e5449ccc8cb1d56f4876"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Cobra",
+        "SemperFi",
+        2
+      ],
+      "digest": "6c4fb98e337eb5d7610276abaeadae7663a90152f60a4e61d2379da4d6274fe9"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Hover AI",
+        1
+      ],
+      "digest": "304816408247d5f555f69f62311e9bbc0f747164fb2516199cf1f1a6b6ff1233"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Hover AI",
+        2
+      ],
+      "digest": "c8a2e80034664aab957c4424fdf869acc216c15f292332e6b888bf6f68802b73"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Turtle AI",
+        1
+      ],
+      "digest": "a664c86009eb469e1e6b424044ab970ef3255342efdde8b8bb4b062b98714ce4"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Turtle AI",
+        2
+      ],
+      "digest": "94d80438cd18afd15c1eb07a1f1240df37fbf299d2d32e3ab9f0ebf79399287e"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Nexus",
+        1
+      ],
+      "digest": "27a70afdc95fd7af4583f088b973b029366fddd8d616e875cbc0f6d2e0682d1c"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "Nexus",
+        2
+      ],
+      "digest": "632465746546ec0ec4e249214a311fa3eab338de65b7e2c4fc78968d26a07f55"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "SemperFi",
+        1
+      ],
+      "digest": "aa939bc034ec35c8d3975d38b2f68e94852480f79f5f2fe916e686f685535e5f"
+    },
+    {
+      "key": [
+        "Gamma",
+        "NullBot",
+        "SemperFi",
+        2
+      ],
+      "digest": "c8a79c3baa8a6f0a3e72762252793866980d7ab0896cce58a46df5f7d2c760e8"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "Turtle AI",
+        1
+      ],
+      "digest": "130b1afe2fa4f84f4582fee8bdb35430f1eb76fbc0ad2fdf4956001be13952d5"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "Turtle AI",
+        2
+      ],
+      "digest": "0b0ce286db0a66aebfd03bc4217d1cbec32e68be9e71b7adf1bc754407de3576"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "Nexus",
+        1
+      ],
+      "digest": "ac63854ed0d7c0399b7a7c5bed1938c2fd8452a5f173cc76f5fe4c2feb6f7361"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "Nexus",
+        2
+      ],
+      "digest": "60c302da6f190d6a7c558d4e7f0366df1c10c4c964fb4dae068cff5bdf554865"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "SemperFi",
+        1
+      ],
+      "digest": "061590cf39e993e179a3c91ac9f77a011fd4e17f221c7790fe2ceb3d52ddd31a"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Hover AI",
+        "SemperFi",
+        2
+      ],
+      "digest": "69b272334d0c05f5d4edd8ebdb5439c31e12034bf9dd30c7a38e322677c1e89e"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Turtle AI",
+        "Nexus",
+        1
+      ],
+      "digest": "35a4d9bf17bccb488809474f672f8a4e221f4a4d752560a6d33d584547d088c2"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Turtle AI",
+        "Nexus",
+        2
+      ],
+      "digest": "f5b3a57578ef0d0574c15170eeb64dc7cba70c2cb520639a8ce8882a78a53bd9"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Turtle AI",
+        "SemperFi",
+        1
+      ],
+      "digest": "b4d0510232a6ab263d666b2a48f16b00198aaaf70eaca32b99a08fa6bfa77a22"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Turtle AI",
+        "SemperFi",
+        2
+      ],
+      "digest": "e4205e495d6cf877c74145446fbddc35dfde2425b8ebaf21881ac58433d4a3ad"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Nexus",
+        "SemperFi",
+        1
+      ],
+      "digest": "0264cdd88465c6b5bf0c52b38c9a3feda07f9c91d45ea5e4069abee6e14cd470"
+    },
+    {
+      "key": [
+        "Gamma",
+        "Nexus",
+        "SemperFi",
+        2
+      ],
+      "digest": "8e63af64098bc2a6a5348f4e05b1d98dce1d6e8c4a7aa8bb62ec3c5f31da0be4"
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "BoneCrusher!",
+        1
+      ],
+      "digest": "f337403f78fb6688dc2a241a55ce2cc2c08cc4fe38049e63e2e0ce083a5be1f8",
+      "inputs": "d4e21a44db2a47d86b30f03045c1053ed0b6a6d6e5e1367c2c22f02d084e2efd",
+      "seed": 79712929
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "BoneCrusher!",
+        2
+      ],
+      "digest": "2fe24f16b35c75bc0d471c515fdc6d83b16f8408412c3154602eac737c9c3b01",
+      "inputs": "c2b39ffd8d92f6c7a6916059252e515e1904967582316fda23f04671ad50bb84",
+      "seed": 133258383
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Cobra",
+        1
+      ],
+      "digest": "93de9c5d145664255a5a483c38cc7be3730dbfdfdea6550a13d3ab857ad9ddd3",
+      "inputs": "9d3bb18816661356b1fd48342e59fc7186cbcd6299d0ae92aa774ace4b7d4c40",
+      "seed": 1539945981
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Cobra",
+        2
+      ],
+      "digest": "d7778303f0b350f706c447d1568c589f06a7a677126fe7ccfa435025dd1d84d9",
+      "inputs": "f18884524ecf5352643a8c2ced9d2443463cb6cc16eb0d482fede87ab886cbbf",
+      "seed": 313682120
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "NullBot",
+        1
+      ],
+      "digest": "feb3a81c6d8ae74ec5892ce823ec252d75e9bf4e4e58b09d1a883baa19139704",
+      "inputs": "e45329e6fd4760e9ccae5d9f4bae4514d0915397e6a04cca70d1e020abee048d",
+      "seed": 635274949
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "NullBot",
+        2
+      ],
+      "digest": "bf057a4dc5a2c0cc2acb31af673c3613749f3b230fbf0a7bc26b2053cd83e34a",
+      "inputs": "771cd3df6d32605a31fdb9829cca82f5cf7e178290e2ef5df77e30a2d6e42931",
+      "seed": 1161319910
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Hover AI",
+        1
+      ],
+      "digest": "83f9b443dc1efe500b5547a58c7d39725094996195dc0fc85f9a0760395e3ead",
+      "inputs": "183c56a8134810cf45fa1afba3982989e9b3a36de54126e5a456ef4b5f63c3dc",
+      "seed": 194943591
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Hover AI",
+        2
+      ],
+      "digest": "b89498a423dc60abaec13228dff75d1461e6c79bede475f846823a844dba06a8",
+      "inputs": "1de41d7ffccc7c109d08fcf9c629393ed499cfbb60c86865c833a2349425c5cc",
+      "seed": 252120529
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Turtle AI",
+        1
+      ],
+      "digest": "d9dd71348aa609e20ab9d679db164e9a5a69ce75b1b8eedaf493392c7ea72841",
+      "inputs": "f845ddd509c4fa65d668fb256bb052707506c6a86ea3cb0c28d56111af905ea0",
+      "seed": 782669544
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Turtle AI",
+        2
+      ],
+      "digest": "b711ed3969de479e40eed0d136673c3fbe48abe3ae81a409db90751588519bd0",
+      "inputs": "d9d493540d092c333e92792e22b947970695a20c9a247ded0f33386982129d76",
+      "seed": 109173171
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Nexus",
+        1
+      ],
+      "digest": "f94c83f86f39de9102478a1b5619adff59d93753b50e327b15d13d618b8086f0",
+      "inputs": "7d7f3e9c31248c4d08ee8b62b4bb374dfa0fe13732167c5237e00fed436ca387",
+      "seed": 1203402681
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "Nexus",
+        2
+      ],
+      "digest": "2f4f581c60f0e5c8de3cc2215665116108c905033ed4804b50c61741b65d9dce",
+      "inputs": "bea3c20a83eef8d470f33c18232f8ea79d5155d00aadf508e2cfd3e68fb94bf1",
+      "seed": 211066074
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "SemperFi",
+        1
+      ],
+      "digest": "27eb97043d1e9fbb0f5c3b49418ceb1d8438853fc4d6eb9628d9b72f09480d66",
+      "inputs": "857475be39a39c92d4e83ca84e855d6a6a42246e168a0707b46009c1ace5a3d5",
+      "seed": 592534146
+    },
+    {
+      "key": [
+        "Monocot",
+        "TRAGEDY",
+        "SemperFi",
+        2
+      ],
+      "digest": "bd4f3721b2f7eca074529ff9849b6ab27d573394afe5958b581f74a2841ac6bf",
+      "inputs": "68e16bd27b756fe00ffed67e8a89114be7a88579cddf816d8b205ab416c55b02",
+      "seed": 1537668473
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Cobra",
+        1
+      ],
+      "digest": "298d16a7355b1be25fff224261d7a4b2675ae737e99c8f0d8b99a9ec71f32ed8"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Cobra",
+        2
+      ],
+      "digest": "9f5ccd678cd56f3a559ad7e1d9f8c33669698abc3fecc3cf535f1c47aa1bf0f8"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "NullBot",
+        1
+      ],
+      "digest": "1bbae07359b1343abfa7e6174dbea3510aa52495d111f74791a8a73278f1e1ca"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "NullBot",
+        2
+      ],
+      "digest": "7481b3e7176260b5595b2394cebbaf07e664573e8abea0e62bd4bcb8b927fae9"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Hover AI",
+        1
+      ],
+      "digest": "81823d3dd01380acea4455fb774a7bfbf22f5c90aabed6cdd79640621e074389"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Hover AI",
+        2
+      ],
+      "digest": "f581b771f01472c58dead0f40c1882a99380976982647b6b82bfc42e12f1f541"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Turtle AI",
+        1
+      ],
+      "digest": "ac9daa388ddd69e0c0f2f5ab02caa54536b0e2db1697913751bab60caca93715"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Turtle AI",
+        2
+      ],
+      "digest": "88e3857e82c2ee37489d2815909702d4294f99007ed07078642179819a6a6fe1"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Nexus",
+        1
+      ],
+      "digest": "b4464494d42953341233ef960f0ac36e638c8496bea9428b0e3ea7c25b2ab567"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "Nexus",
+        2
+      ],
+      "digest": "556b54b8e66853256459c3b796c20814e71508c1d65b894161b323547ab19385"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "SemperFi",
+        1
+      ],
+      "digest": "72787bff8ca9ad5679661a88d5f980cddd053a69260b3df70b625a5b988d3426"
+    },
+    {
+      "key": [
+        "Monocot",
+        "BoneCrusher!",
+        "SemperFi",
+        2
+      ],
+      "digest": "b7fa4e005e82a67a27c6417a0edce36cb7f2b9fdd97ad204473763a4f6cd144d"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "NullBot",
+        1
+      ],
+      "digest": "890641dc4fce267e66c328f87f78e2f923404597e87328e52d73fe0259ebcc63"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "NullBot",
+        2
+      ],
+      "digest": "eeb169067d28545516058f9bf6df81eb1c0a2b5cd36b12e5e54835c9b44a2e60"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Hover AI",
+        1
+      ],
+      "digest": "a8ff3125a4472ede1391c6a9d02e1662b05f1cdc20f164167b77ff3e8d21f031"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Hover AI",
+        2
+      ],
+      "digest": "980402b2e44f84f67e4c5c29e2fd2c8e29548306a5f49809b905ffd5e820e027"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Turtle AI",
+        1
+      ],
+      "digest": "b3bd297a5cc7ebf46a3b3f0e71b5d10cb3843bc06658b5b17f66610ff23d1e7a"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Turtle AI",
+        2
+      ],
+      "digest": "2d98d988fdb7231676994e6cfb246675cc8935a5934d7c8cab12928dfee826a8"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Nexus",
+        1
+      ],
+      "digest": "d6d5af31f03085b07b84536f03639a111b56614a5659e2f48220d4f1c607da23"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "Nexus",
+        2
+      ],
+      "digest": "ff47e9eaca1e550fe8d0a00389cf354a8c45155d4671c5c683d7a1aecdfeb824"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "SemperFi",
+        1
+      ],
+      "digest": "0d1798ac3c923b703ca0631e014d93a30854fbcb47f4dd45cc70608a98a762ef"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Cobra",
+        "SemperFi",
+        2
+      ],
+      "digest": "0cde58aa862543dad48ede52ad0e587c65fbd94a477322e5195e2e0e595db8d4"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Hover AI",
+        1
+      ],
+      "digest": "61949ca71d0e177df8b88bc5d670cc8c54d7c0e4942c922c6f6fff5c396b376c"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Hover AI",
+        2
+      ],
+      "digest": "c72f619132765a263e539ff603e4071e21be33e15f5b179fc5e6ee0d1ac18c27"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Turtle AI",
+        1
+      ],
+      "digest": "ec991cccb96a6f6fef586d91890d919e01f0c2e81fcdb3498f3edf019be3d59a"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Turtle AI",
+        2
+      ],
+      "digest": "e0f3e2b8d81856154c2f7d4fbb66c9d71a5a5542eba031f70c3c6c5c6522c03f"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Nexus",
+        1
+      ],
+      "digest": "79c674aeb1f58b9cd72cf89e7b1a44d1645efa3a0a77843f5e9ba1a842b5e7f5"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "Nexus",
+        2
+      ],
+      "digest": "a02866679f993cf097210c9e52ef7222fce25df7566617f4eacdf9eb8fc4592d"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "SemperFi",
+        1
+      ],
+      "digest": "dde0550648cfeec0fa20c301b11c017b68cbf99fd9044ce7af27540cda95fa85"
+    },
+    {
+      "key": [
+        "Monocot",
+        "NullBot",
+        "SemperFi",
+        2
+      ],
+      "digest": "ed29961aefcf3f89a21aa9368fb97efee90e2d6bf4d62d59541456dae8612a7c"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "Turtle AI",
+        1
+      ],
+      "digest": "ef3f0c300dfb7af0a80f0f4dc12c58f7206dcfa1337d67fdcf61067098abeff1"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "Turtle AI",
+        2
+      ],
+      "digest": "1f199a50c901274e5d9a31c62faf2dc476fd6a2519fffe5e9238ae906f5958dd"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "Nexus",
+        1
+      ],
+      "digest": "3203ea314cc14b88f4d277094d1ae577ebd8495918bec66e6bb98d4fada18118"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "Nexus",
+        2
+      ],
+      "digest": "c946caebb6ac3b7f526c94d3c103e4b2bef48c3a120d6fbe032b18097203668c"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "SemperFi",
+        1
+      ],
+      "digest": "7fd645ce1a17667612289ac6fe7a283cbeb16a40a84f65e3601b7c10e1c01dbc"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Hover AI",
+        "SemperFi",
+        2
+      ],
+      "digest": "5d082ce0c308aeb10f4905b4e3d3c5abd237903bd00c022c0c5657c1e5878d4e"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Turtle AI",
+        "Nexus",
+        1
+      ],
+      "digest": "94f26db9daf90498f28065e408886a92e9966338ff912178b572306a70ee6932"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Turtle AI",
+        "Nexus",
+        2
+      ],
+      "digest": "7abf81dd3b416cd28828b770c74ff51ccd5fdbbf8d23d0d858300afa19ab2579"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Turtle AI",
+        "SemperFi",
+        1
+      ],
+      "digest": "fb4c442ea85d0fc92f5269e6ec7099e6e594f562f351b55549879ec79e8e7895"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Turtle AI",
+        "SemperFi",
+        2
+      ],
+      "digest": "92144ed99d61150512659ec16a8cc6bc47cc460edadeca1ceb19a750b938761a"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Nexus",
+        "SemperFi",
+        1
+      ],
+      "digest": "4a5cf1affa151b923314e7fc85f64c24c6137f4d4be71a61d619c2daada54548"
+    },
+    {
+      "key": [
+        "Monocot",
+        "Nexus",
+        "SemperFi",
+        2
+      ],
+      "digest": "b0123da4821ec19331e57363a691a1292d45e5f46b602744186f73902464d77c"
+    }
+  ]
+}

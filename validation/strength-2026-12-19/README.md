@@ -1,93 +1,136 @@
-# Historical comparison on Warzone 2100 4.7.0
+# Standard TRAGEDY on Warzone 2100 4.7.0
 
-**These games used the previous dispatcher.** A follow-up [input review](fresh_menus.md) found repeated placements that reused an open menu. A [second review](scout_inputs.md) found an omitted Alt key on scout orders. A [third review](pages.md) identified missing list selections. The current dispatcher charges all three costs separately. Keep the scores below separate from measurements of the revised release.
+The standard player (`harbor3`) scored **48 points from 84 games** against seven stock opponents. The previous strategy on the same input controller (`origin3`) scored **22.5**. Their mean Linux ratings were **1257.3 and 1558.0 Elo (+300.8)**.
 
-The December 19 player (`quay`) gained **14 points in 84 games** against seven stock opponents, improving in all three repetitions. Mean Elo in this Linux pool rose from **1436.4 to 1607.2 (+170.8)**. Most of the gain came on Monocot. Cobra and SemperFi still won most of their games.
+Each build played three rounds with both starts on Gamma and Monocot. There are 28 games per build in each round. Each rating uses the same 84 games between the stock opponents to complete the league. The official Windows history is separate. This comparison measures a change in strategy under the [current controls](pages.md). It does not estimate the cost of the new controls relative to the original archive.
 
-[Comparison plan](quay-repeat-plan.json) · [Game ledger](matches.csv) · [Methods and checks](method.md) · [All builds](candidates.csv)
+[Registered plan](tabs146-plan.json) · [Results and intervals](current.json) · [Match ledger](matches.csv) · [Methods](method.md) · [Candidate decisions](candidates.csv)
 
-![Points by opponent and map with side-by-side totals](league.svg)
+![Paired points by opponent and map with total points and mean ratings](league-tabs.svg)
 
-## Independent repetitions
+## Primary comparison
 
-The [previous package](https://github.com/quatulix/tragedy/blob/4a5b5014eb4ad21767a79415782497baf443785a/dist/TRAGEDY.wz) and the [candidate](https://github.com/quatulix/tragedy/blob/5222b7cd48319ba548dab6749ad59769c4b1228b/dist/TRAGEDY.wz) played 168 fresh games at Medium. The engine used its own random seeds. All 84 pairs match on map, opponent, position and repetition. Each league uses the same [84 stock games](reference.json) for the other players. The historical Windows series stays separate.
-
-| Repeat | Previous W / D / L | New W / D / L | Previous points | New points | Previous Elo | New Elo | Δ Elo |
+| Round | Original W / D / L | Current W / D / L | Original points | Current points | Original Elo | Current Elo | Δ Elo |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 9 / 4 / 15 | 15 / 2 / 11 | 11 | 16 | 1377.6 | 1560.9 | +183.3 |
-| 2 | 14 / 1 / 13 | 17 / 0 / 11 | 14.5 | 17 | 1514.4 | 1603.6 | +89.2 |
-| 3 | 10 / 4 / 14 | 16 / 5 / 7 | 12 | 18.5 | 1417.2 | 1657.2 | +240.1 |
-| All games, mean Elo | 33 / 9 / 42 | 48 / 7 / 29 | 37.5 | 51.5 | 1436.4 | 1607.2 | +170.8 |
+| 1 | 5 / 5 / 18 | 14 / 3 / 11 | 7.5 | 15.5 | 1254.6 | 1542.0 | +287.3 |
+| 2 | 5 / 5 / 18 | 14 / 4 / 10 | 7.5 | 16 | 1258.7 | 1555.8 | +297.1 |
+| 3 | 5 / 5 / 18 | 15 / 3 / 10 | 7.5 | 16.5 | 1258.5 | 1576.4 | +317.9 |
+| Total, mean rating | 15 / 15 / 54 | 43 / 10 / 31 | 22.5 | 48 | 1257.3 | 1558.0 | +300.8 |
 
-The score rate rose by **16.7 percentage points**. The 70 pairs that also share a seed accounted for 12.5 of the 14 additional points (31 to 43.5). The new player did better in 19 of those pairs, worse in one and equally well in 50.
+The score share changed by **+30.4 percentage points**. The descriptive 95% resampling range was +18.5 to +42.9 percentage points across the 28 map, opponent and start combinations. Keeping both starts together gives +16.1 to +45.8 across 14 map and opponent pairs. These intervals describe variation between tested matchups. A wider map pool or a different opponent set could change the result.
 
-The descriptive 95% resampling range is +6.0 to +28.0 percentage points when we keep all repeats of each map, opponent and starting position together. Keeping both starting positions together as well gives +4.2 to +30.4. These intervals describe variation across the tested fixtures. Other maps and opponents may give different results.
+The engine chose the seeds. All 84 fixture pairs count. In the 53 pairs with matching seeds, points moved from 15.5 to 32.5. The current player earned more in 24, the same in 29 and less in 0. A [same-build repeatability test](mirror84-report.json) illustrates why even a shared seed does not guarantee identical play.
 
-The initial search examined many candidate policies. The first complete screening league for this build gave a larger estimate (+342.3 Elo). Its games are excluded above, as are all shorter comparisons.
+Some simultaneous launches had the same engine seed on different fixtures. We found 78 distinct seeds for the original strategy and 77 for the current one. As a secondary check, omit both members of any pair whose seed appeared in another fixture pair on either side. The remaining 76 pairs scored 22.5 to 45. This subset is unbalanced. The official comparison above keeps every scheduled result.
 
-## Which games changed
+## Changes in play
 
-| Opponent or map | Games per build | Previous points | New points | Δ points |
+Two constructors work together on the first factory. The economy reserves power for outstanding purchases, splits early research between stronger guns and half-tracks, and keeps track of surveyed construction sites. Nearby vehicles receive a paid group scouting order. An interrupted advance can try an inland waypoint. The player records actual recipients, and direct attacks require a valid optical contact.
+
+| Opponent or map | Games per build | Original points | Current points | Δ points |
 |---|---:|---:|---:|---:|
-| BoneCrusher! | 12 | 2.5 | 4.5 | +2 |
-| Cobra | 12 | 0 | 1 | +1 |
-| Hover AI | 12 | 11.5 | 12 | +0.5 |
-| Nexus | 12 | 9.5 | 12 | +2.5 |
-| NullBot | 12 | 1.5 | 8.5 | +7 |
-| SemperFi | 12 | 1 | 1.5 | +0.5 |
-| Turtle AI | 12 | 11.5 | 12 | +0.5 |
-| Gamma | 42 | 21 | 24 | +3 |
-| Monocot | 42 | 16.5 | 27.5 | +11 |
+| BoneCrusher! | 12 | 0 | 4 | +4 |
+| Cobra | 12 | 0 | 1.5 | +1.5 |
+| Hover AI | 12 | 6.5 | 12 | +5.5 |
+| Nexus | 12 | 5.5 | 10 | +4.5 |
+| NullBot | 12 | 1 | 9 | +8 |
+| SemperFi | 12 | 0 | 0.5 | +0.5 |
+| Turtle AI | 12 | 9.5 | 11 | +1.5 |
+| Gamma | 42 | 5.5 | 23 | +17.5 |
+| Monocot | 42 | 17 | 25 | +8 |
+| Position 1 | 42 | 10 | 27 | +17 |
+| Position 2 | 42 | 12.5 | 21 | +8.5 |
 
-The two map rows split the same games as the seven opponent rows. Seven of the 14 extra points came against NullBot. Removing that matchup from the point totals leaves a gain from 36 to 43 points in 72 games per version. The 12 games per opponent are too few to establish an improvement against each of them individually.
+At eight minutes, 84 of the 84 pairs had measurements for all four players. Each gap below subtracts the stock opponent in that game. The unit counts include workers. The engine's research counter counts topics with different costs. Neither count measures combat power on its own.
 
-## How the opening changed
+| Mean per match at 8 min | Original | Current | Δ | Original gap | Current gap |
+|---|---:|---:|---:|---:|---:|
+| Working oil derricks | 8.79 | 14.38 | +5.60 | -8.19 | +1.65 |
+| Live droids | 18.11 | 19.40 | +1.30 | +4.12 | +7.48 |
+| Droids built | 20.06 | 24.88 | +4.82 | +4.31 | +8.80 |
+| Lost builders | 0.69 | 0.58 | -0.11 | +0.27 | -0.69 |
+| Research counter | 12.39 | 11.49 | -0.90 | -2.71 | -3.75 |
 
-The first two builders help each other finish the first vehicle factory. Two labs can then work independently on machine-gun damage and half-tracks. The economy tracks outstanding costs and can briefly hold funds for the next upgrade. Builders reserve sites while orders are in progress. Site selection reuses the list of previously observed tiles.
+Against Cobra, the current player's mean gaps at eight minutes were -6.4 working derricks and -5.7 research topics across 12 pairs. Against SemperFi, the current player's mean gaps at eight minutes were -8.8 working derricks and -5.5 research topics across 12 pairs. These are observations within a comparison of whole strategies. The experiment cannot assign an Elo value to any single change.
 
-Nearby ground vehicles advance together. The input scheduler selects every member of the group before it issues a shared location order. The planner records the order only after the final input succeeds. When the game drops a movement order, stopped vehicles can try another waypoint. A squad may engage an identified unit only after optical confirmation. Late in a quiet game, part of a large force searches for remaining opposition.
+## Where the player still loses
 
-The rows below compare mean counts in the 83 pairs that provided both eight-minute observations. A positive balance means TRAGEDY had more of that item than the opponent in the same game.
+Against Cobra and SemperFi, the standard player scored 2 points from 24 games. It trailed the opponent in research count after eight minutes in 24 of 24 games and had fewer completed derricks in 21. In 14 of those 24 games it had built at least as many droids as its opponent but had fewer still on the field.
 
-| Eight-minute balance | Previous | New | Δ |
-|---|---:|---:|---:|
-| Working oil derricks | -5.6 | +3.5 | +9.1 |
-| Active units, including builders | +5.1 | +10.1 | +5.0 |
-| Units produced | +3.4 | +10.6 | +7.1 |
-| Research topics completed | -3.1 | -3.5 | -0.4 |
+Across all 31 losses, the mean eight-minute differences were +2.6 droids built, -2.6 live droids and -7.8 completed derricks. Counts refer to 31 games with measurements. These [descriptive groups](current.json) were selected after inspecting the outcomes. They identify a problem with early losses and expansion under pressure but do not determine their cause.
 
-The larger fleet came with a research deficit. Against SemperFi at eight minutes the new player had finished six fewer topics on average and held 5.9 fewer working wells. Against Cobra those gaps were 5.6 topics and 2.1 wells. On these two matchups the new build scored **2.5 of 24 points**.
+## How much the rating depends on the field
 
-The [diagnostic script](diagnose.py) also separates the two players’ construction and casualty counts and can split outcomes by opponent. Opening differences and final scores are associated observations. The trial measures the entire package, so it cannot identify each change’s contribution to the rating.
+The [refits](sensitivity.py) use a second stock field and drop one map or one opponent at a time. Dropping an opponent removes its matches against every other player too. Compare rating differences within rows. These fits reuse the same player games.
+
+| Field | Games per build | Original points | Current points | Δ Elo | Δ Elo, second field |
+|---|---:|---:|---:|---:|---:|
+| Full field | 84 | 22.5 | 48 | +300.8 | +324.5 |
+| Without BoneCrusher! | 72 | 22.5 | 44 | +275.5 | +298.2 |
+| Without Cobra | 72 | 22.5 | 46.5 | +294.6 | +320.4 |
+| Without Hover AI | 72 | 16 | 36 | +260.7 | +279.6 |
+| Without Nexus | 72 | 17 | 38 | +297.5 | +306.8 |
+| Without NullBot | 72 | 21.5 | 39 | +245.5 | +252.8 |
+| Without SemperFi | 72 | 22.5 | 47.5 | +307.1 | +336.6 |
+| Without Turtle AI | 72 | 13 | 37 | +333.2 | +348.1 |
+| Monocot only | 42 | 17 | 25 | +171.5 | +171.0 |
+| Gamma only | 42 | 5.5 | 23 | +358.3 | +383.7 |
+
+## Economic alternative
+
+The third registered strategy (`levy3`) changes how outstanding costs are reserved and staggers investments in modules. It also tries a different plot after a placement failure. The [patch](levy.patch) and the [comparison plan](tabs146-plan.json) document the exact candidate and decision rule.
+
+| Strategy | Games | W / D / L | Points | Mean Elo | Inputs/min |
+|---|---:|---:|---:|---:|---:|
+| `origin3` | 84 | 15 / 15 / 54 | 22.5 | 1257.3 | 224.7 |
+| `harbor3` | 84 | 43 / 10 / 31 | 48 | 1558.0 | 200.0 |
+| `levy3` | 84 | 40 / 8 / 36 | 44 | 1508.2 | 195.5 |
+
+Relative to `harbor3`, the change for `levy3` was -4 points and -49.9 Elo. Its paired score difference had a 95% resampling range of -10.1 to +0.0 percentage points by starting fixture. The three individual rating differences were -39.9, -52.2, -57.5. The experiment did not establish a reliable advantage for the investment changes. The standard package remains `harbor3`.
 
 ## Direct play
 
-Each map uses four direct games with both slot orders and both starting positions. Rush and Mountain were [reserved](quay-extra-plan.json) for a separate check outside the league. No direct games enter the Elo fit.
+Each [head-to-head](direct.csv) series exchanges both the engine slot and starting position. The second player in the table is the candidate. A draw gives each side half a point. These 56 games contribute no league points.
 
-| Map | Games | Previous points | New points | Δ points |
-|---|---:|---:|---:|---:|
-| Gamma | 4 | 1 | 3 | +2 |
-| Monocot | 4 | 0 | 4 | +4 |
-| Sk-Mountain | 4 | 2 | 2 | 0 |
-| Sk-Rush | 4 | 0 | 4 | +4 |
+| Series | Reference | Candidate | Games | Candidate W / D / L | Reference points | Candidate points |
+|---|---|---|---:|---:|---:|---:|
+| League maps | origin3 | harbor3 | 16 | 14 / 2 / 0 | 1 | 15 |
+| Three additional maps | origin3 | harbor3 | 24 | 14 / 5 / 5 | 7.5 | 16.5 |
+| Investment changes | harbor3 | levy3 | 16 | 7 / 3 / 6 | 7.5 | 8.5 |
 
-The [direct records](direct.csv) show a four-game sweep on Rush and a split by starting position on Mountain. Each map has only one game per combination of slot and position.
+On the three additional maps, `harbor3` scored FishNets 5/8, Mountain 3.5/8, Rush 8/8. Rush accounts for eight of the nine points of total margin. On Mountain, the earlier strategy scored one point more. The [direct schedule](tabs-extra-plan.json) fixes the maps, positions and number of repetitions.
 
-## Where the change falls short
+## Further experiments
 
-In the [traffic drills](stacks.csv), 42 of 42 wheeled gun vehicles moved at least eight tiles within 32 seconds across four group sizes. The previous package moved none. When a constructor shared a tile with half-track gunners, the new package also moved none of the 42 occupants that far. The normal twelve-gun regression test covers only the first situation.
+Each row compares a candidate with a fresh `harbor3` arm on the same fixtures. Candidates in the same batch share the control games. The shortened schedules include stronger opponents more often, so results from different rows are unsuitable for ranking builds. None of these trials contributes to the primary estimate.
 
-In the five [additional release scenarios](coverage.json), both packages finished all ten trials without a technical failure. The previous version won once on HighGround and lost nine times. The new one won once in the Rush free-for-all and survived one Bloat team game to the time limit. It lost the other eight games, including both starts against FishBot at T2 and PeacemakerAI with advanced bases. This small sample does not establish a strength gain outside the league.
+| Series | Candidate | Change | Games per build | Same seed | Control points | Trial points | Δ points |
+|---|---|---|---:|---:|---:|---:|---:|
+| field146 | [`bastion3`](bastion3.patch) | Forward production | 16 | 9 | 6 | 5.5 | -0.5 |
+| optics147 | [`glint3`](glint3.patch) | Camera and focus fire | 8 | 3 | 1.5 | 3 | +1.5 |
+| refit165 | [`prospect`](prospect.patch) | Oil inspection on an existing route | 28 | 15 | 13.5 | 13 | -0.5 |
+| refit165 | [`rotation`](rotation.patch) | Builder handoff | 28 | 17 | 13.5 | 11.5 | -2 |
+| paths167 | [`crisscross`](crisscross.patch) | Unexplored land along a route | 8 | 7 | 1 | 3 | +2 |
+| paths167 | [`sextant`](sextant.patch) | Less overlap between trips | 8 | 5 | 1 | 2 | +1 |
+| starts173 | [`livewire`](livewire.patch) | Generator after a local claim | 16 | 12 | 4 | 3 | -1 |
+| starts173 | [`windmill`](windmill.patch) | Earlier power generator | 16 | 7 | 4 | 5.5 | +1.5 |
+| ranks183 | [`company`](company.patch) | Limit repeat gathering orders | 8 | 3 | 0.5 | 0 | -0.5 |
+| ranks183 | [`phalanx`](phalanx.patch) | Assemble before advancing | 8 | 6 | 0.5 | 0 | -0.5 |
+| accord190 | [`pincer`](pincer.patch) | Relieve an isolated gunner | 28 | 19 | 15.5 | 16 | +0.5 |
+| survey195 | [`crisscross`](crisscross.patch) | Unexplored land along a route | 8 | 5 | 2.5 | 3 | +0.5 |
+| rescue197 | [`lifebuoy`](lifebuoy.patch) | Limit repeated orders for reinforcements | 8 | 2 | 0.5 | 1 | +0.5 |
+| repeat207 | [`windmill`](windmill.patch) | Earlier power generator | 16 | 11 | 3.5 | 4 | +0.5 |
 
-## Controls and reproducibility
+Route coverage changed the score by +2 points in the first comparison and +0.5 in a fresh repetition of the same 8 starting fixtures. Both trials use identical player packages. The second sample was collected after reviewing the first.
 
-Across all 84 games per package, inputs per game minute changed from 223.2 to 188.9 (-34.3). These rates divide total gestures by total game time. Independent audits enforce at most 10 inputs per second and 300 per minute, including selection and camera movement. All 14 [native checks](functional.json) passed for the new package.
+Early power generation changed the score by +1.5 points in the first comparison and +0.5 in a fresh repetition of the same 16 starting fixtures. Both trials use identical player packages. The second sample was collected after reviewing the first.
 
-A separate test referee initially failed to apply the requested research before static combat drills. All 576 affected cases are [excluded](excluded_practice.csv). Their replacements check active technology and component values before deployment. No league or direct game used that harness.
+In eight games each, switching from `phalanx` to `company` changed the number of [assembly inputs](formation_orders.csv) from 2,266 to 304. Repeated orders received by the same vehicle within a game changed from 797 to 11. The maximum number of orders for one vehicle was 32 and 4, respectively. A lower command cost alone did not qualify the change for release.
 
-The Fixed and Unleashed archives were rebuilt from shared sources. Their previous benchmarks refer to earlier packages. No game from either variant is included in this standard-player comparison.
+## Controls and reproduction
 
-The [method](method.md) describes the checks, scenarios and commands to recompute the comparisons. Archive SHA-256 digests for the paired comparison
-
-- `origin` — `4fd552ec59a7f6c3b3aeae65f781e6c097d173df352633f7be9b20273b4119d1`
-- `quay` — `69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1`
+- The [shared input controller](pages.md) pays for a fresh menu and a list tab even on the first page. It also charges the obsolete-item filter, component lists, and the [Alt modifier](scout_inputs.md) where applicable. These conservative charges can overcount a simple purchase. The inputs per minute in the table above divide total gestures by total game minutes.
+- All three registered builds respected the rolling limits of **10 inputs per second and 300 per minute**. See the [purchase checks](check_purchases.py), [per-game purchase counts](purchases.csv), [direct counts](duel_purchases.csv) and [native checks](tabs-functional.json).
+- The [reproduction guide](method.md) covers the league scorer, independent stock field, round and position checks, input audits and reconstruction of fifteen packages. The [summary checker](current.py) recomputes the numbers from the published tables. The raw input journals and replay files remain in the testing workspace.
+- The [development ledger](candidates.csv) lists 321 packages, including the reference. The [stock ledger](matches.csv) covers 3,070 player games across completed batches from different phases. The separate [diagnostic inventory](diagnostics.json) covers 1,154 short runs. These observations have no game score. The [inventory check](check_inventory.py) reconciles the overlapping tables and accounts separately for twenty longer games used only to measure the opening.
+- Results using previous controllers are preserved in [historical comparisons](historical.md), [further trials](followup.md) and [the menu review](fresh_menus.md). Their Elo values are excluded here.

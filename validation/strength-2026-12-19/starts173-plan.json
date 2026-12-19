@@ -1,0 +1,37 @@
+{
+  "registered": "2026-12-19T12:00:49.941208+00:00",
+  "name": "starts173",
+  "parent": "tabs146-plan.json",
+  "archives": {
+    "harbor3": "54e72d673d53401b5ac0c731d0045905c44a020bbff83c0a0548513c1733a6ec",
+    "windmill": "c73cd98184b57e47c21e5c094bcf3e2e37b1e6a82b377f130215df663f2f4c5e",
+    "livewire": "45978a5ea6ae92dc24fc87c5106d724b2ea3c4405509a02981671774638d0f76"
+  },
+  "rounds": 1,
+  "games_per_arm_per_round": 16,
+  "fixtures": [
+    "GC1",
+    "GC2",
+    "MS1",
+    "MS2",
+    "GN1",
+    "GN2",
+    "MB1",
+    "MB2",
+    "MC1",
+    "MC2",
+    "GS1",
+    "GS2",
+    "MN1",
+    "MN2",
+    "GB1",
+    "GB2"
+  ],
+  "roster": "Gamma and Monocot vs Cobra, NullBot, SemperFi and BoneCrusher!, both starting positions. Stock Medium, 30 min each.",
+  "presets": [
+    "Gamma",
+    "Monocot"
+  ],
+  "controls": "Require unique replay seeds within each arm and fixture across repetitions. Verify complete input sequences by transaction number, including menu, building symbol and placement for rejected purchases and Alt on ground scout or air patrol orders. Use all scheduled results. Resume genuine technical failures only and document them. Engine seeds may or may not coincide across arms. All scored journals must contain controls 3 with distinct paid page actions and design stages.",
+  "purpose": "Exploratory screen of two opening build orders seen in a 360 second diagnostic. Dispatch an assistant before factory two is complete to build a generator, with or without a prior early derrick assignment from factory one. All results, no rating, no selection for release on this single screen."
+}
