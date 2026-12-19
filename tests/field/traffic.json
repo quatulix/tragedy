@@ -2,7 +2,7 @@
   "scenario": "traffic",
   "engine": "4.7.0",
   "map": "Gamma",
-  "productionTreeSHA256": "3a0286835b98e50fafa7f34bc06ade16243ef34b4b69cdaf5110f15036ed3a27",
+  "productionTreeSHA256": "46170e75724a460325e5755ade4edaa4226b6172154d732672d02cb0f118cc44",
   "evidence": {
     "vehicles": 12,
     "initialTiles": 1,
@@ -22,5 +22,5 @@
     "peak_second": 10,
     "peak_minute": 20
   },
-  "releasePackageSHA256": "69307a5a5a381789ee6cb2dc687a46859088727d75b78c7d5dccf2e9dc575fa1"
+  "releasePackageSHA256": "75e48a6fb1ab632b4d0a47fa81afbffc60d43630300e458be0b2351cf3150706"
 }

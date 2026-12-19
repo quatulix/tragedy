@@ -1,0 +1,42 @@
+{
+  "method": "Only the maximum wall-clock wait changed. Four native saves required in both attempts. The original invocation reached fewer than four. Both traces retained. No score.",
+  "records": [
+    {
+      "build": "berth",
+      "case": "ecm",
+      "sha256": "75e48a6fb1ab632b4d0a47fa81afbffc60d43630300e458be0b2351cf3150706",
+      "engine": "07439fc298437648991b4be15483036160d5334059e84d8ccfec7f3c060c1ccd",
+      "original_limit_s": 45,
+      "original": {
+        "n": 3,
+        "simulation_times": [
+          2502,
+          4702,
+          6902
+        ],
+        "checksums": [
+          "3bc48bc2c8fafbf7d9ec3be4db7bd1354d4107642767114bd4e13480c51103a7",
+          "b9f58c1868f1a47df5701c4a4a7cf449a10e0515595f07334bedc185d36d6c53",
+          "3670382dfbeb375479cdc06632a3e9bec742e3325075a92d0a09ffd535029b78"
+        ]
+      },
+      "retry_limit_s": 150,
+      "retry": {
+        "n": 4,
+        "simulation_times": [
+          2502,
+          4702,
+          6902,
+          9102
+        ],
+        "checksums": [
+          "e1cc8db67df8dd760269fbf34d58c11a21a28ba8ad926325fa7c2812454c2c89",
+          "8c36059d3e3d046298d0798f1164a5dacc162d445b1d543b67c2356df402f116",
+          "d24a1e7ce97074a9cbe7f87dceb16664f63ccae485055f68be985339262c0172",
+          "f08f11444de73218e5d74613beb9992d42e3724f88a41b246604022b2aecaa43"
+        ]
+      },
+      "retry_total_wall_s": 83.58
+    }
+  ]
+}

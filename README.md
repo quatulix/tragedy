@@ -10,7 +10,7 @@ To rebuild the package from the [skirmish AI source code](multiplay/skirmish/), 
 
 ### Standard player results
 
-The [19 December strength report](validation/strength-2026-12-19/README.md) compares the new standard package with its predecessor in three paired Linux leagues on 4.7.0. Against the seven stock opponents, the new build scored **51.5 of 84 points** at Medium. The previous build scored **37.5**. Mean Elo in this pool rose from 1436.4 to 1607.2 (+170.8). The [game records and reproduction steps](validation/strength-2026-12-19/method.md) keep these runs separate from the historical Windows ratings.
+The standard player pays for a new menu on every purchase, including a retry with the same builder. The [input review](validation/strength-2026-12-19/fresh_menus.md) explains the change and how to reproduce both controls. The [earlier paired leagues](validation/strength-2026-12-19/README.md) measured the previous dispatcher. Their Elo estimates do not apply to the current release.
 
 ### TRAGEDY: UNLEASHED
 

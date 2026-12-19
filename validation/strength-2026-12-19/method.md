@@ -2,6 +2,8 @@
 
 These tests use the regular player on the unmodified Linux build of Warzone 2100 4.7.0. All rated games use the two [stock challenges](../../research/04-testing/) with Medium difficulty, normal power, bases and tech level 1, no scavengers and a 30-minute simulation limit. The [control rules](../../design/fair-play-and-controls.md) apply throughout. The unrestricted variant contributes no results.
 
+The earlier archives tracked retained menus. See the [transaction review](fresh_menus.md) before interpreting the earlier results or attempting to reproduce them with the current package.
+
 ## What counts as a league
 
 The [reference](reference.json) is a fresh, complete 112-game league using the standard archive at commit `4a5b5014eb4ad21767a79415782497baf443785a`. Its settings include the executable and observer digests. The 84 games between the seven stock players stay fixed throughout a comparison. This avoids introducing a second source of variation into the rating. Every complete round runs 28 games for TRAGEDY against those seven players, on Gamma and Monocot, once from each position. The stock games count once in each fit. They supply no additional independent observations of TRAGEDY.

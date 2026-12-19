@@ -1,0 +1,153 @@
+{
+  "method": "First two paired fixtures completed in strict104. Four complete journals, both builds on Gamma vs Cobra and Monocot vs SemperFi in the second starting position. Previous rows are the same fixture in round one of quay-repeat. Input test only. Every numbered purchase was checked as recorded and with individual faults in a private copy. Missing items never count as a timing error in these sequence-only tests. Batch and scores remain untouched.",
+  "records": [
+    {
+      "side": "old",
+      "number": 2,
+      "fixture": [
+        "Gamma",
+        "Cobra",
+        2
+      ],
+      "old": {
+        "journal": "d4dff7691e91ab880adf025dd925b1c8063ca08e091a6b168ca7067d16a93aa8",
+        "costs": {
+          "build": 51,
+          "build_without_panel": 8,
+          "build_ok_without_panel": 5,
+          "research": 17,
+          "produce": 61
+        }
+      },
+      "current": {
+        "journal": "a6b14477e81695232fbf48d7fb0e267eb07f36298798f9b82a70600a6f4fc2d2",
+        "commands": {
+          "build": 63,
+          "research": 24,
+          "produce": 47
+        },
+        "tests": {
+          "missing menu": 134,
+          "wrong menu": 134,
+          "cancelled menu": 134,
+          "changed actor": 134,
+          "reused action": 134,
+          "missing number": 134,
+          "missing icon": 63
+        },
+        "inputs": 2655
+      }
+    },
+    {
+      "side": "old",
+      "number": 4,
+      "fixture": [
+        "Monocot",
+        "SemperFi",
+        2
+      ],
+      "old": {
+        "journal": "c2ea3576ee57fe5de2fae5d741ae709923e2378c777d006e223a933bf90a05f9",
+        "costs": {
+          "build": 170,
+          "build_without_panel": 59,
+          "build_ok_without_panel": 7,
+          "research": 24,
+          "produce": 52
+        }
+      },
+      "current": {
+        "journal": "2d16a757e05bab639614e0614e76fd7f296e8839ce7d339f6096f2372934b9c6",
+        "commands": {
+          "build": 195,
+          "research": 32,
+          "produce": 38
+        },
+        "tests": {
+          "missing menu": 265,
+          "wrong menu": 265,
+          "cancelled menu": 265,
+          "changed actor": 265,
+          "reused action": 265,
+          "missing number": 265,
+          "missing icon": 195
+        },
+        "inputs": 3948
+      }
+    },
+    {
+      "side": "new",
+      "number": 2,
+      "fixture": [
+        "Gamma",
+        "Cobra",
+        2
+      ],
+      "old": {
+        "journal": "c03b31ae1e033f8526362357f63403c8e6bbbee019acc7995970aa8d8d727517",
+        "costs": {
+          "build": 88,
+          "produce": 57,
+          "research": 24,
+          "build_without_panel": 9,
+          "build_ok_without_panel": 1
+        }
+      },
+      "current": {
+        "journal": "161289fcf3a9b1d2e37b54a1db23c5f88e57610e5f0d8ad805bafd0a73b1bdf4",
+        "commands": {
+          "build": 91,
+          "produce": 57,
+          "research": 23
+        },
+        "tests": {
+          "missing menu": 171,
+          "wrong menu": 171,
+          "cancelled menu": 171,
+          "changed actor": 171,
+          "reused action": 171,
+          "missing number": 171,
+          "missing icon": 91
+        },
+        "inputs": 2040
+      }
+    },
+    {
+      "side": "new",
+      "number": 4,
+      "fixture": [
+        "Monocot",
+        "SemperFi",
+        2
+      ],
+      "old": {
+        "journal": "697988ff11d401df981be5e769f8a990e90911aaa6c909b9c7c468ff37132ad8",
+        "costs": {
+          "build": 140,
+          "build_without_panel": 30,
+          "build_ok_without_panel": 6,
+          "produce": 81,
+          "research": 28
+        }
+      },
+      "current": {
+        "journal": "c64b2c8590134538a88a9b0fa8b18d8831307cd9090c008f9a2278d82e85b42d",
+        "commands": {
+          "build": 114,
+          "produce": 72,
+          "research": 28
+        },
+        "tests": {
+          "missing menu": 214,
+          "wrong menu": 214,
+          "cancelled menu": 214,
+          "changed actor": 214,
+          "reused action": 214,
+          "missing number": 214,
+          "missing icon": 114
+        },
+        "inputs": 2354
+      }
+    }
+  ]
+}

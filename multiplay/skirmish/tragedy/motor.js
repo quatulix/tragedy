@@ -86,9 +86,7 @@ function trPlanInputs(intent, view) {
         return steps;
     }
     const actors = trActors(intent,view);
-    let panel = trMotor.panel;
     if (!trSameIds(trMotor.selection,intent.actors)) {
-        panel = "";
         const alreadySelected=new Set(trMotor.selection);
         const slot = trMotor.groups.findIndex(g => trSameIds(g,intent.actors) && !g.some(id=>alreadySelected.has(id)));
         if (slot >= 0) {
@@ -146,12 +144,13 @@ function trPlanInputs(intent, view) {
         }
     }
     function open(which) {
-        if (panel!==which) { gesture("panel",{panel:which}); panel=which; }
+        // Selection can persist, but every purchase pays its menu cost.
+        // This includes retries after a rejected placement or cancellation.
+        gesture("panel",{panel:which});
     }
     if (intent.kind==="produce") {
         if (!trKnownDesign(intent,view)) {
             for (const stage of ["design","new-design","body","propulsion","turret-class","turret","confirm-design","close-design"]) gesture(stage);
-            panel = "";
         }
         open("production");
     } else if (intent.kind==="research") {
@@ -274,6 +273,9 @@ function trMotorTick(view) {
     while (!m.current && m.queue.length) {
         const next=m.queue.shift().intent;
         if (!trCanIssue(next,view)) { trFinish(next,false); continue; }
+        // Keep separate attempts distinguishable even when a cancelled
+        // order is followed by a retry with the same actor and key.
+        m.action=(m.action || 0)+1;
         m.current={intent:next,steps:trPlanInputs(next,view),index:0};
     }
     if (!m.current) return;
@@ -300,6 +302,7 @@ function trMotorTick(view) {
         if (result && i.kind==="look" && i.key.startsWith("recon/look")) m.inspectUntil=now+1200;
     }
     dump("TRGEST "+JSON.stringify({t:now,time:now,player:me,key:i.key,kind:i.kind,step:step.name,
+        action:m.action,panel:step.panel,
         n1:n1+1,n60:m.times.length,fatigueUntil:m.fatigueUntil,result:result,actors:i.actors,
         extendedSelection:step.extend?step.ids:undefined}));
     if (step.final || cancelDrag) trFinish(i,result);
